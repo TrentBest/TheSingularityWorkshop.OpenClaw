@@ -15,7 +15,8 @@ The integration must preserve a clear separation:
 - **OpenClaw** — external agent runtime and tool/channel integration.
 - **This repository** — adapters and contracts at the OpenClaw/Workshop boundary.
 - **Workshop capabilities** — authoritative domain behavior and deterministic operations where available.
-- **Host and execution infrastructure** — authorization, lifecycle, cancellation, and evidence.
+- **Profiles** — provider-neutral entity/profile semantics, claims, disclosure policy, and observer-specific representations; consumed through trusted host infrastructure, not treated as an authentication or authorization service.
+- **Host and execution infrastructure** — authentication, authorization, lifecycle, cancellation, and evidence.
 - **Hermit and CreatorNetwork** — content creation and audience/publishing experiences; they are consumers, not responsibilities to recreate here.
 
 ## Why
@@ -30,11 +31,12 @@ The intended request path is:
 
 1. The native OpenClaw plugin receives a capability request through `workshop_invoke`.
 2. The adapter applies transport bounds and sends it only to the operator-configured host endpoint.
-3. The trusted host authenticates the caller, resolves the capability from its own registry, authorizes it, and executes it through the appropriate Workshop-owned infrastructure.
-4. The adapter returns a structured outcome, including failure information and evidence references where available.
-5. The calling agent may use that outcome in a broader task, without being able to rewrite the underlying domain result or bypass host policy.
+3. The trusted host authenticates the caller, resolves any provider-qualified identity binding, and—when relevant—uses Profiles to produce a purpose-limited observer representation.
+4. The host resolves the capability from its own registry, authorizes it, and executes it through the appropriate Workshop-owned infrastructure.
+5. The adapter returns a structured outcome, including failure information and evidence references where available.
+6. The calling agent may use that outcome in a broader task, without being able to rewrite the underlying domain result or bypass host policy.
 
-See [Architecture](docs/ARCHITECTURE.md) for ownership boundaries and the initial design constraints.
+See [Architecture](docs/ARCHITECTURE.md) and [Profiles integration boundary](docs/PROFILES_INTEGRATION.md) for ownership boundaries and trust constraints.
 
 ## See it in a minute
 
@@ -43,6 +45,7 @@ The plugin adapter exists in source, but there is not yet a runnable end-to-end 
 ## Choose your next step
 
 - Read [Architecture](docs/ARCHITECTURE.md) for the system boundary and initial proof.
+- Read [Profiles integration](docs/PROFILES_INTEGRATION.md) for the identity/disclosure boundary.
 - Read [Implementation status](docs/IMPLEMENTATION_STATUS.md) for what exists versus what remains unverified.
 - Read [Documentation index](docs/README.md) for the documentation map.
 
