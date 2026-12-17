@@ -6,6 +6,8 @@ The strongest existing host-side candidate for the OpenClaw integration is [TheS
 
 This assessment is source inspection only. No ServerApp source was changed as part of this work, and no live identity provider or remote endpoint was contacted.
 
+At the time of this inspection, ServerApp exposed seven branches: `development`, `master`, and five additional feature/fix/work branches. That does not match the Workshop's canonical two-branch policy. This repository has not modified or deleted those refs; branch reconciliation belongs with the ServerApp owner.
+
 ## Existing ServerApp foundations
 
 - `src/ServerApp.Authentication/ServerAppOidcAuthentication.cs` registers separate human and CiAi-producer JWT bearer schemes.
