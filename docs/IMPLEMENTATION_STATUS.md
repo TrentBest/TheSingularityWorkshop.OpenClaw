@@ -8,8 +8,9 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
-- A GitHub Actions workflow that downloads the active `development` source archive, installs adapter dependencies, and runs the TypeScript check plus focused Node response tests on relevant pushes and pull requests.
+- A GitHub Actions workflow that downloads the active `development` source archive, installs adapter dependencies, and runs the TypeScript check plus focused Node tests on relevant pushes and pull requests.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
+- A source-grounded [Profiles integration boundary](PROFILES_INTEGRATION.md) describing how a trusted host may use Profiles without confusing identity mapping, disclosure, authentication, and authorization.
 - Documentation navigation in [Documentation index](README.md).
 
 ## Implemented in source, not yet runtime-verified
@@ -23,7 +24,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
-The successful CI run verifies TypeScript compilation against the configured OpenClaw SDK dependency set. A later workflow run adding focused response tests is pending; do not count those tests as passing until that run completes. The source-level safeguards are not yet proof that the plugin loads in a live Gateway or successfully invokes a Workshop host.
+The successful CI run [#49965388848](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49965388848) completed TypeScript validation and the focused response tests. A newer run [#49965594014](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49965594014) was queued at the latest check. These checks do not prove that the plugin loads in a live Gateway or successfully invokes a Workshop host.
 
 ## Validation status
 
@@ -33,7 +34,8 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 
 - Authenticated Workshop host endpoint and canonical host request/response contract.
 - Host-side identity, capability registry, authorization, and execution integration.
-- Focused automated tests for host-response media-type, JSON object validation, and operator endpoint policy have been added and are now part of CI; the latest CI result is pending. Broader transport/request-bound/timeout/denial coverage remains outstanding.
+- Profiles binding-store integration, authenticated principal resolution, and purpose-limited observer-context handoff.
+- Focused automated tests for host-response media-type, JSON object validation, and operator endpoint policy pass in run #49965388848; broader transport/request-bound/timeout/denial coverage remains outstanding.
 - A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
@@ -44,7 +46,8 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 ## Acceptance evidence required
 
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
-- [ ] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
+- [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
+- [x] Focused adapter response and endpoint-policy tests pass in CI.
 - [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.
 - [ ] Runtime inspection confirms `workshop_invoke` is registered in the running Gateway.
 - [ ] A real OpenClaw agent can invoke a host-registered capability.
@@ -52,6 +55,7 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 - [ ] Unknown and unauthorized requests fail closed.
 - [ ] Success and failure are returned as structured outcomes.
 - [ ] Evidence identifies the capability and execution result without leaking secrets.
+- [ ] Profile-derived agent context uses a host-authenticated observer and least-disclosure representation.
 - [ ] Setup and demonstration instructions work from a clean checkout.
 
 ## Publication and deployment
