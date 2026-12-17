@@ -114,7 +114,7 @@ test("rejects declared oversized responses before reading their body", async () 
     })
   });
   assert.equal(outcome.status, "failed");
-  assert.equal(outcome.error.code, "HOST_REQUEST_FAILED");
+  assert.equal(outcome.error.code, "HOST_RESPONSE_TOO_LARGE");
 });
 
 test("sanitizes transport errors and distinguishes timeouts", async () => {
@@ -130,4 +130,50 @@ test("sanitizes transport errors and distinguishes timeouts", async () => {
     fetchImpl: async () => { const error = new Error("deadline"); error.name = "TimeoutError"; throw error; }
   });
   assert.equal(timeout.error.code, "HOST_REQUEST_TIMEOUT");
+});
+
+test("cancels a streamed response when its actual bytes exceed the limit", async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(200 * 1024));
+      controller.enqueue(new Uint8Array(100 * 1024));
+    },
+    cancel() {
+      cancelled = true;
+    }
+  });
+
+  const outcome = await invokeConfiguredHost({
+    ...base,
+    fetchImpl: async () => new Response(body, {
+      headers: { "content-type": "application/json" }
+    })
+  });
+
+  assert.equal(cancelled, true);
+  assert.deepEqual(outcome, {
+    status: "failed",
+    error: {
+      code: "HOST_RESPONSE_TOO_LARGE",
+      message: "The host response exceeded the configured size limit."
+    }
+  });
+});
+
+test("rejects invalid UTF-8 host response bytes distinctly", async () => {
+  const outcome = await invokeConfiguredHost({
+    ...base,
+    fetchImpl: async () => new Response(new Uint8Array([0xff, 0xfe]), {
+      headers: { "content-type": "application/json" }
+    })
+  });
+
+  assert.deepEqual(outcome, {
+    status: "failed",
+    error: {
+      code: "INVALID_HOST_RESPONSE",
+      message: "The host response was not valid UTF-8 JSON."
+    }
+  });
 });
