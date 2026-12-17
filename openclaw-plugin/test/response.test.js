@@ -16,7 +16,7 @@ test("accepts valid vendor structured-suffix JSON media types", () => {
 
 test("accepts valid quoted media-type parameters including semicolons", () => {
   assert.equal(isJsonMediaType('application/json; profile="https://example.test/a;b"; charset=utf-8'), true);
-  assert.equal(isJsonMediaType(" application/json \\t; charset = utf-8 "), true);
+  assert.equal(isJsonMediaType(" application/json " + String.fromCharCode(9) + "; charset = utf-8 "), true);
 });
 
 test("rejects malformed media-type parameters and trailing separators", () => {
@@ -26,7 +26,7 @@ test("rejects malformed media-type parameters and trailing separators", () => {
     "application/json; =utf-8",
     "application/json; charset=",
     'application/json; profile="unterminated',
-    'application/json; profile="bad\\nvalue"',
+    'application/json; profile="bad' + String.fromCharCode(1) + 'value"',
     "application/json, text/plain"
   ]) {
     assert.equal(isJsonMediaType(header), false, header);
