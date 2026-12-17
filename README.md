@@ -1,0 +1,51 @@
+# The Singularity Workshop — OpenClaw
+
+**A governed integration between OpenClaw's agent runtime and deterministic capabilities from The Singularity Workshop.**
+
+OpenClaw can provide an agent runtime, tools, and interaction channels. The Workshop contributes domain-specific capabilities whose inputs, permissions, execution, and results can be made explicit and verifiable. This repository is the boundary between those worlds.
+
+> **Current status:** repository foundation and architecture documentation are being established. A working OpenClaw-to-Workshop capability invocation has not yet been demonstrated by this repository.
+
+## What
+
+This project is intended to let an external agent request a Workshop-owned capability through a narrow integration boundary, receive a structured result, and carry that result into a larger workflow.
+
+The integration must preserve a clear separation:
+
+- **OpenClaw** — external agent runtime and tool/channel integration.
+- **This repository** — adapters and contracts at the OpenClaw/Workshop boundary.
+- **Workshop capabilities** — authoritative domain behavior and deterministic operations where available.
+- **Host and execution infrastructure** — authorization, lifecycle, cancellation, and evidence.
+- **Hermit and CreatorNetwork** — content creation and audience/publishing experiences; they are consumers, not responsibilities to recreate here.
+
+## Why
+
+An agent should not need to reimplement a domain to use it. It should be able to discover an explicitly exposed capability, submit a well-formed request, be authorized by the host, and receive a result with enough structure and provenance to be inspected.
+
+The goal is not to replace OpenClaw or build a competing agent runtime. It is to make Workshop capabilities useful to OpenClaw while keeping domain authority and permissions outside the agent's control.
+
+## How
+
+The intended request path is:
+
+1. An OpenClaw-facing adapter receives a capability request.
+2. The boundary validates its shape and resolves the requested capability from an explicit allowlist.
+3. The trusted host authorizes and executes the operation through the appropriate Workshop-owned infrastructure.
+4. The adapter returns a structured outcome, including failure information and evidence references where available.
+5. The calling agent may use that outcome in a broader task, without being able to rewrite the underlying domain result or bypass host policy.
+
+See [Architecture](docs/ARCHITECTURE.md) for ownership boundaries and the initial design constraints.
+
+## See it in a minute
+
+There is not yet a runnable end-to-end demonstration. The first acceptance proof will show an OpenClaw agent invoking one allowlisted Workshop capability, receiving a structured result, and using that result in a useful downstream task. The proof must include reproducible setup, the actual request and response, authorization behavior, and a negative test for a denied operation.
+
+## Choose your next step
+
+- Read [Architecture](docs/ARCHITECTURE.md) for the system boundary and initial proof.
+- Read [Implementation status](docs/IMPLEMENTATION_STATUS.md) for what exists versus what remains unverified.
+- Read [Documentation index](docs/README.md) for the documentation map.
+
+## Development
+
+All ongoing work belongs on `development`. `master` is reserved as the immutable snapshot of the latest owner-authorized publication. NuGet publication and Pages deployment require explicit owner authorization.
