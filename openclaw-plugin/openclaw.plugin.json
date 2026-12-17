@@ -1,0 +1,16 @@
+{
+  "id": "workshop-capabilities",
+  "name": "The Singularity Workshop Capabilities",
+  "description": "Invoke explicitly configured Workshop capabilities through an authenticated host.",
+  "categories": ["developer-tools"],
+  "contracts": {
+    "tools": ["workshop_invoke"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}
