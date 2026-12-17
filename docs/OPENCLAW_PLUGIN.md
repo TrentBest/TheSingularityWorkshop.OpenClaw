@@ -56,7 +56,7 @@ The plugin source establishes tool registration and bounded outbound request beh
 ## Choose your next step
 
 - Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
-- Add unit tests for configuration rejection, request bounds, timeout, malformed responses, and host denials.
+- Run the focused host-response contract tests with `npm test`; expand coverage to configuration rejection, request bounds, timeout, and host denials as those seams are extracted.
 - Commit an npm lockfile so CI dependency installation is reproducible.
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
