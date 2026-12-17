@@ -7,13 +7,17 @@ export function isJsonMediaType(header) {
 export function parseHostResponse(raw) {
   try {
     if (!raw) throw new Error("Empty host response.");
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Host response must be a JSON object.");
+    }
+    return parsed;
   } catch {
     return {
       status: "failed",
       error: {
         code: "INVALID_HOST_RESPONSE",
-        message: "The host returned an empty or invalid JSON response."
+        message: "The host returned an empty, invalid, or non-object JSON response."
       }
     };
   }
