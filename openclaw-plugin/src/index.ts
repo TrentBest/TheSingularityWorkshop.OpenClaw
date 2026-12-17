@@ -1,5 +1,6 @@
 import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
+import { isJsonMediaType, parseHostResponse } from "./response.js";
 
 const MAX_REQUEST_BYTES = 64 * 1024;
 const MAX_RESPONSE_BYTES = 256 * 1024;
@@ -126,24 +127,12 @@ export default definePluginEntry({
             redirect: "error"
           });
 
-          const mediaType = response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
-          const isJson = mediaType === "application/json"
-            || (mediaType?.startsWith("application/") === true && mediaType.endsWith("+json"));
-          if (!isJson) {
+          if (!isJsonMediaType(response.headers.get("content-type"))) {
             throw new Error("Host response did not declare a JSON media type.");
           }
 
           const raw = await readBounded(response);
-          let hostBody: unknown;
-          try {
-            if (!raw) throw new Error("Empty host response.");
-            hostBody = JSON.parse(raw);
-          } catch {
-            hostBody = {
-              status: "failed",
-              error: { code: "INVALID_HOST_RESPONSE", message: "The host returned an empty or invalid JSON response." }
-            };
-          }
+          const hostBody = parseHostResponse(raw);
 
           const outcome = response.ok
             ? hostBody
