@@ -24,6 +24,7 @@ jobs:
         working-directory: openclaw-plugin
     steps:
       - name: Download active development source archive
+        working-directory: .
         run: |
           curl --fail --location --retry 3 \
             https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/refs/heads/development \
