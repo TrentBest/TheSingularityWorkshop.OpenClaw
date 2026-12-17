@@ -1,6 +1,7 @@
 import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { isJsonMediaType, parseHostResponse } from "./response.js";
+import { parseConfiguredEndpoint } from "./security.js";
 
 const MAX_REQUEST_BYTES = 64 * 1024;
 const MAX_RESPONSE_BYTES = 256 * 1024;
@@ -21,21 +22,8 @@ function jsonText(value: unknown): string {
 function configuredHost(): { endpoint: URL; token: string } | null {
   const endpointValue = process.env.WORKSHOP_CAPABILITY_ENDPOINT;
   const token = process.env.WORKSHOP_CAPABILITY_TOKEN;
-  if (!endpointValue || !token) return null;
-
-  try {
-    const endpoint = new URL(endpointValue);
-    const localHost = endpoint.hostname === "localhost"
-      || endpoint.hostname === "127.0.0.1"
-      || endpoint.hostname === "[::1]";
-    if (endpoint.protocol !== "https:" && !(endpoint.protocol === "http:" && localHost)) {
-      return null;
-    }
-    if (endpoint.username || endpoint.password || endpoint.hash) return null;
-    return { endpoint, token };
-  } catch {
-    return null;
-  }
+  const endpoint = parseConfiguredEndpoint(endpointValue, token);
+  return endpoint && token ? { endpoint, token } : null;
 }
 
 async function readBounded(response: Response): Promise<string> {
