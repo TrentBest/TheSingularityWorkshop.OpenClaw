@@ -25,7 +25,7 @@ This brief consumes, but does not replace, StoryBuilder's shared contracts:
 
 StoryBuilder owns canonical destination identity, authored scene/beat identities, revision lineage, shared chronology, and visitor handoff semantics. This repository owns the technical claims, local composition, controls, and runtime evidence.
 
-No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-asset revision IDs are invented here. StoryBuilder must author/export the canonical `storybuilder.authored-scene-beat.v1` manifest before an implementation claims to consume authored canon. The consumer must retain the exact manifest bytes and digest. The manifest is authored data, not proof that the scene ran or that referenced media has reproduction rights.
+No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-asset revision IDs are invented here. StoryBuilder must author/export the canonical `storybuilder.authored-scene-beat.v1` manifest before an implementation claims to consume authored canon. The consumer must retain the exact manifest bytes and digest. The manifest is authored data, not proof that the scene ran or that referenced media has reproduction rights. For every referenced visual asset, retain the exact asset/revision identity and StoryBuilder's author-declared rights status, holder, attribution, license, and source provenance; surface review-required or restricted states honestly. These fields are provenance, not a legal determination or automatic permission to reproduce, distribute, or derive media.
 
 ## Visitor journey
 
