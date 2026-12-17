@@ -8,7 +8,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
-- A GitHub Actions workflow that installs adapter dependencies and runs its TypeScript check on relevant `development` pushes and pull requests. Checkout explicitly targets the active `development` branch.
+- A GitHub Actions workflow that downloads the active `development` source archive, installs adapter dependencies, and runs its TypeScript check on relevant pushes and pull requests.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - Documentation navigation in [Documentation index](README.md).
 
@@ -21,7 +21,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
-These are source-level observations. They are not yet proof that the package type-checks, loads in a live Gateway, or successfully invokes a Workshop host.
+The successful CI run verifies TypeScript compilation against the configured OpenClaw SDK dependency set. The source-level safeguards are not yet proof that the plugin loads in a live Gateway or successfully invokes a Workshop host.
 
 ## Validation status
 
