@@ -153,7 +153,9 @@ export default definePluginEntry({
             status: "failed",
             error: {
               code: "HOST_REQUEST_FAILED",
-              message: error instanceof Error ? error.message : "The host request failed."
+              message: error instanceof Error && error.name === "TimeoutError"
+                ? "The host request timed out."
+                : "The host request could not be completed. Check the operator-managed host configuration and service health."
             }
           };
           return { content: [{ type: "text", text: jsonText(outcome) }], details: outcome };
