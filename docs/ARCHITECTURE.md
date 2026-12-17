@@ -14,7 +14,7 @@ This separation supports:
 - least-privilege capability exposure;
 - stable domain contracts independent of one agent runtime;
 - explicit validation and failure semantics;
-- host-controlled authorization and lifecycle;
+- host-controlled identity, authorization, and lifecycle;
 - inspectable results rather than opaque claims of completion.
 
 ## How
@@ -25,6 +25,8 @@ This separation supports:
 |---|---|
 | External agent runtime, tools, and channels | OpenClaw |
 | OpenClaw-specific integration adapters | This repository |
+| Entity profiles, claims, disclosure, and observer-specific representations | Profiles |
+| Authentication, principal establishment, and authorization enforcement | Trusted host / security infrastructure |
 | Content-production planning and editorial workflow | Hermit |
 | Audience, creator identity, and publication delivery | CreatorNetwork |
 | Narrative structure, scenes, and beats | StoryBuilder |
@@ -43,11 +45,15 @@ OpenClaw may request an operation. It must not be able to grant itself permissio
 
 The trusted host is responsible for:
 1. authenticating the caller where required;
-2. resolving the requested capability against an explicit allowlist;
-3. validating the request against the capability contract;
-4. applying authorization and execution policy;
-5. enforcing cancellation, timeout, and resource limits;
-6. returning a structured outcome and available evidence.
+2. resolving provider-qualified identity bindings only after authentication;
+3. evaluating Profiles disclosure policy for the authenticated observer and the specific context purpose;
+4. resolving the requested capability against an explicit allowlist;
+5. validating the request against the capability contract;
+6. separately authorizing the capability invocation and any profile-context handoff;
+7. enforcing cancellation, timeout, and resource limits;
+8. returning a structured outcome and available evidence.
+
+Profiles supplies domain semantics and projection behavior; it does not authenticate callers or enforce authorization across host boundaries. A profile identity binding is a mapping contract, not proof of authentication or account ownership. See [Profiles integration boundary](PROFILES_INTEGRATION.md) for the detailed invariants.
 
 An adapter must fail closed when required identity, authorization, capability, or validation information is absent.
 
@@ -60,10 +66,12 @@ OpenClaw agent
 OpenClaw integration adapter
     |
     v
-Request validation + capability allowlist
+Trusted host establishes authenticated principal
+    |
+    +----> Profiles binding lookup + observer-specific projection
     |
     v
-Trusted host authorization
+Capability validation + host authorization
     |
     v
 Workshop-owned capability / governed execution
@@ -75,7 +83,7 @@ Structured outcome + evidence
 OpenClaw agent continues its task
 ```
 
-The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization. The Workshop host endpoint and canonical response contract remain to be implemented and verified.
+The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization or resolve profile identity. The Workshop host endpoint and canonical response contract remain to be implemented and verified.
 
 ### First acceptance proof
 
@@ -89,12 +97,22 @@ The first vertical slice should:
 
 A suitable first capability should be deterministic, low-risk, and independent of content publishing. Once the boundary is proven, Hermit can consume it as one of its production capabilities without moving Hermit's editorial workflow into this repository.
 
+### Profile-context acceptance proof
+
+Before any profile-derived information is passed to an agent, demonstrate:
+- a host-authenticated principal mapped to a profile through a protected binding store;
+- a purpose-specific observer representation rather than a raw `Profile`;
+- a negative case for an unknown subject, excluded observer, undisclosed claim, and missing authorization;
+- no leakage of private identity links, credentials, or unrelated claims.
+
+These are future host-backed acceptance criteria, not current plugin features.
+
 ## See it in a minute
 
-No end-to-end invocation is currently available. The diagram above is the intended trust boundary, not a screenshot or proof of a running integration. The implementation status document records this distinction.
+No end-to-end invocation or profile-context handoff is currently available. The diagrams above are the intended trust boundary, not screenshots or proof of a running integration. The implementation status document records this distinction.
 
 ## Choose your next step
 
-- Establish the transport adapter against the actual supported OpenClaw interface.
+- Establish the authenticated host and identity/session contract before implementing profile lookup.
 - Implement and test the narrow capability contract and fail-closed host boundary.
 - Add a reproducible end-to-end proof before claiming operational integration.
