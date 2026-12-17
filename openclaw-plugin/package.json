@@ -1,0 +1,32 @@
+{
+  "name": "@thesingularityworkshop/openclaw-workshop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A least-privilege OpenClaw tool bridge to an authenticated Workshop capability host.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.24-beta.2"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "openclaw": "2026.3.24-beta.2",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "openclaw": {
+    "extensions": ["./src/index.ts"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    }
+  }
+}
