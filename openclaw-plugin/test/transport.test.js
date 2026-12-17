@@ -41,6 +41,31 @@ test("sends the versioned request to the fixed endpoint with operator bearer tok
   assert.deepEqual(outcome, { status: "succeeded", result: { label: "Example" } });
 });
 
+
+test("rejects non-serializable input without throwing or making a network call", async () => {
+  const circular = {};
+  circular.self = circular;
+  let called = false;
+
+  for (const input of [circular, { amount: 1n }]) {
+    const outcome = await invokeConfiguredHost({
+      ...base,
+      input,
+      fetchImpl: async () => { called = true; throw new Error("must not run"); }
+    });
+
+    assert.deepEqual(outcome, {
+      status: "rejected",
+      error: {
+        code: "INVALID_REQUEST",
+        message: "The capability request could not be serialized as JSON."
+      }
+    });
+  }
+
+  assert.equal(called, false);
+});
+
 test("rejects oversized requests before making a network call", async () => {
   let called = false;
   const outcome = await invokeConfiguredHost({
