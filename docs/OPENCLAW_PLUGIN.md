@@ -41,7 +41,7 @@ The host must treat every field as untrusted. It must authenticate the caller, r
 
 ### Response behavior
 
-The adapter returns the host's JSON response as tool text and structured details. A non-success HTTP response is represented as a failed tool outcome with its HTTP status and parsed host body. Missing configuration, invalid host responses, transport errors, timeout, and size-limit violations are surfaced as failures.
+The adapter returns the host's JSON response as tool text and structured details. A non-success HTTP response is represented as a failed tool outcome with its HTTP status and parsed host body. Missing configuration, invalid host responses, transport errors, timeout, and size-limit violations are surfaced as failures. Transport failure text is deliberately generic (with a distinct timeout message) so low-level exception details and potentially sensitive endpoint information are not reflected to the agent.
 
 The host response schema is deliberately not frozen here. It must be agreed with the actual host owner before the first end-to-end acceptance proof; the adapter must not invent evidence identifiers or claim a success the host did not report.
 
@@ -51,11 +51,12 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The plugin source currently establishes the tool registration and bounded outbound request behavior. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The plugin source currently establishes the tool registration and bounded outbound request behavior. A GitHub Actions workflow now runs a TypeScript check when adapter source changes; the workflow has not yet been observed passing, and it is not a substitute for adapter tests. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
 - Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
 - Add unit tests for configuration rejection, request bounds, timeout, malformed responses, and host denials.
+- Commit an npm lockfile so CI dependency installation is reproducible.
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
