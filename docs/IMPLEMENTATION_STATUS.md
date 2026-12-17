@@ -8,7 +8,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
-- A GitHub Actions workflow that downloads the active `development` source archive, installs adapter dependencies, and runs its TypeScript check on relevant pushes and pull requests.
+- A GitHub Actions workflow that downloads the active `development` source archive, installs adapter dependencies, and runs the TypeScript check plus focused Node response tests on relevant pushes and pull requests.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - Documentation navigation in [Documentation index](README.md).
 
@@ -18,11 +18,11 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Operator-configured host endpoint and bearer token (not model-controlled arguments).
 - HTTPS enforcement for non-loopback host endpoints.
 - Request and response size limits, redirect rejection, and a bounded request timeout.
-- Host responses must declare a JSON media type and decode as valid UTF-8; non-JSON media types fail closed.
+- Host responses must declare a JSON media type and decode as valid UTF-8 JSON objects; empty, malformed, null, scalar, and array payloads fail closed.
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
-The successful CI run verifies TypeScript compilation against the configured OpenClaw SDK dependency set. The source-level safeguards are not yet proof that the plugin loads in a live Gateway or successfully invokes a Workshop host.
+The successful CI run verifies TypeScript compilation against the configured OpenClaw SDK dependency set. A later workflow run adding focused response tests is pending; do not count those tests as passing until that run completes. The source-level safeguards are not yet proof that the plugin loads in a live Gateway or successfully invokes a Workshop host.
 
 ## Validation status
 
@@ -32,7 +32,7 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 
 - Authenticated Workshop host endpoint and canonical host request/response contract.
 - Host-side identity, capability registry, authorization, and execution integration.
-- Focused automated tests for host-response media-type and JSON parsing behavior have been added and are now part of CI; broader transport/configuration/timeout/denial coverage remains outstanding.
+- Focused automated tests for host-response media-type and JSON object validation have been added and are now part of CI; their latest CI result is pending. Broader transport/configuration/timeout/denial coverage remains outstanding.
 - A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
