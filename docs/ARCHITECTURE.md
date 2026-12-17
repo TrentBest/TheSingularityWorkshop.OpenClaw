@@ -75,7 +75,7 @@ Structured outcome + evidence
 OpenClaw agent continues its task
 ```
 
-The exact OpenClaw protocol and transport are implementation decisions to verify against the selected supported OpenClaw integration surface. No wire protocol is asserted by this architecture document.
+The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization. The Workshop host endpoint and canonical response contract remain to be implemented and verified.
 
 ### First acceptance proof
 
