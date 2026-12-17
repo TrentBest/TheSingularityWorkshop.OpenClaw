@@ -27,6 +27,10 @@ StoryBuilder owns canonical destination identity, authored scene/beat identities
 
 No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-asset revision IDs are invented here. StoryBuilder must author/export the canonical `storybuilder.authored-scene-beat.v1` manifest before an implementation claims to consume authored canon. The consumer must retain the exact manifest bytes and digest. The manifest is authored data, not proof that the scene ran or that referenced media has reproduction rights. For every referenced visual asset, retain the exact asset/revision identity and StoryBuilder's author-declared rights status, holder, attribution, license, and source provenance; surface review-required or restricted states honestly. These fields are provenance, not a legal determination or automatic permission to reproduce, distribute, or derive media.
 
+### Coordination status
+
+The handoff remains pending. On 2026-12-17, the StoryBuilder `development` roster at [revision 7e6a2bf](https://github.com/TrentBest/StoryBuilder/commit/7e6a2bff9b768f95236f92f82dc2e16066f7a597) was inspected and does not yet list OpenClaw as a registered experience. [StoryBuilder issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open; its ten comments are owner-authored requests and status updates, with no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern supplied yet. Until that authored handoff arrives, this repository must keep the observatory proposal non-canonical and must not fabricate destination or scene identities.
+
 ## Visitor journey
 
 The proposed instrument is a capability observatory/archive, not a generic space corridor.
