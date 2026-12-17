@@ -28,8 +28,8 @@ async function readBounded(response) {
       if (done) break;
       total += value.byteLength;
       if (total > MAX_RESPONSE_BYTES) {
-        await reader.cancel();
-        throw new Error("Host response exceeded the configured size limit.");
+        await reader.cancel().catch(() => {});
+        throw new ResponseTooLargeError("Host response exceeded the configured size limit.");
       }
       chunks.push(value);
     }
