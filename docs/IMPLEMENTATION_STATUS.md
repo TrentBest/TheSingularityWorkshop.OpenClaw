@@ -18,6 +18,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Operator-configured host endpoint and bearer token (not model-controlled arguments).
 - HTTPS enforcement for non-loopback host endpoints.
 - Request and response size limits, redirect rejection, and a bounded request timeout.
+- Operator endpoint parsing requires both endpoint and token, enforces HTTPS except explicit loopback HTTP development hosts, and rejects unsupported schemes, URL credentials, and fragments.
 - Host responses must declare a JSON media type and decode as valid UTF-8 JSON objects; empty, malformed, null, scalar, and array payloads fail closed.
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
@@ -32,7 +33,7 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 
 - Authenticated Workshop host endpoint and canonical host request/response contract.
 - Host-side identity, capability registry, authorization, and execution integration.
-- Focused automated tests for host-response media-type and JSON object validation have been added and are now part of CI; their latest CI result is pending. Broader transport/configuration/timeout/denial coverage remains outstanding.
+- Focused automated tests for host-response media-type, JSON object validation, and operator endpoint policy have been added and are now part of CI; the latest CI result is pending. Broader transport/request-bound/timeout/denial coverage remains outstanding.
 - A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
