@@ -18,6 +18,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Operator-configured host endpoint and bearer token (not model-controlled arguments).
 - HTTPS enforcement for non-loopback host endpoints.
 - Request and response size limits, redirect rejection, and a bounded request timeout.
+- Host responses must declare a JSON media type and decode as valid UTF-8; non-JSON media types fail closed.
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
