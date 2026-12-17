@@ -32,7 +32,7 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 
 ## Not yet implemented or demonstrated
 
-- Authenticated Workshop host endpoint and canonical host request/response contract.
+- Generic authenticated Workshop capability endpoint and canonical Openclaw request/response contract. ServerApp is the strongest existing host-side candidate, but its current listener exposes only liveness and the CiAi artifact-notice receiver; it has no generic capability registry/invocation route.
 - Host-side identity, capability registry, authorization, and execution integration.
 - Profiles binding-store integration, authenticated principal resolution, and purpose-limited observer-context handoff.
 - Focused automated tests for host-response media-type, JSON object validation, and operator endpoint policy pass in run #49965388848; broader transport/request-bound/timeout/denial coverage remains outstanding.
