@@ -31,7 +31,7 @@ The transport-hardening runs [#49970730354](https://github.com/TrentBest/TheSing
 
 ## Validation status
 
-The repository's Git server uses SHA-256 object format, which caused the standard SHA-1 checkout client to fail. The workflow therefore avoids Git object negotiation and downloads the codeload archive for the exact event revision (`github.event.pull_request.head.sha || github.sha`), rather than the moving `development` branch. Run [#49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009) completed successfully using this exact-SHA archive workflow. Dependency installation still uses `npm install` because no committed lockfile exists; lockfile-based reproducibility remains open.
+The repository's Git server uses SHA-256 object format, which caused the standard SHA-1 checkout client to fail. The workflow therefore avoids Git object negotiation and downloads the codeload archive for the exact event revision (`github.event.pull_request.head.sha || github.sha`), rather than the moving `development` branch. The latest complete parser and transport test suite passed exact-event-SHA run [#49978380030](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49978380030) against source commit [9c0d60f](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/9c0d60f12430c5e2df6c253e5498b5ecdb714aa540fbf83d3f5647034e9d9e67). The current `development` tip is [463e867](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/463e86767e3f78ddbb2f63439e04e8bcfc1d996000963a5eb0bc18aa57562b12); comparison confirms its six commits after the tested source revision modify documentation only (`IMPLEMENTATION_STATUS.md`, `OPENCLAW_PLUGIN.md`, and `STORYBUILDER_EXPERIENCE_BRIEF.md`), not implementation or tests. Dependency installation still uses `npm install` because no committed lockfile exists; lockfile-based reproducibility remains open.
 
 ## Not yet implemented or demonstrated
 
@@ -50,7 +50,7 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
 - [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
-- [x] Focused adapter response and endpoint-policy tests pass in CI, including complete JSON media-type and parameter syntax validation (exact-SHA run [#49973642421](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49973642421)).
+- [x] Focused adapter response and endpoint-policy tests pass in CI, including complete JSON media-type and parameter syntax validation (latest complete exact-SHA suite: [#49978380030](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49978380030)).
 - [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies (CI currently exports, but does not yet consume, the generated lockfile).
 - [x] Exact-event-SHA archive workflow completes successfully.
 - [x] Mocked transport tests cover bounded requests, declared response limits, structured host denials, timeout normalization, and sanitized transport errors.
