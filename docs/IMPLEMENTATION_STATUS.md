@@ -24,7 +24,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
-The latest plugin-validation run [#49965594014](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49965594014) completed successfully against source commit `778b02a266c4843e0972cf82f543d7985fc695a54c4516fce6d67379bf0f2614`. It passed the TypeScript check and focused Node tests, including the extracted operator endpoint policy. Subsequent commits updated documentation only. These checks do not prove that the plugin loads in a live Gateway or successfully invokes a Workshop host.
+The latest plugin-validation run [#49970751838](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49970751838) completed successfully against source commit `9593868c539b00814d2fed28a4433820d1c5893b5341b0ee3d42f54f62f017aa`. It passed the TypeScript check and expanded Node tests for the extracted host transport: versioned request construction and operator bearer header, preflight request-size rejection, JSON media-type and object-response validation, preservation of host denial details on non-success HTTP status, declared response-size rejection, and sanitized network/timeout outcomes. These checks do not prove that the plugin loads in a live Gateway or successfully invokes a Workshop host.
 
 ## Validation status
 
