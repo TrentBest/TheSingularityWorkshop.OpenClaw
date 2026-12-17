@@ -21,7 +21,7 @@ Set these environment variables in the OpenClaw Gateway process environment:
 
 Do not place credentials in prompts, tool arguments, source files, or committed configuration. Use the deployment's secret-management mechanism to inject the token.
 
-The adapter rejects missing configuration, non-HTTPS remote endpoints, URL user-info/fragments, redirects, oversized requests/responses, and requests exceeding its timeout.
+The adapter rejects missing configuration, non-HTTPS remote endpoints, URL user-info/fragments, redirects, oversized requests/responses, and requests exceeding its timeout. Host responses must declare `application/json` or an `application/*+json` media type and contain valid UTF-8 JSON; non-JSON media types fail closed, while empty or malformed JSON is surfaced as an invalid-host-response outcome.
 
 ### Request contract
 
@@ -41,7 +41,7 @@ The host must treat every field as untrusted. It must authenticate the caller, r
 
 ### Response behavior
 
-The adapter returns the host's JSON response as tool text and structured details. A non-success HTTP response is represented as a failed tool outcome with its HTTP status and parsed host body. Missing configuration, invalid host responses, transport errors, timeout, and size-limit violations are surfaced as failures. Transport failure text is deliberately generic (with a distinct timeout message) so low-level exception details and potentially sensitive endpoint information are not reflected to the agent.
+The adapter returns the host's JSON response as tool text and structured details. A non-success HTTP response is represented as a failed tool outcome with its HTTP status and parsed host body. Missing configuration, non-JSON or invalid host responses, transport errors, timeout, and size-limit violations are surfaced as failures. Transport failure text is deliberately generic (with a distinct timeout message) so low-level exception details and potentially sensitive endpoint information are not reflected to the agent.
 
 The host response schema is deliberately not frozen here. It must be agreed with the actual host owner before the first end-to-end acceptance proof; the adapter must not invent evidence identifiers or claim a success the host did not report.
 
