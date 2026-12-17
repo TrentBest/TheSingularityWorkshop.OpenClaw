@@ -8,7 +8,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
-- A GitHub Actions workflow that installs the adapter dependencies and runs its TypeScript check on relevant `development` pushes and pull requests.
+- A GitHub Actions workflow that installs adapter dependencies and runs its TypeScript check on relevant `development` pushes and pull requests. Checkout explicitly targets the active `development` branch.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - Documentation navigation in [Documentation index](README.md).
 
@@ -19,8 +19,13 @@ This page distinguishes repository artifacts from capabilities that have been de
 - HTTPS enforcement for non-loopback host endpoints.
 - Request and response size limits, redirect rejection, and a bounded request timeout.
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
+- Sanitized transport errors that do not echo low-level exception details to the agent.
 
 These are source-level observations. They are not yet proof that the package type-checks, loads in a live Gateway, or successfully invokes a Workshop host.
+
+## Validation status
+
+The first GitHub Actions run failed during checkout, before Node setup, dependency installation, or TypeScript checking. Its log reported that the event commit SHA could not be fetched from the remote branch. The workflow was changed to explicitly check out `development` rather than relying on the event SHA. A successful run against that adjustment has not yet been observed; no type-check pass is claimed.
 
 ## Not yet implemented or demonstrated
 
