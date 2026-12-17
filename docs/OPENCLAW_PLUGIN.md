@@ -64,3 +64,8 @@ The plugin source establishes tool registration and bounded outbound request beh
 - Commit an npm lockfile so CI dependency installation is reproducible.
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
+
+
+## Transport test coverage
+
+The Node test suite exercises the actual transport implementation with injected fetch responses: versioned request body and operator bearer header, redirect rejection configuration, request-size rejection before network I/O, non-JSON response rejection, declared oversized response rejection, structured non-success host outcomes, timeout normalization, and sanitized transport failures. These are adapter-level tests, not a substitute for host-backed authorization or end-to-end Gateway acceptance tests.
