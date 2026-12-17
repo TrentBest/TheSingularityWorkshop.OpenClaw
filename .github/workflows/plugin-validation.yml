@@ -38,3 +38,5 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Type-check OpenClaw adapter
         run: npm run typecheck
+      - name: Run adapter response tests
+        run: npm test
