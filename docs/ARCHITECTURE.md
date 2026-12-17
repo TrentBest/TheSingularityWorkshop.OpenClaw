@@ -83,7 +83,9 @@ Structured outcome + evidence
 OpenClaw agent continues its task
 ```
 
-The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization or resolve profile identity. The Workshop host endpoint and canonical response contract remain to be implemented and verified.
+The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization or resolve profile identity.
+
+Host discovery identified [ServerApp](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp) as the strongest existing host-side candidate. Its current source provides separate human and CiAi-producer OIDC schemes, a Profiles-backed external-identity binding adapter, and a loopback HTTP host for liveness plus the CiAi artifact-notice receiver. It does **not** currently expose a generic Workshop capability registry/invocation endpoint or an OpenClaw contract. The human OIDC/profile-resolution and read-versus-decision policy exist as host services, but there is no mapped human capability endpoint and no live issuer/token exchange evidence. See [Host discovery](HOST_DISCOVERY.md). The OpenClaw host endpoint and canonical response contract therefore remain to be agreed with the host owner and implemented.
 
 ### First acceptance proof
 
