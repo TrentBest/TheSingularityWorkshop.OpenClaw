@@ -1,0 +1,106 @@
+# OpenClaw Archive / Capability Observatory — StoryBuilder experience brief
+
+**Status:** proposed consumer brief; not canonical StoryBuilder scene content  
+**Experience owner:** TheSingularityWorkshop.OpenClaw  
+**Narrative and continuity owner:** StoryBuilder  
+**Navigation target:** first-person observatory, subject to actual runtime capability  
+**Pages status:** not implemented; no Pages workflow, scene runtime, or deployment is claimed
+
+## Purpose
+
+Introduce OpenClaw as an external agent runtime and this repository as the narrow Workshop adapter boundary. Let visitors inspect how an agent request crosses into a trusted Workshop host, where identity, capability resolution, authorization, execution, and evidence belong.
+
+The experience must teach one central rule: **the agent may request; only the trusted host may authorize and report execution.**
+
+## Canonical StoryBuilder handoff
+
+This brief consumes, but does not replace, StoryBuilder's shared contracts:
+
+- [Authored scene/beat contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md)
+- [Normative authored-scene-beat.v1 schema](https://github.com/TrentBest/StoryBuilder/blob/development/contracts/authored-scene-beat.v1.schema.json)
+- [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
+- [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)
+- [Jazz Hands Visual Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/JAZZ_HANDS_VISUAL_CONTRACT.md)
+- [Repository Experience Brief template](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md)
+
+StoryBuilder owns canonical destination identity, authored scene/beat identities, revision lineage, shared chronology, and visitor handoff semantics. This repository owns the technical claims, local composition, controls, and runtime evidence.
+
+No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-asset revision IDs are invented here. StoryBuilder must author/export the canonical `storybuilder.authored-scene-beat.v1` manifest before an implementation claims to consume authored canon. The consumer must retain the exact manifest bytes and digest. The manifest is authored data, not proof that the scene ran or that referenced media has reproduction rights.
+
+## Visitor journey
+
+The proposed instrument is a capability observatory/archive, not a generic space corridor.
+
+| Sequence | Station / beat | Visitor learns | Evidence classification today |
+|---:|---|---|---|
+| 1 | Threshold: Agent Runtime Dock | OpenClaw supplies the external agent runtime; it is not Workshop domain authority. | Implemented adapter architecture; cinematic scene planned |
+| 2 | Adapter Instrument | `workshop_invoke` accepts a capability identifier and object input; endpoint and bearer token are operator-configured, not model arguments. | Implemented in source; exact-SHA CI verified for adapter tests |
+| 3 | Trust Boundary / Host Gate | The host must authenticate the caller, resolve an allowlisted capability, validate input, and authorize independently. | Architecture/design contract; generic host route not implemented |
+| 4 | Capability Foundry | A host-registered Workshop capability executes under domain ownership and bounded policy. | Planned; no live capability registry or invocation demonstrated |
+| 5 | Evidence Archive / Visitor Handoff | Structured outcomes and evidence must come from the host; build, tests, deployment, and runtime proof are separate. | Adapter returns host response; real host evidence propagation not demonstrated |
+
+The opening should target StoryBuilder's concise cinematic sequence and provide **Skip / Explore now** immediately, plus Replay. Essential meaning must remain available without sound; audio must not autoplay. Reduced-motion, keyboard, focus, and narrow-screen behavior are acceptance requirements, not optional decoration.
+
+## Diegetic instruments
+
+- **Runtime Dock:** identify OpenClaw and the supported native plugin surface.
+- **Adapter Instrument:** show the actual versioned request envelope, operator-controlled destination, and transport bounds.
+- **Trust Gate:** show distinct caller authentication, capability lookup, authorization, and execution stages. Until host-backed tests exist, this is explicitly a conceptual flow—not an interactive authorization decision.
+- **Evidence Archive:** expose the exact source revision, CI run, test scope, and remaining gaps from repository-owned structured status.
+- **Workshop Return / Related Domains:** link to the actual host candidate and StoryBuilder; links are navigation, not claims of integration.
+
+The future first-person control grammar should use WASD / arrows, mouse look where supported, left-click interaction, visible pointer-capture state, and Escape to release capture. Keyboard-accessible status, navigation, and skip controls must remain usable without pointer lock. If the actual runtime cannot meet this contract, label the delivered experience as a prototype rather than silently substituting a conventional page.
+
+## Technical truth and evidence policy
+
+The visitor-facing status model must distinguish:
+
+- **Implemented:** present in the identified source revision.
+- **Verified:** supported by a named successful test, workflow, benchmark, or reproducible observation at an exact revision.
+- **Illustrative:** conceptual diagram, authored fixture, or teaching model.
+- **Planned:** intended but not implemented.
+- **Fictional framing:** in-world language that makes no software capability claim.
+
+The current passing adapter workflow is [run #49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009). It validates the exact event-SHA archive, TypeScript, and mocked Node adapter tests. It does not prove a live Gateway, authenticated host, host authorization, capability execution, or Pages deployment.
+
+The future evidence wall must keep separate:
+1. source revision;
+2. build and test run;
+3. Pages artifact assembly;
+4. deployment authorization and deployment run;
+5. independently observed public route;
+6. browser/device interaction acceptance;
+7. live host/Gateway invocation and evidence.
+
+A successful build must never be presented as deployment or runtime proof. A simulated allow/deny animation must never be presented as a real host decision.
+
+## Cross-repository ownership
+
+- StoryBuilder: canonical narrative, scene/beat identity, destination continuity, and visitor handoffs.
+- OpenClaw: plugin adapter, transport behavior, technical claims, local controls, and its own test/evidence wall.
+- Trusted host (candidate under discussion: ServerApp): caller authentication, capability registry, authorization, execution, and authoritative evidence.
+- Profiles: profile semantics and disclosure projections through trusted host infrastructure; not authentication or authorization.
+- Renderer / Visualize: only claim their representation/execution contracts after a real integration path is implemented and verified.
+- CreatorNetwork / SingularitySFX: optional media and sound only under their actual contracts and rights metadata.
+
+## Open decisions for StoryBuilder coordination
+
+1. Assign or confirm the stable destination identity and canonical scene/revision/beat manifest for this repository.
+2. Confirm whether the proposed observatory premise fits existing Workshop chronology and shared visitor continuity.
+3. Confirm the canonical Jazz Hands asset/reference and destination return route.
+4. Advise whether the trust-boundary interaction should reuse an existing shared instrument pattern or be authored as a new reusable StoryBuilder pattern.
+5. Confirm the expected machine-readable destination declaration and evidence-reference shape for this consumer.
+
+## Acceptance gates
+
+- [ ] StoryBuilder confirms destination identity and exports the canonical authored scene/beat manifest.
+- [ ] Local experience composition references exact scene and asset revisions without copying StoryBuilder identity.
+- [ ] A source-backed opening accurately distinguishes adapter behavior from host behavior.
+- [ ] Skip, Replay, sound-off, reduced-motion, keyboard, focus, and narrow-screen paths pass.
+- [ ] The observatory is genuinely navigable in the selected runtime, or is explicitly labelled as a prototype.
+- [ ] Every capability claim links to exact source/test/evidence.
+- [ ] Trust-gate success/denial is driven by a real host result before being presented as live.
+- [ ] Pages artifact, deployment, public route, and device/runtime acceptance are reported separately.
+- [ ] Publication/deployment occurs only after explicit owner authorization.
+
+**No Pages deployment, publication, or release is authorized by this brief.**
