@@ -60,11 +60,26 @@ function failed(code, message) {
 }
 
 export async function invokeConfiguredHost({ endpoint, token, capabilityId, input, fetchImpl = fetch }) {
-  const requestBody = JSON.stringify({
-    contractVersion: "1",
-    capabilityId,
-    input
-  });
+  let requestBody;
+  try {
+    requestBody = JSON.stringify({
+      contractVersion: "1",
+      capabilityId,
+      input
+    });
+  } catch {
+    return {
+      status: "rejected",
+      error: { code: "INVALID_REQUEST", message: "The capability request could not be serialized as JSON." }
+    };
+  }
+
+  if (typeof requestBody !== "string") {
+    return {
+      status: "rejected",
+      error: { code: "INVALID_REQUEST", message: "The capability request could not be serialized as JSON." }
+    };
+  }
 
   if (new TextEncoder().encode(requestBody).byteLength > MAX_REQUEST_BYTES) {
     return {
