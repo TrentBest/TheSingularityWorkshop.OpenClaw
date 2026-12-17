@@ -16,19 +16,20 @@ test("rejects non-JSON and missing media types", () => {
   assert.equal(isJsonMediaType(null), false);
 });
 
-test("parses valid host JSON without reshaping it", () => {
+test("parses valid host JSON objects without reshaping them", () => {
   const outcome = { status: "rejected", error: { code: "NOT_ALLOWED" } };
   assert.deepEqual(parseHostResponse(JSON.stringify(outcome)), outcome);
 });
 
-test("converts empty and malformed host bodies into explicit failures", () => {
-  for (const raw of ["", "{not-json"]) {
-    assert.deepEqual(parseHostResponse(raw), {
-      status: "failed",
-      error: {
-        code: "INVALID_HOST_RESPONSE",
-        message: "The host returned an empty or invalid JSON response."
-      }
-    });
+test("rejects empty, malformed, null, scalar, and array host bodies", () => {
+  const expected = {
+    status: "failed",
+    error: {
+      code: "INVALID_HOST_RESPONSE",
+      message: "The host returned an empty, invalid, or non-object JSON response."
+    }
+  };
+  for (const raw of ["", "{not-json", "null", "42", "\"text\"", "[]"]) {
+    assert.deepEqual(parseHostResponse(raw), expected, raw);
   }
 });
