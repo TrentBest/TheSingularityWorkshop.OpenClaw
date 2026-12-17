@@ -23,13 +23,10 @@ jobs:
       run:
         working-directory: openclaw-plugin
     steps:
-      - name: Download active development source archive
-        working-directory: .
-        run: |
-          curl --fail --location --retry 3 \
-            https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/refs/heads/development \
-            --output /tmp/workshop-openclaw.tar.gz
-          tar -xzf /tmp/workshop-openclaw.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
+      - name: Check out the event source revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -38,5 +35,5 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Type-check OpenClaw adapter
         run: npm run typecheck
-      - name: Run adapter response tests
+      - name: Run adapter response and transport tests
         run: npm test
