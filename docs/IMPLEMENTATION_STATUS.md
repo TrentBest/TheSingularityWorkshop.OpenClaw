@@ -12,6 +12,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - A source-grounded [Profiles integration boundary](PROFILES_INTEGRATION.md) describing how a trusted host may use Profiles without confusing identity mapping, disclosure, authentication, and authorization.
 - Documentation navigation in [Documentation index](README.md).
+- A proposed, explicitly non-canonical [StoryBuilder Archive / Capability Observatory experience brief](STORYBUILDER_EXPERIENCE_BRIEF.md) aligned to StoryBuilder's current scene/beat and cinematic Pages contracts.
 
 ## Implemented in source, not yet runtime-verified
 
