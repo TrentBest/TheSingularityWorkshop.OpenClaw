@@ -20,7 +20,16 @@ test("accepts RFC 6750 bearer-token characters and padding", () => {
 });
 
 test("rejects blank or unsafe bearer tokens before configuration is accepted", () => {
-  for (const token of ["", " ", "secret with spaces", "secret\\tvalue", "secret\\r\\nInjected: true", "secret:colon", "token\\u0000", "tökén"]) {
+  for (const token of [
+    "",
+    " ",
+    "secret with spaces",
+    "secret" + String.fromCharCode(9) + "value",
+    "secret" + String.fromCharCode(13, 10) + "Injected: true",
+    "secret:colon",
+    "token" + String.fromCharCode(0),
+    "tökén"
+  ]) {
     assert.equal(parseConfiguredEndpoint("https://host.example/capabilities", token), null);
   }
 });
