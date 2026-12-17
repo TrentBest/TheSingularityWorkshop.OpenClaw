@@ -23,10 +23,15 @@ jobs:
       run:
         working-directory: openclaw-plugin
     steps:
-      - name: Check out the event source revision
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Download the exact event source archive
+        working-directory: .
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/${SOURCE_SHA}" \
+            --output /tmp/workshop-openclaw.tar.gz
+          tar -xzf /tmp/workshop-openclaw.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
