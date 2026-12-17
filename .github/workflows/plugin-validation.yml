@@ -23,8 +23,10 @@ jobs:
       run:
         working-directory: openclaw-plugin
     steps:
-      - name: Check out source
+      - name: Check out active development source
         uses: actions/checkout@v4
+        with:
+          ref: development
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
