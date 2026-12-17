@@ -35,7 +35,7 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 - Generic authenticated Workshop capability endpoint and canonical OpenClaw request/response contract. ServerApp is the strongest existing host-side candidate, but its current listener exposes only liveness and the CiAi artifact-notice receiver; it has no generic capability registry/invocation route.
 - Host-side identity, capability registry, authorization, and execution integration.
 - Profiles binding-store integration, authenticated principal resolution, and purpose-limited observer-context handoff.
-- Focused automated tests now cover JSON media types and object parsing, operator endpoint policy, transport request shape and bearer-header placement, request-size rejection before network I/O, response-size rejection, structured non-success host outcomes, and sanitized timeout/transport failures. These tests exercise the adapter boundary with mocked fetch responses; they do not prove host-side authorization or live capability execution.
+- Focused automated tests cover JSON media types and object parsing, operator endpoint policy, transport request shape and bearer-header placement, request-size rejection before network I/O, declared and streamed response-size rejection (including cancellation of an oversized stream), invalid UTF-8, structured non-success host outcomes, and sanitized timeout/transport failures. The newest stream-cancellation and invalid-UTF-8 tests are included in the pending exact-event-SHA run #49971225009. These tests exercise the adapter boundary with mocked fetch responses; they do not prove host-side authorization or live capability execution.
 - A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
@@ -49,7 +49,8 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 - [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
 - [x] Focused adapter response and endpoint-policy tests pass in CI.
 - [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.\n- [ ] Exact-event-SHA archive workflow completes successfully.
-- [x] Mocked transport tests cover bounded requests/responses, structured host denials, timeout normalization, and sanitized transport errors.
+- [x] Mocked transport tests cover bounded requests, declared response limits, structured host denials, timeout normalization, and sanitized transport errors.
+- [ ] Streamed-response cancellation and invalid-UTF-8 outcome tests pass in the exact-event-SHA CI run.
 - [ ] Runtime inspection confirms `workshop_invoke` is registered in the running Gateway.
 - [ ] A real OpenClaw agent can invoke a host-registered capability.
 - [ ] The host—not the agent—makes the authorization decision.
