@@ -39,11 +39,11 @@ The proposed instrument is a capability observatory/archive, not a generic space
 | 4 | Capability Foundry | A host-registered Workshop capability executes under domain ownership and bounded policy. | Planned; no live capability registry or invocation demonstrated |
 | 5 | Evidence Archive / Visitor Handoff | Structured outcomes and evidence must come from the host; build, tests, deployment, and runtime proof are separate. | Adapter returns host response; real host evidence propagation not demonstrated |
 
-The opening should follow StoryBuilder's repository-cinematic sequence: target **20–45 seconds**, moving through Threshold, Reveal, Demonstration, Identity, and Invitation (adjust only when the subject justifies it). It must explain OpenClaw's actual role and show a source-backed adapter behavior; it must not dramatize a live host authorization that does not exist. Provide **Skip / Explore now** immediately, plus Replay.
+The opening should follow StoryBuilder's canonical five-beat sequence: **Arrival → Purpose → Composition → Proof → Handoff**, targeting **20–45 seconds** unless this subject justifies another duration. For this repository: establish the OpenClaw runtime dock; explain the adapter's purpose and authority boundary; place it in the Workshop host/Profiles/Execution ecosystem without implying integrations; demonstrate the real `workshop_invoke` adapter behavior; then introduce the observatory controls and visitor's next action. Provide **Skip / Explore now** immediately, plus Replay. Every material claim must be classified as Implemented, Verified, Illustrative, Planned, or Fictional framing, with exact source/evidence references where applicable.
 
 The destination target is a genuinely navigable spatial 3D observatory, not a conventional landing page dressed as science fiction. First-person movement (WASD / arrows), look, and left-click interaction are the default where spatial locomotion adds learning value. If the selected runtime cannot yet deliver that, label the experience as a prototype and record the missing runtime work; do not silently substitute a flat page.
 
-The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link back to the StoryBuilder experience. The assembled Pages artifact must verify the marker on every HTML document. This repository currently has no Pages artifact or workflow, so this is an acceptance requirement—not a claim of implementation.
+The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link to the canonical StoryBuilder experience at `https://trentbest.github.io/StoryBuilder/` (subject to StoryBuilder's current canonical-route contract). Preserve the shared treatment and reduced-motion behavior. The assembled Pages artifact must verify exactly one accessible marker on every HTML document, including the canonical link and visible mark/label. This repository currently has no Pages artifact or workflow, so this is an acceptance requirement—not a claim of implementation.
 
 Essential meaning must remain available without sound; audio must not autoplay. Provide Skip, Replay, captions/text equivalents, reduced-motion behavior, keyboard and focus access, and narrow-screen/touch behavior as acceptance requirements, not optional decoration.
 
@@ -69,6 +69,8 @@ The visitor-facing status model must distinguish:
 
 The current passing adapter workflow is [run #49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009). It validates the exact event-SHA archive, TypeScript, and mocked Node adapter tests. It does not prove a live Gateway, authenticated host, host authorization, capability execution, or Pages deployment.
 
+The destination declaration should consume StoryBuilder's shared semantic fields rather than invent a competing manifest: stable `destinationId` (pending StoryBuilder assignment), repository, exact `sourceRevision`, purpose, ownership, ordered beats, proof references/classifications, interaction mode, controls, audio, accessibility, and handoffs. Scene/beat identity and revision lineage belong to StoryBuilder's `storybuilder.authored-scene-beat.v1` manifest; OpenClaw must retain the exact exported bytes and digest when one is supplied. Do not fabricate identifiers or mark a scene accepted before StoryBuilder authors it.
+
 The future evidence wall must keep separate:
 1. source revision;
 2. build and test run;
@@ -93,7 +95,7 @@ A successful build must never be presented as deployment or runtime proof. A sim
 
 1. Assign or confirm the stable destination identity and canonical scene/revision/beat manifest for this repository.
 2. Confirm whether the proposed observatory premise fits existing Workshop chronology and shared visitor continuity.
-3. Confirm the canonical Jazz Hands asset/reference and destination return route.
+3. Confirm the canonical Jazz Hands asset/reference and destination return route; the current visual contract specifies the canonical StoryBuilder experience link.
 4. Advise whether the trust-boundary interaction should reuse an existing shared instrument pattern or be authored as a new reusable StoryBuilder pattern.
 5. Confirm the expected machine-readable destination declaration and evidence-reference shape for this consumer.
 
@@ -101,7 +103,8 @@ A successful build must never be presented as deployment or runtime proof. A sim
 
 - [ ] StoryBuilder confirms destination identity and exports the canonical authored scene/beat manifest.
 - [ ] Local experience composition references exact scene and asset revisions without copying StoryBuilder identity.
-- [ ] A source-backed opening accurately distinguishes adapter behavior from host behavior.
+- [ ] A source-backed Arrival → Purpose → Composition → Proof → Handoff opening accurately distinguishes adapter behavior from host behavior.
+- [ ] The destination declaration uses StoryBuilder's shared semantic field set and a StoryBuilder-assigned destination identity.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, focus, and narrow-screen paths pass.
 - [ ] The observatory is genuinely navigable in the selected runtime, or is explicitly labelled as a prototype.
 - [ ] Every capability claim links to exact source/test/evidence.
