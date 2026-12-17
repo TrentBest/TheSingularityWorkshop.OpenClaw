@@ -25,7 +25,7 @@ These are source-level observations. They are not yet proof that the package typ
 
 ## Validation status
 
-The first GitHub Actions run failed during checkout, before Node setup, dependency installation, or TypeScript checking. Its log reported that the event commit SHA could not be fetched from the remote branch. The workflow was changed to explicitly check out `development` rather than relying on the event SHA. A successful run against that adjustment has not yet been observed; no type-check pass is claimed.
+The first two GitHub Actions runs failed during checkout, before Node setup, dependency installation, or TypeScript checking. The second run established the root cause: the repository's Git server reports SHA-256 object format, while the standard checkout action initialized a SHA-1 client (`mismatched algorithms: client sha1; server sha256`). The workflow now downloads the public `development` source archive over HTTPS and extracts it into the runner workspace, avoiding Git object negotiation entirely. The archive-based workflow has not yet completed; no type-check pass is claimed.
 
 ## Not yet implemented or demonstrated
 
