@@ -39,7 +39,13 @@ The proposed instrument is a capability observatory/archive, not a generic space
 | 4 | Capability Foundry | A host-registered Workshop capability executes under domain ownership and bounded policy. | Planned; no live capability registry or invocation demonstrated |
 | 5 | Evidence Archive / Visitor Handoff | Structured outcomes and evidence must come from the host; build, tests, deployment, and runtime proof are separate. | Adapter returns host response; real host evidence propagation not demonstrated |
 
-The opening should target StoryBuilder's concise cinematic sequence and provide **Skip / Explore now** immediately, plus Replay. Essential meaning must remain available without sound; audio must not autoplay. Reduced-motion, keyboard, focus, and narrow-screen behavior are acceptance requirements, not optional decoration.
+The opening should follow StoryBuilder's repository-cinematic sequence: target **20–45 seconds**, moving through Threshold, Reveal, Demonstration, Identity, and Invitation (adjust only when the subject justifies it). It must explain OpenClaw's actual role and show a source-backed adapter behavior; it must not dramatize a live host authorization that does not exist. Provide **Skip / Explore now** immediately, plus Replay.
+
+The destination target is a genuinely navigable spatial 3D observatory, not a conventional landing page dressed as science fiction. First-person movement (WASD / arrows), look, and left-click interaction are the default where spatial locomotion adds learning value. If the selected runtime cannot yet deliver that, label the experience as a prototype and record the missing runtime work; do not silently substitute a flat page.
+
+The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link back to the StoryBuilder experience. The assembled Pages artifact must verify the marker on every HTML document. This repository currently has no Pages artifact or workflow, so this is an acceptance requirement—not a claim of implementation.
+
+Essential meaning must remain available without sound; audio must not autoplay. Provide Skip, Replay, captions/text equivalents, reduced-motion behavior, keyboard and focus access, and narrow-screen/touch behavior as acceptance requirements, not optional decoration.
 
 ## Diegetic instruments
 
