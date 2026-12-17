@@ -25,7 +25,7 @@ These are source-level observations. They are not yet proof that the package typ
 
 ## Validation status
 
-The first two GitHub Actions runs failed during checkout, before Node setup, dependency installation, or TypeScript checking. The second run established the root cause: the repository's Git server reports SHA-256 object format, while the standard checkout action initialized a SHA-1 client (`mismatched algorithms: client sha1; server sha256`). The workflow now downloads the public `development` source archive over HTTPS and extracts it into the runner workspace, avoiding Git object negotiation entirely. The archive-based workflow has not yet completed; no type-check pass is claimed.
+The first two GitHub Actions runs failed during checkout, before Node setup, dependency installation, or TypeScript checking. The second run established the root cause: the repository's Git server reports SHA-256 object format, while the standard checkout action initialized a SHA-1 client (`mismatched algorithms: client sha1; server sha256`). The workflow now downloads the public `development` source archive over HTTPS and extracts it into the runner workspace, avoiding Git object negotiation entirely. Its first attempt then exposed a workflow working-directory ordering issue: the archive step ran before `openclaw-plugin/` existed while the job defaulted to that directory. The archive step now runs from the workspace root. The corrected attempt has not yet completed; no type-check pass is claimed.
 
 ## Not yet implemented or demonstrated
 
