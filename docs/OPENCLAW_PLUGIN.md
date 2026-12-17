@@ -51,7 +51,7 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The plugin source currently establishes the tool registration and bounded outbound request behavior. A GitHub Actions workflow now runs a TypeScript check when adapter source changes; the workflow has not yet been observed passing, and it is not a substitute for adapter tests. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The plugin source establishes tool registration and bounded outbound request behavior. The GitHub Actions TypeScript check has passed against the configured OpenClaw SDK dependency set (run [#49964366554](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49964366554)). This is compile-time evidence only, not a substitute for automated adapter tests or live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
