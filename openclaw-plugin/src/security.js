@@ -1,5 +1,7 @@
+const BEARER_TOKEN = /^[A-Za-z0-9._~+/-]+=*$/;
+
 export function parseConfiguredEndpoint(endpointValue, token) {
-  if (!endpointValue || !token) return null;
+  if (!endpointValue || typeof token !== "string" || !BEARER_TOKEN.test(token)) return null;
 
   try {
     const endpoint = new URL(endpointValue);
