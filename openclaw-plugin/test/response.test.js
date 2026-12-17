@@ -10,9 +10,15 @@ test("accepts structured application JSON media types", () => {
   assert.equal(isJsonMediaType("application/problem+json"), true);
 });
 
-test("rejects non-JSON and missing media types", () => {
+test("accepts valid vendor structured-suffix JSON media types", () => {
+  assert.equal(isJsonMediaType("application/vnd.workshop.capability+json"), true);
+});
+
+test("rejects non-JSON, malformed, and missing media types", () => {
   assert.equal(isJsonMediaType("text/json"), false);
   assert.equal(isJsonMediaType("text/plain"), false);
+  assert.equal(isJsonMediaType("application/+json"), false);
+  assert.equal(isJsonMediaType("application/foo bar+json"), false);
   assert.equal(isJsonMediaType(null), false);
 });
 
