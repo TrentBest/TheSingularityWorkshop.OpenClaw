@@ -1,19 +1,7 @@
 import { Type } from "typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
-import { isJsonMediaType, parseHostResponse } from "./response.js";
+import { invokeConfiguredHost } from "./transport.js";
 import { parseConfiguredEndpoint } from "./security.js";
-
-const MAX_REQUEST_BYTES = 64 * 1024;
-const MAX_RESPONSE_BYTES = 256 * 1024;
-const REQUEST_TIMEOUT_MS = 15_000;
-
-type HostOutcome = {
-  status: "succeeded" | "rejected" | "failed";
-  capabilityId?: string;
-  result?: unknown;
-  error?: { code: string; message: string };
-  evidence?: unknown;
-};
 
 function jsonText(value: unknown): string {
   return JSON.stringify(value, null, 2);
@@ -24,41 +12,6 @@ function configuredHost(): { endpoint: URL; token: string } | null {
   const token = process.env.WORKSHOP_CAPABILITY_TOKEN;
   const endpoint = parseConfiguredEndpoint(endpointValue, token);
   return endpoint && token ? { endpoint, token } : null;
-}
-
-async function readBounded(response: Response): Promise<string> {
-  const declaredLength = Number(response.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
-    throw new Error("Host response exceeded the configured size limit.");
-  }
-
-  if (!response.body) return "";
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      if (total > MAX_RESPONSE_BYTES) {
-        await reader.cancel();
-        throw new Error("Host response exceeded the configured size limit.");
-      }
-      chunks.push(value);
-    }
-  } finally {
-    reader.releaseLock();
-  }
-
-  const bytes = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
 export default definePluginEntry({
@@ -88,64 +41,17 @@ export default definePluginEntry({
           return { content: [{ type: "text", text: jsonText(outcome) }], details: outcome };
         }
 
-        const requestBody = JSON.stringify({
-          contractVersion: "1",
+        const outcome = await invokeConfiguredHost({
+          endpoint: host.endpoint,
+          token: host.token,
           capabilityId: params.capabilityId,
           input: params.input
         });
 
-        if (new TextEncoder().encode(requestBody).byteLength > MAX_REQUEST_BYTES) {
-          const outcome = {
-            status: "rejected",
-            error: { code: "REQUEST_TOO_LARGE", message: "The capability request exceeds the size limit." }
-          };
-          return { content: [{ type: "text", text: jsonText(outcome) }], details: outcome };
-        }
-
-        try {
-          const response = await fetch(host.endpoint, {
-            method: "POST",
-            headers: {
-              "authorization": `Bearer ${host.token}`,
-              "content-type": "application/json",
-              "accept": "application/json"
-            },
-            body: requestBody,
-            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-            redirect: "error"
-          });
-
-          if (!isJsonMediaType(response.headers.get("content-type"))) {
-            throw new Error("Host response did not declare a JSON media type.");
-          }
-
-          const raw = await readBounded(response);
-          const hostBody = parseHostResponse(raw);
-
-          const outcome = response.ok
-            ? hostBody
-            : {
-                status: "failed",
-                httpStatus: response.status,
-                hostOutcome: hostBody
-              };
-
-          return {
-            content: [{ type: "text", text: jsonText(outcome) }],
-            details: outcome
-          };
-        } catch (error) {
-          const outcome: HostOutcome = {
-            status: "failed",
-            error: {
-              code: "HOST_REQUEST_FAILED",
-              message: error instanceof Error && error.name === "TimeoutError"
-                ? "The host request timed out."
-                : "The host request could not be completed. Check the operator-managed host configuration and service health."
-            }
-          };
-          return { content: [{ type: "text", text: jsonText(outcome) }], details: outcome };
-        }
+        return {
+          content: [{ type: "text", text: jsonText(outcome) }],
+          details: outcome
+        };
       }
     });
   }
