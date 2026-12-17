@@ -14,6 +14,25 @@ test("accepts valid vendor structured-suffix JSON media types", () => {
   assert.equal(isJsonMediaType("application/vnd.workshop.capability+json"), true);
 });
 
+test("accepts valid quoted media-type parameters including semicolons", () => {
+  assert.equal(isJsonMediaType('application/json; profile="https://example.test/a;b"; charset=utf-8'), true);
+  assert.equal(isJsonMediaType(" application/json \\t; charset = utf-8 "), true);
+});
+
+test("rejects malformed media-type parameters and trailing separators", () => {
+  for (const header of [
+    "application/json;",
+    "application/json; charset",
+    "application/json; =utf-8",
+    "application/json; charset=",
+    'application/json; profile="unterminated',
+    'application/json; profile="bad\\nvalue"',
+    "application/json, text/plain"
+  ]) {
+    assert.equal(isJsonMediaType(header), false, header);
+  }
+});
+
 test("rejects non-JSON, malformed, and missing media types", () => {
   assert.equal(isJsonMediaType("text/json"), false);
   assert.equal(isJsonMediaType("text/plain"), false);
