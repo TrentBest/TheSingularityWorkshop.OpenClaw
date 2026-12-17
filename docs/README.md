@@ -5,6 +5,7 @@ This documentation follows the Workshop's reader journey: understand what the co
 - [Architecture](ARCHITECTURE.md) — responsibilities, trust boundaries, request flow, and the first integration proof.
 - [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md) — native plugin shape, runtime configuration, request boundary, and compatibility constraints.
 - [Profiles integration boundary](PROFILES_INTEGRATION.md) — trusted identity mapping, disclosure, observer-specific context, and the host's security responsibilities.
+- [Host discovery](HOST_DISCOVERY.md) — evidence-based assessment of ServerApp as the existing host-side candidate and the remaining generic capability-host gap.
 - [Implementation status](IMPLEMENTATION_STATUS.md) — evidence-based inventory of implemented, planned, and unverified work.
 
 Documentation must remain synchronized with source, tests, and reproducible demonstrations. Planned behavior must never be described as an existing feature.
