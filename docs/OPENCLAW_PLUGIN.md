@@ -45,6 +45,10 @@ The adapter returns the host's JSON response as tool text and structured details
 
 The host response schema is deliberately not frozen here. It must be agreed with the actual host owner before the first end-to-end acceptance proof; the adapter must not invent evidence identifiers or claim a success the host did not report.
 
+### Current host-side candidate
+
+Read [Host discovery](HOST_DISCOVERY.md) before configuring this adapter. ServerApp currently provides useful OIDC and Profiles-binding infrastructure, but its HTTP listener does not yet expose the generic capability invocation endpoint expected by this plugin. Do not point `WORKSHOP_CAPABILITY_ENDPOINT` at `/health/live` or the CiAi artifact-notice route; neither is a capability execution endpoint.
+
 ### OpenClaw compatibility
 
 OpenClaw documents native plugins as manifest plus runtime module, with tool ownership declared in `contracts.tools`. Its plugin API is experimental. This package therefore pins a concrete development SDK baseline and must be tested against the exact OpenClaw Gateway version used for the acceptance proof. Update compatibility only after that proof passes.
