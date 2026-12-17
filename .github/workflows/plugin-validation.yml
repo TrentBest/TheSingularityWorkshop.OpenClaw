@@ -38,6 +38,13 @@ jobs:
           node-version: "24.16.0"
       - name: Install plugin dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Export generated dependency lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-openclaw-package-lock
+          path: openclaw-plugin/package-lock.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Type-check OpenClaw adapter
         run: npm run typecheck
       - name: Run adapter response and transport tests
