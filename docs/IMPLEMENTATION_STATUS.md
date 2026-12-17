@@ -7,33 +7,43 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Repository working agreements in `AGENTS.md`.
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
+- A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
+- Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - Documentation navigation in [Documentation index](README.md).
+
+## Implemented in source, not yet runtime-verified
+
+- Registration of the `workshop_invoke` tool through OpenClaw's plugin SDK.
+- Operator-configured host endpoint and bearer token (not model-controlled arguments).
+- HTTPS enforcement for non-loopback host endpoints.
+- Request and response size limits, redirect rejection, and a bounded request timeout.
+- Structured forwarding of host outcomes and explicit transport/configuration failures.
+
+These are source-level observations. They are not yet proof that the package type-checks, loads in a live Gateway, or successfully invokes a Workshop host.
 
 ## Not yet implemented or demonstrated
 
-- OpenClaw transport/protocol adapter.
-- Capability discovery and invocation against a running OpenClaw instance.
-- Workshop capability contract and concrete capability implementation.
-- Host authentication and authorization integration.
-- Structured execution outcomes and evidence propagation.
-- Cancellation, timeout, and resource-governance behavior.
-- Automated tests, including denied/unknown capability cases.
-- Reproducible end-to-end demonstration.
+- Authenticated Workshop host endpoint and canonical host request/response contract.
+- Host-side identity, capability registry, authorization, and execution integration.
+- Automated tests for the plugin adapter.
+- OpenClaw Gateway runtime inspection and actual tool invocation.
+- Success and denied-request end-to-end proofs.
+- Evidence propagation from a real Workshop execution.
+- Reproducible clean-checkout demonstration.
 - StoryBuilder-coordinated immersive Pages experience.
 
 ## Acceptance evidence required
 
-The first integration milestone is complete only when all of the following are reproducible:
-
-- [ ] Supported OpenClaw integration mechanism identified and documented.
-- [ ] A real OpenClaw agent can discover and invoke one allowlisted Workshop capability.
-- [ ] The host, not the agent, makes the authorization decision.
+- [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
+- [ ] Plugin type-checks and passes automated tests.
+- [ ] Runtime inspection confirms `workshop_invoke` is registered in the running Gateway.
+- [ ] A real OpenClaw agent can invoke a host-registered capability.
+- [ ] The host—not the agent—makes the authorization decision.
 - [ ] Unknown and unauthorized requests fail closed.
 - [ ] Success and failure are returned as structured outcomes.
 - [ ] Evidence identifies the capability and execution result without leaking secrets.
-- [ ] Automated tests pass.
 - [ ] Setup and demonstration instructions work from a clean checkout.
 
 ## Publication and deployment
 
-NuGet publication, GitHub release creation, and Pages deployment are not authorized by this status document. They require explicit owner approval. The active development source is the `development` branch.
+NuGet publication, GitHub release creation, ClawHub publication, and Pages deployment are not authorized by this status document. They require explicit owner approval. The active development source is the `development` branch.
