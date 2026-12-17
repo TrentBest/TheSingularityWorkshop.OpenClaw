@@ -69,7 +69,7 @@ async function readBounded(response: Response): Promise<string> {
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
 export default definePluginEntry({
@@ -126,14 +126,22 @@ export default definePluginEntry({
             redirect: "error"
           });
 
+          const mediaType = response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
+          const isJson = mediaType === "application/json"
+            || (mediaType?.startsWith("application/") === true && mediaType.endsWith("+json"));
+          if (!isJson) {
+            throw new Error("Host response did not declare a JSON media type.");
+          }
+
           const raw = await readBounded(response);
           let hostBody: unknown;
           try {
-            hostBody = raw ? JSON.parse(raw) : null;
+            if (!raw) throw new Error("Empty host response.");
+            hostBody = JSON.parse(raw);
           } catch {
             hostBody = {
               status: "failed",
-              error: { code: "INVALID_HOST_RESPONSE", message: "The host returned invalid JSON." }
+              error: { code: "INVALID_HOST_RESPONSE", message: "The host returned an empty or invalid JSON response." }
             };
           }
 
