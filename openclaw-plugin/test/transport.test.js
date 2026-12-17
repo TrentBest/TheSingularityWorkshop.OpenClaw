@@ -56,13 +56,23 @@ test("rejects oversized requests before making a network call", async () => {
   });
 });
 
-test("rejects non-JSON host responses", async () => {
+test("rejects non-JSON host responses and cancels their bodies", async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("not json"));
+    },
+    cancel() {
+      cancelled = true;
+    }
+  });
   const outcome = await invokeConfiguredHost({
     ...base,
-    fetchImpl: async () => new Response("not json", {
+    fetchImpl: async () => new Response(body, {
       headers: { "content-type": "text/plain" }
     })
   });
+  assert.equal(cancelled, true);
   assert.deepEqual(outcome, {
     status: "failed",
     error: { code: "INVALID_HOST_RESPONSE", message: "The host response did not declare a JSON media type." }
@@ -103,16 +113,26 @@ test("preserves structured host denial on non-success HTTP status", async () => 
   });
 });
 
-test("rejects declared oversized responses before reading their body", async () => {
+test("rejects declared oversized responses and cancels their bodies", async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("{}"));
+    },
+    cancel() {
+      cancelled = true;
+    }
+  });
   const outcome = await invokeConfiguredHost({
     ...base,
-    fetchImpl: async () => new Response("{}", {
+    fetchImpl: async () => new Response(body, {
       headers: {
         "content-type": "application/json",
         "content-length": String(300 * 1024)
       }
     })
   });
+  assert.equal(cancelled, true);
   assert.equal(outcome.status, "failed");
   assert.equal(outcome.error.code, "HOST_RESPONSE_TOO_LARGE");
 });
