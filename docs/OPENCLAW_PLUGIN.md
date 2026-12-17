@@ -21,7 +21,7 @@ Set these environment variables in the OpenClaw Gateway process environment:
 
 Do not place credentials in prompts, tool arguments, source files, or committed configuration. Use the deployment's secret-management mechanism to inject the token.
 
-The adapter rejects missing configuration, non-HTTPS remote endpoints, URL user-info/fragments, redirects, oversized requests/responses, and requests exceeding its timeout. Host responses must declare `application/json` or an `application/*+json` media type and contain valid UTF-8 JSON; non-JSON media types fail closed, while empty or malformed JSON is surfaced as an invalid-host-response outcome.
+The adapter rejects missing configuration, non-HTTPS remote endpoints, URL user-info/fragments, redirects, oversized requests/responses, and requests exceeding its timeout. Host responses must declare `application/json` or an `application/*+json` media type and contain valid UTF-8 JSON objects; empty, malformed, `null`, scalar, and array JSON payloads are surfaced as invalid-host-response outcomes.
 
 ### Request contract
 
@@ -51,12 +51,12 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The plugin source establishes tool registration and bounded outbound request behavior. The GitHub Actions TypeScript check has passed against the configured OpenClaw SDK dependency set (run [#49964366554](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49964366554)). This is compile-time evidence only, not a substitute for automated adapter tests or live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The plugin source establishes tool registration and bounded outbound request behavior. The GitHub Actions TypeScript check has passed against the configured OpenClaw SDK dependency set (run [#49964366554](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49964366554)). Focused Node tests cover JSON media-type handling and valid/invalid response payloads; the current CI run is pending. This is compile-time and unit-test evidence only, not live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
 - Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
-- Run the focused host-response contract tests with `npm test`; expand coverage to configuration rejection, request bounds, timeout, and host denials as those seams are extracted.
+- The focused host-response tests run in CI with `npm test`; expand coverage to configuration rejection, request bounds, timeout, and host denials as those seams are extracted.
 - Commit an npm lockfile so CI dependency installation is reproducible.
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
