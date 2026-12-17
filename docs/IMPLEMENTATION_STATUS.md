@@ -32,7 +32,7 @@ The first two GitHub Actions runs failed during checkout, before Node setup, dep
 
 - Authenticated Workshop host endpoint and canonical host request/response contract.
 - Host-side identity, capability registry, authorization, and execution integration.
-- Automated tests for the plugin adapter; the current CI workflow performs type-checking only.
+- Focused automated tests for host-response media-type and JSON parsing behavior have been added and are now part of CI; broader transport/configuration/timeout/denial coverage remains outstanding.
 - A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
