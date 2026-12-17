@@ -53,7 +53,7 @@ Host authorizes capability and context handoff
 Only the permitted representation enters agent context
 ```
 
-This is a target integration flow, not an implemented end-to-end feature. The repository currently has no authenticated Workshop host endpoint or canonical host response contract.
+This is a target integration flow, not an implemented end-to-end feature. ServerApp currently provides host-side OIDC and Profiles-binding infrastructure, but not the generic capability endpoint or canonical host response contract required here. See [Host discovery](HOST_DISCOVERY.md).
 
 ### Security invariants
 
