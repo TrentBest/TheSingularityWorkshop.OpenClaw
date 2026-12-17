@@ -7,6 +7,10 @@ const REQUEST_TIMEOUT_MS = 15_000;
 class ResponseTooLargeError extends Error {}
 class InvalidHostEncodingError extends Error {}
 
+async function cancelBody(body) {
+  if (body) await body.cancel().catch(() => {});
+}
+
 function jsonText(value) {
   return JSON.stringify(value, null, 2);
 }
@@ -14,6 +18,7 @@ function jsonText(value) {
 async function readBounded(response) {
   const declaredLength = Number(response.headers.get("content-length") ?? "0");
   if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
+    await cancelBody(response.body);
     throw new ResponseTooLargeError("Host response exceeded the configured size limit.");
   }
 
@@ -82,6 +87,7 @@ export async function invokeConfiguredHost({ endpoint, token, capabilityId, inpu
     });
 
     if (!isJsonMediaType(response.headers.get("content-type"))) {
+      await cancelBody(response.body);
       return failed("INVALID_HOST_RESPONSE", "The host response did not declare a JSON media type.");
     }
 
