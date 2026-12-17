@@ -13,6 +13,18 @@ test("accepts HTTPS remote endpoints", () => {
   assert.equal(endpoint?.href, "https://host.example/capabilities");
 });
 
+test("accepts RFC 6750 bearer-token characters and padding", () => {
+  for (const token of ["secret", "abc.DEF_123-~+/=="]) {
+    assert.ok(parseConfiguredEndpoint("https://host.example/capabilities", token));
+  }
+});
+
+test("rejects blank or unsafe bearer tokens before configuration is accepted", () => {
+  for (const token of ["", " ", "secret with spaces", "secret\\tvalue", "secret\\r\\nInjected: true", "secret:colon", "token\\u0000", "tökén"]) {
+    assert.equal(parseConfiguredEndpoint("https://host.example/capabilities", token), null);
+  }
+});
+
 test("accepts HTTP only for explicit loopback development hosts", () => {
   for (const host of ["localhost", "127.0.0.1", "[::1]"]) {
     assert.ok(parseConfiguredEndpoint(`http://${host}:8080/capabilities`, "secret"));
