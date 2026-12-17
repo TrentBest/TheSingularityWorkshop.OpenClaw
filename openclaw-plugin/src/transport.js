@@ -1,0 +1,113 @@
+const MAX_REQUEST_BYTES = 64 * 1024;
+const MAX_RESPONSE_BYTES = 256 * 1024;
+const REQUEST_TIMEOUT_MS = 15_000;
+
+function jsonText(value) {
+  return JSON.stringify(value, null, 2);
+}
+
+function isJsonMediaType(header) {
+  const mediaType = header?.split(";")[0]?.trim().toLowerCase();
+  return mediaType === "application/json"
+    || (mediaType?.startsWith("application/") === true && mediaType.endsWith("+json"));
+}
+
+function parseHostResponse(raw) {
+  try {
+    if (!raw) throw new Error("Empty host response.");
+    const parsed = JSON.parse(raw);
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Host response must be a JSON object.");
+    }
+    return parsed;
+  } catch {
+    return {
+      status: "failed",
+      error: {
+        code: "INVALID_HOST_RESPONSE",
+        message: "The host returned an empty, invalid, or non-object JSON response."
+      }
+    };
+  }
+}
+
+async function readBounded(response) {
+  const declaredLength = Number(response.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
+    throw new Error("Host response exceeded the configured size limit.");
+  }
+
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_RESPONSE_BYTES) {
+        await reader.cancel();
+        throw new Error("Host response exceeded the configured size limit.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+function failed(code, message) {
+  return { status: "failed", error: { code, message } };
+}
+
+export async function invokeConfiguredHost({ endpoint, token, capabilityId, input, fetchImpl = fetch }) {
+  const requestBody = JSON.stringify({
+    contractVersion: "1",
+    capabilityId,
+    input
+  });
+
+  if (new TextEncoder().encode(requestBody).byteLength > MAX_REQUEST_BYTES) {
+    return {
+      status: "rejected",
+      error: { code: "REQUEST_TOO_LARGE", message: "The capability request exceeds the size limit." }
+    };
+  }
+
+  try {
+    const response = await fetchImpl(endpoint, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+        accept: "application/json"
+      },
+      body: requestBody,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      redirect: "error"
+    });
+
+    if (!isJsonMediaType(response.headers.get("content-type"))) {
+      return failed("INVALID_HOST_RESPONSE", "The host response did not declare a JSON media type.");
+    }
+
+    const hostBody = parseHostResponse(await readBounded(response));
+    return response.ok
+      ? hostBody
+      : { status: "failed", httpStatus: response.status, hostOutcome: hostBody };
+  } catch (error) {
+    return error instanceof Error && error.name === "TimeoutError"
+      ? failed("HOST_REQUEST_TIMEOUT", "The host request timed out.")
+      : failed("HOST_REQUEST_FAILED", "The host request could not be completed. Check the operator-managed host configuration and service health.");
+  }
+}
