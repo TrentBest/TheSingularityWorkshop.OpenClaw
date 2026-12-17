@@ -4,6 +4,9 @@ const MAX_REQUEST_BYTES = 64 * 1024;
 const MAX_RESPONSE_BYTES = 256 * 1024;
 const REQUEST_TIMEOUT_MS = 15_000;
 
+class ResponseTooLargeError extends Error {}
+class InvalidHostEncodingError extends Error {}
+
 function jsonText(value) {
   return JSON.stringify(value, null, 2);
 }
@@ -11,7 +14,7 @@ function jsonText(value) {
 async function readBounded(response) {
   const declaredLength = Number(response.headers.get("content-length") ?? "0");
   if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
-    throw new Error("Host response exceeded the configured size limit.");
+    throw new ResponseTooLargeError("Host response exceeded the configured size limit.");
   }
 
   if (!response.body) return "";
@@ -40,7 +43,11 @@ async function readBounded(response) {
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new InvalidHostEncodingError("Host response was not valid UTF-8.");
+  }
 }
 
 function failed(code, message) {
@@ -83,6 +90,12 @@ export async function invokeConfiguredHost({ endpoint, token, capabilityId, inpu
       ? hostBody
       : { status: "failed", httpStatus: response.status, hostOutcome: hostBody };
   } catch (error) {
+    if (error instanceof ResponseTooLargeError) {
+      return failed("HOST_RESPONSE_TOO_LARGE", "The host response exceeded the configured size limit.");
+    }
+    if (error instanceof InvalidHostEncodingError) {
+      return failed("INVALID_HOST_RESPONSE", "The host response was not valid UTF-8 JSON.");
+    }
     return error instanceof Error && error.name === "TimeoutError"
       ? failed("HOST_REQUEST_TIMEOUT", "The host request timed out.")
       : failed("HOST_REQUEST_FAILED", "The host request could not be completed. Check the operator-managed host configuration and service health.");
