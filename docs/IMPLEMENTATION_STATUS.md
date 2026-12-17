@@ -34,6 +34,12 @@ The transport-hardening runs [#49970730354](https://github.com/TrentBest/TheSing
 
 The repository's Git server uses SHA-256 object format, which caused the standard SHA-1 checkout client to fail. The workflow therefore avoids Git object negotiation and downloads the codeload archive for the exact event revision (`github.event.pull_request.head.sha || github.sha`), rather than the moving `development` branch. The latest complete parser, transport, endpoint-policy, bearer-token, and request-serialization test suite passed exact-event-SHA run [#49980325036](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) against source commit [19e2f7d](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/19e2f7ddb501c27db9510d5a51174753e352a33f86e439012c900bb35e8b9a2b). In addition to actual tab, CR/LF, and NUL bearer-token rejection cases, this revision verifies that circular and `BigInt` inputs are rejected as `INVALID_REQUEST` before any network call. Dependency installation still uses `npm install` because no committed lockfile exists; lockfile-based reproducibility remains open.
 
+## Generated lockfile review
+
+The exact-event-SHA validation run [#49980325036](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) exported artifact [17082089724](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) named `openclaw-lock-49980325036.zip`. The reviewed `package-lock.json` is lockfile version 3 with 478 package entries and SHA-256 `2bb554141cc7bbf4c970e2966a1cf696461c1114659acf7aca781f7668fafa54`. Its root package metadata matches the checked-in `package.json` manifest: `typebox@1.4.3`, `openclaw@2026.3.24-beta.2`, `typescript@^5.9.0`, `@types/node@^24.0.0`, and Node `>=24.16.0`. The resolved versions in this artifact are TypeScript `5.9.3` and `@types/node` `24.19.5`.
+
+This is a reviewed CI-generated artifact, not a committed lockfile. The repository still installs with `npm install`; clean-checkout reproducibility is not claimed until the exact lockfile is committed and CI switches to `npm ci`.
+
 ## Not yet implemented or demonstrated
 
 - Generic authenticated Workshop capability endpoint and canonical OpenClaw request/response contract. ServerApp is the strongest existing host-side candidate, but its current listener exposes only liveness and the CiAi artifact-notice receiver; it has no generic capability registry/invocation route.
