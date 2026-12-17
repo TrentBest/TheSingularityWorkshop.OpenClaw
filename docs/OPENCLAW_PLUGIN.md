@@ -1,0 +1,61 @@
+# OpenClaw plugin adapter
+
+## What
+
+The `openclaw-plugin/` directory contains the first runtime-specific adapter: a native OpenClaw plugin that registers one agent tool, `workshop_invoke`. OpenClaw's plugin SDK is the supported extension surface for adding agent tools without modifying OpenClaw core.
+
+The adapter is intentionally small. It transports a capability request to an operator-configured Workshop host. It does not implement domain capabilities, decide user permissions, or claim that a host operation succeeded independently of the host response.
+
+## Why
+
+A native tool makes Workshop capabilities discoverable to an OpenClaw agent while preserving the Workshop's domain ownership. The tool is not a general-purpose HTTP client: the destination and credential are supplied by the operator through the plugin process environment, not by model-controlled arguments.
+
+## How
+
+### Runtime configuration
+
+Set these environment variables in the OpenClaw Gateway process environment:
+
+- `WORKSHOP_CAPABILITY_ENDPOINT` — fixed HTTPS endpoint for the trusted Workshop host. Plain HTTP is accepted only for loopback development.
+- `WORKSHOP_CAPABILITY_TOKEN` — bearer credential issued and validated by that host.
+
+Do not place credentials in prompts, tool arguments, source files, or committed configuration. Use the deployment's secret-management mechanism to inject the token.
+
+The adapter rejects missing configuration, non-HTTPS remote endpoints, URL user-info/fragments, redirects, oversized requests/responses, and requests exceeding its timeout.
+
+### Request contract
+
+The adapter sends JSON with contract version `1`:
+
+```json
+{
+  "contractVersion": "1",
+  "capabilityId": "operator-registered-capability",
+  "input": {
+    "example": "untrusted agent-proposed input"
+  }
+}
+```
+
+The host must treat every field as untrusted. It must authenticate the caller, resolve the capability from its own registry, validate the input against that capability's schema, make the authorization decision, enforce execution policy, and return the authoritative outcome. The agent cannot add capabilities or grant permissions by changing this request.
+
+### Response behavior
+
+The adapter returns the host's JSON response as tool text and structured details. A non-success HTTP response is represented as a failed tool outcome with its HTTP status and parsed host body. Missing configuration, invalid host responses, transport errors, timeout, and size-limit violations are surfaced as failures.
+
+The host response schema is deliberately not frozen here. It must be agreed with the actual host owner before the first end-to-end acceptance proof; the adapter must not invent evidence identifiers or claim a success the host did not report.
+
+### OpenClaw compatibility
+
+OpenClaw documents native plugins as manifest plus runtime module, with tool ownership declared in `contracts.tools`. Its plugin API is experimental. This package therefore pins a concrete development SDK baseline and must be tested against the exact OpenClaw Gateway version used for the acceptance proof. Update compatibility only after that proof passes.
+
+## See it in a minute
+
+The plugin source currently establishes the tool registration and bounded outbound request behavior. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+
+## Choose your next step
+
+- Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
+- Add unit tests for configuration rejection, request bounds, timeout, malformed responses, and host denials.
+- Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
+- Complete a host-backed success and denied-request demonstration before calling the integration operational.
