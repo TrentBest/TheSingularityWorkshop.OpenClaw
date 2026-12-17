@@ -79,6 +79,7 @@ export default definePluginEntry({
   register(api) {
     api.registerTool({
       name: "workshop_invoke",
+      label: "Workshop capability",
       description:
         "Request one Workshop capability by its registered identifier. The trusted Workshop host—not the agent—validates and authorizes the request. Only invoke capabilities that are relevant to the user's task.",
       parameters: Type.Object({
