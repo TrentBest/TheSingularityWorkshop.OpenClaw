@@ -4,7 +4,7 @@
 
 OpenClaw can provide an agent runtime, tools, and interaction channels. The Workshop contributes domain-specific capabilities whose inputs, permissions, execution, and results can be made explicit and verifiable. This repository is the boundary between those worlds.
 
-> **Current status:** repository foundation and architecture documentation are being established. A working OpenClaw-to-Workshop capability invocation has not yet been demonstrated by this repository.
+> **Current status:** a native OpenClaw plugin source adapter now registers `workshop_invoke` and forwards bounded requests to an operator-configured host. The authenticated Workshop host and live end-to-end invocation are not yet implemented or demonstrated.
 
 ## What
 
@@ -28,9 +28,9 @@ The goal is not to replace OpenClaw or build a competing agent runtime. It is to
 
 The intended request path is:
 
-1. An OpenClaw-facing adapter receives a capability request.
-2. The boundary validates its shape and resolves the requested capability from an explicit allowlist.
-3. The trusted host authorizes and executes the operation through the appropriate Workshop-owned infrastructure.
+1. The native OpenClaw plugin receives a capability request through `workshop_invoke`.
+2. The adapter applies transport bounds and sends it only to the operator-configured host endpoint.
+3. The trusted host authenticates the caller, resolves the capability from its own registry, authorizes it, and executes it through the appropriate Workshop-owned infrastructure.
 4. The adapter returns a structured outcome, including failure information and evidence references where available.
 5. The calling agent may use that outcome in a broader task, without being able to rewrite the underlying domain result or bypass host policy.
 
@@ -38,7 +38,7 @@ See [Architecture](docs/ARCHITECTURE.md) for ownership boundaries and the initia
 
 ## See it in a minute
 
-There is not yet a runnable end-to-end demonstration. The first acceptance proof will show an OpenClaw agent invoking one allowlisted Workshop capability, receiving a structured result, and using that result in a useful downstream task. The proof must include reproducible setup, the actual request and response, authorization behavior, and a negative test for a denied operation.
+The plugin adapter exists in source, but there is not yet a runnable end-to-end demonstration. The first acceptance proof will show an OpenClaw agent invoking one allowlisted Workshop capability, receiving a structured result, and using that result in a useful downstream task. The proof must include reproducible setup, the actual request and response, authorization behavior, and a negative test for a denied operation.
 
 ## Choose your next step
 
