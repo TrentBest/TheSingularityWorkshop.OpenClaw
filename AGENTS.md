@@ -5,7 +5,7 @@
 - Work only on `development`. It is the authoritative source for all ongoing development.
 - Preserve exactly two branches: `development` and `master`.
 - Do not create additional branches.
-- Do not use, update, merge, or otherwise maintain `master during development. It is the last-published snapshot; it becomes relevant only when the owner explicitly triggers publication.
+- Do not use, update, merge, or otherwise maintain `master` during development. It is the last-published snapshot; it becomes relevant only when the owner explicitly triggers publication.
 - Do not delete branches, change repository visibility, publish NuGet packages, create releases, or deploy Pages without explicit owner authorization.
 - Do not commit secrets, credentials, tokens, private keys, or personal data.
 
@@ -19,7 +19,7 @@
 
 ## Engineering standards
 
-- Target .NET 10.
+- Target .NET 10 for Workshop .NET components. The OpenClaw-native adapter necessarily targets the Node.js runtime and must follow OpenClaw's supported plugin SDK.
 - Read the relevant documentation and inspect neighboring implementations before introducing cross-repository abstractions.
 - Keep implementation, tests, examples, and documentation aligned.
 - Prefer small, testable components with explicit inputs, outputs, failure modes, authorization boundaries, and evidence.
