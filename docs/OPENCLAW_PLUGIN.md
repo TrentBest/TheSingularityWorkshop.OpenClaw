@@ -51,7 +51,7 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The plugin source establishes tool registration and bounded outbound request behavior. The GitHub Actions TypeScript check has passed against the configured OpenClaw SDK dependency set (run [#49964366554](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49964366554)). Focused Node tests cover JSON media-type handling, valid/invalid response payloads, and operator endpoint policy; the latest CI run for these additions is pending. This is compile-time and unit-test evidence only, not live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The plugin source establishes tool registration and bounded outbound request behavior. The latest plugin-validation run [#49965594014](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49965594014) completed successfully against source commit `778b02a266c4843e0972cf82f543d7985fc695a54c4516fce6d67379bf0f2614`, passing the TypeScript check and focused Node tests for JSON media types, valid/invalid response payloads, and operator endpoint policy. Subsequent commits updated documentation only. This is compile-time and unit-test evidence only, not live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
