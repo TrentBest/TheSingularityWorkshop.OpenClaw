@@ -1,7 +1,8 @@
 export function isJsonMediaType(header) {
   const mediaType = header?.split(";")[0]?.trim().toLowerCase();
   return mediaType === "application/json"
-    || (mediaType?.startsWith("application/") === true && mediaType.endsWith("+json"));
+    || (typeof mediaType === "string"
+      && /^application\/[!#$%&'*+.^_`|~0-9a-z-]+\+json$/i.test(mediaType));
 }
 
 export function parseHostResponse(raw) {
