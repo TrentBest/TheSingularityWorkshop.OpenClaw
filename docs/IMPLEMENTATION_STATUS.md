@@ -48,7 +48,8 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
 - [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
 - [x] Focused adapter response and endpoint-policy tests pass in CI.
-- [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.\n- [x] Exact-event-SHA archive workflow completes successfully.
+- [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.
+- [x] Exact-event-SHA archive workflow completes successfully.
 - [x] Mocked transport tests cover bounded requests, declared response limits, structured host denials, timeout normalization, and sanitized transport errors.
 - [x] Streamed-response cancellation and invalid-UTF-8 outcome tests pass in the exact-event-SHA CI run.
 - [ ] Runtime inspection confirms `workshop_invoke` is registered in the running Gateway.
