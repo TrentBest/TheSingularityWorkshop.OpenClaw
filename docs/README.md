@@ -7,5 +7,6 @@ This documentation follows the Workshop's reader journey: understand what the co
 - [Profiles integration boundary](PROFILES_INTEGRATION.md) — trusted identity mapping, disclosure, observer-specific context, and the host's security responsibilities.
 - [Host discovery](HOST_DISCOVERY.md) — evidence-based assessment of ServerApp as the existing host-side candidate and the remaining generic capability-host gap.
 - [Implementation status](IMPLEMENTATION_STATUS.md) — evidence-based inventory of implemented, planned, and unverified work.
+- [StoryBuilder experience brief](STORYBUILDER_EXPERIENCE_BRIEF.md) — proposed Archive / Capability Observatory visitor journey, canonical StoryBuilder handoff, and evidence/accessibility gates.
 
 Documentation must remain synchronized with source, tests, and reproducible demonstrations. Planned behavior must never be described as an existing feature.
