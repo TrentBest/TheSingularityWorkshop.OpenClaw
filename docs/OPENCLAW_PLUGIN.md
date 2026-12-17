@@ -55,12 +55,12 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The plugin source establishes tool registration and bounded outbound request behavior. The latest plugin-validation run [#49965594014](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49965594014) completed successfully against source commit `778b02a266c4843e0972cf82f543d7985fc695a54c4516fce6d67379bf0f2614`, passing the TypeScript check and focused Node tests for JSON media types, valid/invalid response payloads, and operator endpoint policy. Subsequent commits updated documentation only. This is compile-time and unit-test evidence only, not live Gateway verification. It is not yet a demonstrated live integration: no Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The plugin source establishes tool registration and bounded outbound request behavior. The transport-hardening runs [#49970730354](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49970730354) and [#49970751838](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49970751838) completed successfully with expanded adapter tests, but their workflow downloaded the moving `development` archive rather than pinning the triggering commit. The workflow now downloads the archive for the exact event SHA; its first corrected run [#49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009) is pending. This remains compile-time and mocked adapter evidence, not live Gateway verification. No Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
 - Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
-- The focused response and endpoint-policy tests run in CI with `npm test`; expand coverage to request bounds, timeout, and host denials as those seams are extracted.
+- The expanded response and transport tests run in CI with `npm test`; keep adding focused coverage as host-contract seams are agreed.
 - Commit an npm lockfile so CI dependency installation is reproducible.
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
