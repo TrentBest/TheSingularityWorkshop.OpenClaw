@@ -8,6 +8,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
+- A GitHub Actions workflow that installs the adapter dependencies and runs its TypeScript check on relevant `development` pushes and pull requests.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - Documentation navigation in [Documentation index](README.md).
 
@@ -25,7 +26,8 @@ These are source-level observations. They are not yet proof that the package typ
 
 - Authenticated Workshop host endpoint and canonical host request/response contract.
 - Host-side identity, capability registry, authorization, and execution integration.
-- Automated tests for the plugin adapter.
+- Automated tests for the plugin adapter; the current CI workflow performs type-checking only.
+- A committed npm lockfile; dependency installation is not yet lockfile-reproducible.
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
 - Evidence propagation from a real Workshop execution.
@@ -35,7 +37,8 @@ These are source-level observations. They are not yet proof that the package typ
 ## Acceptance evidence required
 
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
-- [ ] Plugin type-checks and passes automated tests.
+- [ ] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
+- [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.
 - [ ] Runtime inspection confirms `workshop_invoke` is registered in the running Gateway.
 - [ ] A real OpenClaw agent can invoke a host-registered capability.
 - [ ] The host—not the agent—makes the authorization decision.
