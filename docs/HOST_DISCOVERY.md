@@ -56,3 +56,9 @@ A deterministic, low-risk capability should be selected from an existing Worksho
 ServerApp is the best evidenced candidate to coordinate with, not an automatically selected final owner. Its current domain is host-side operations, persistence, and governance; the generic capability API is a product/architecture decision that should be agreed with its owner before implementation.
 
 The OpenClaw adapter remains transport-only. Until the host contract and endpoint exist, the plugin is not an operational capability gateway.
+
+## Coordination tracking
+
+The cross-repository host decision is now tracked in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31), linked to [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1). The request is deliberately framed as a decision and contract exercise: ServerApp must confirm ownership before either side implements a new endpoint or service-principal scheme.
+
+A fresh branch-list inspection on 2026-12-17 still found seven ServerApp refs: `development`, `master`, and five noncanonical feature/fix/work refs. The ServerApp `development` branch remains the inspection source; its default branch is `master`. This is a Sith-policy finding only. OpenClaw has not modified ServerApp branches, and no branch cleanup is authorized by this integration work.
