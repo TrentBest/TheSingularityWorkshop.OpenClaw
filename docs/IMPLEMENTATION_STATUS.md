@@ -25,6 +25,8 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Structured forwarding of host outcomes and explicit transport/configuration failures.
 - Sanitized transport errors that do not echo low-level exception details to the agent.
 
+Structured JSON media-type parsing now validates the subtype token before accepting an `application/*+json` suffix; malformed values such as `application/+json` and whitespace-containing subtypes fail closed. Exact-event-SHA CI run [#49973642421](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49973642421) passed against test commit [be9778a](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/be9778aeb35c623aac359ba13080d860142df5fd34c8283a64e0656f06ab2950), including the new valid-vendor-type and malformed-media-type tests.
+
 The transport-hardening runs [#49970730354](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49970730354) and [#49970751838](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49970751838) completed successfully. They passed the TypeScript check and expanded Node tests for the extracted host transport: versioned request construction and operator bearer header, preflight request-size rejection, JSON media-type and object-response validation, preservation of host denial details on non-success HTTP status, declared response-size rejection, and sanitized network/timeout outcomes. Qualification: those workflow runs downloaded the moving `development` archive, so they did not prove that the triggering commit itself was tested. The workflow has since been corrected to download the archive for the exact event SHA. The corrected workflow's exact-event-SHA run [#49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009) completed successfully. It validated the triggering source revision using the codeload archive. These checks also do not prove live Gateway loading or successful invocation of a Workshop host.
 
 ## Validation status
@@ -48,7 +50,7 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
 - [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
-- [x] Focused adapter response and endpoint-policy tests pass in CI.
+- [x] Focused adapter response and endpoint-policy tests pass in CI, including strict structured-JSON media-type syntax validation (exact-SHA run [#49973642421](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49973642421)).
 - [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies.
 - [x] Exact-event-SHA archive workflow completes successfully.
 - [x] Mocked transport tests cover bounded requests, declared response limits, structured host denials, timeout normalization, and sanitized transport errors.
