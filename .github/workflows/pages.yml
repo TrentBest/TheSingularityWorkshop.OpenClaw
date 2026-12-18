@@ -28,7 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      SURPS_SOURCE_SHA: cf638ac815cf2254ebc62268ef2acbb0827fbc9f
+      SURPS_SOURCE_SHA: 71c0de38d0ee84a8c5c5f2afdd681d75aaa45a88
+      SURPS_PACKET_SOURCE_SHA: b528d051cdc6b3b59ab04dcd6d175b085087f401
     steps:
       - name: Download exact source archive
         run: |
@@ -37,14 +38,18 @@ jobs:
             "https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/${SOURCE_SHA}" \
             --output /tmp/openclaw-pages-source.tar.gz
           tar -xzf /tmp/openclaw-pages-source.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
-      - name: Download pinned SURPS shop source archive
+      - name: Download pinned SURPS shop and packet source archives
         run: |
           set -euo pipefail
-          mkdir -p dependencies/surps
+          mkdir -p dependencies/surps dependencies/surps-packet-source
           curl --fail --location --retry 3 \
             "https://codeload.github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tar.gz/${SURPS_SOURCE_SHA}" \
             --output /tmp/openclaw-surps-source.tar.gz
           tar -xzf /tmp/openclaw-surps-source.tar.gz --strip-components=1 -C dependencies/surps
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tar.gz/${SURPS_PACKET_SOURCE_SHA}" \
+            --output /tmp/openclaw-surps-packet-source.tar.gz
+          tar -xzf /tmp/openclaw-surps-packet-source.tar.gz --strip-components=1 -C dependencies/surps-packet-source
       - name: Assemble shop artifact with pinned SURPS catalogue and content
         run: node scripts/build-pages.mjs
       - name: Validate visitor artifact and shared Jazz Hands contract
