@@ -32,17 +32,13 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/development'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     steps:
       - name: Check out exact source revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned immutable revision
         with:
           persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@1e60f620b9541dbe5b30e7a4c0b9b0e7c4b3a4c1 # pinned immutable revision
-        with:
-          node-version: "24.16.0"
       - name: Assemble Pages artifact and embed exact source provenance
         run: node scripts/build-pages.mjs
       - name: Validate visitor artifact and shared Jazz Hands contract
