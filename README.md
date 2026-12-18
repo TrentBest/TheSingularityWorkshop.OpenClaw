@@ -4,7 +4,7 @@
 
 OpenClaw can provide an agent runtime, tools, and interaction channels. The Workshop contributes domain-specific capabilities whose inputs, permissions, execution, and results can be made explicit and verifiable. This repository is the boundary between those worlds.
 
-> **Current status:** a native OpenClaw plugin source adapter now registers `workshop_invoke` and forwards bounded requests to an operator-configured host. The authenticated Workshop host and live end-to-end invocation are not yet implemented or demonstrated. A reviewed `openclaw-plugin/package-lock.json` is now committed; CI migration to `npm ci` and its clean-install proof are the next validation step.
+> **Current status:** a native OpenClaw plugin source adapter now registers `workshop_invoke` and forwards bounded requests to an operator-configured host. The authenticated Workshop host and live end-to-end invocation are not yet implemented or demonstrated. A reviewed `openclaw-plugin/package-lock.json` is committed and CI now uses `npm ci`; the first exact-source clean-install validation is running.
 
 ## What
 
