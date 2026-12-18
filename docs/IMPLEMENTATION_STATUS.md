@@ -12,7 +12,9 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - A source-grounded [Profiles integration boundary](PROFILES_INTEGRATION.md) describing how a trusted host may use Profiles without confusing identity mapping, disclosure, authentication, and authorization.
 - Documentation navigation in [Documentation index](README.md).
-- A proposed, explicitly non-canonical [StoryBuilder Archive / Capability Observatory experience brief](STORYBUILDER_EXPERIENCE_BRIEF.md) aligned to StoryBuilder's current scene/beat and cinematic Pages contracts, with OpenClaw's shared-universe role recorded as the Agent Runtime Dock and its authoritative-data boundary made explicit under [StoryBuilder's ecosystem coordination directive #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+- A source-grounded, explicitly non-canonical [Agent Runtime Dock Pages prototype](../site/index.html) with a five-beat opening, interactive request-path instruments, evidence wall, exact-build provenance, accessible controls, and StoryBuilder return link.
+- A Pages artifact builder and validator in `scripts/`, including per-HTML Jazz Hands marker/link validation and explicit checks that the destination remains non-canonical and does not claim live host invocation.
+- A Pages workflow that builds and validates on `development` pushes and pull requests, uploads the exact artifact, and exposes a separate manual-only deployment job through CiAi's reusable deployer pinned to immutable SHA `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. The deployment job requires `workflow_dispatch` with `publish=true` on `development`.
 
 ## Implemented in source, not yet runtime-verified
 
@@ -51,7 +53,7 @@ The reviewed CI-generated lockfile contents are committed at `openclaw-plugin/pa
 - Success and denied-request end-to-end proofs.
 - Evidence propagation from a real Workshop execution.
 - Reproducible clean-checkout demonstration.
-- StoryBuilder-coordinated immersive Pages experience, with the larger target of Hermit and multiple embodied agents interacting in a Workshop-owned 3D environment. This is a product direction, not an implemented runtime claim. The shared StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) does not yet register OpenClaw; destination identity, canonical scene/beat manifest, chronology placement, and reusable trust-boundary pattern remain pending. OpenClaw's consumer coordination is tracked in [StoryBuilder #56](https://github.com/TrentBest/StoryBuilder/issues/56), with the repository's role/evidence handoff now reported to the shared [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) index.
+- StoryBuilder-coordinated canonical scene/beat manifest, stable destination identity, chronology placement, and reusable trust-boundary pattern. The current Pages scene is a clearly labelled prototype; the Workshop-owned immersive 3D runtime and embodied multi-agent experience remain future work. The shared StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) does not yet register OpenClaw; destination identity, canonical scene/beat manifest, chronology placement, and reusable trust-boundary pattern remain pending. OpenClaw's consumer coordination is tracked in [StoryBuilder #56](https://github.com/TrentBest/StoryBuilder/issues/56), with the repository's role/evidence handoff now reported to the shared [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) index.
 
 ## Acceptance evidence required
 
