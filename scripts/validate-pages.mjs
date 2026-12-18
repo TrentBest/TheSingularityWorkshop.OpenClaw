@@ -28,20 +28,22 @@ try {
   if (!workflow.includes("contains(github.event.head_commit.message, '[publish-pages]')")) errors.push("Pages deployment must require the explicit [publish-pages] development commit marker.");
   if (!workflow.includes("refs/heads/development")) errors.push("Pages build/deploy must remain restricted to development.");
   if (!workflow.includes("TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf")) errors.push("Pages deployment must use the reviewed immutable CiAi reusable workflow.");
-  for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype"]) {
+  for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype", "source-grounded draft / preview only", "not Hermit-generated", "owner acceptance not requested or recorded", "StoryBuilder identity unassigned"]) {
     if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
-  for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg", "SURPS-LICENSE.txt"]) {
+  for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/missing-ledger-experience-books.json", "data/missing-ledger-quest-draft.md", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg", "SURPS-LICENSE.txt"]) {
     try { await readFile(resolve(root, asset)); } catch { errors.push("Missing Pages asset: " + asset); }
   }
   const info = JSON.parse(await readFile(resolve(root, "build-info.json"), "utf8"));
   const catalogue = JSON.parse(await readFile(resolve(root, "data/game-store-catalog.json"), "utf8"));
   const graph = JSON.parse(await readFile(resolve(root, "data/missing-ledger.story-graph.json"), "utf8"));
+  const experienceBooks = JSON.parse(await readFile(resolve(root, "data/missing-ledger-experience-books.json"), "utf8"));
+  const questPacketText = await readFile(resolve(root, "data/missing-ledger-quest-draft.md"), "utf8");
   const microBundle = JSON.parse(await readFile(resolve(root, "data/core-spying.microbundle.json"), "utf8"));
   const microBundleContent = JSON.parse(await readFile(resolve(root, "data/core-spying.content.json"), "utf8"));
   const appJs = await readFile(resolve(root, "app.js"), "utf8");
   new Script(appJs, { filename: "app.js" });
-  for (const field of ["quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
+  for (const field of ["quest-packet-source", "quest-packet-download", "experience-books-source", "quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
     if (!html.includes('id="' + field + '"')) errors.push("Quest worksheet is missing field: " + field);
     const fieldTag = html.match(new RegExp('<(?:input|textarea)[^>]*id="' + field + '"[^>]*>'));
     if (!fieldTag || !fieldTag[0].includes("required")) errors.push("Quest worksheet field must be required for complete draft coverage: " + field);
@@ -62,6 +64,12 @@ try {
   if (catalogue.books.some(book => book.ownerRepository !== "surps" || !book.sourcePath || !book.bookUrl)) errors.push("The OpenClaw shop projection may only list source-backed SURPS-owned books.");
   if (new Set(catalogue.books.map(book => book.id)).size !== catalogue.books.length) errors.push("SURPS catalogue identities are not unique.");
   if (graph.schemaVersion !== 1 || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) errors.push("Missing Ledger graph authority boundaries are missing.");
+  if (experienceBooks.experience?.id !== graph.experienceId || !experienceBooks.books?.some(book => book.id === "surps.core.spying" && book.versionRange === "^0.1.0" && book.required === true)) errors.push("Missing Ledger experience-book selection does not match its graph and CORE Spying source.");
+  const packetSnapshotMatch = questPacketText.match(/Source snapshot used for this packet: SURPS development at ([0-9a-f]{40})\./);
+  if (!packetSnapshotMatch || packetSnapshotMatch[1] !== process.env.SURPS_PACKET_SOURCE_SHA || info.questPacket?.declaredSourceSnapshot !== process.env.SURPS_PACKET_SOURCE_SHA) errors.push("Missing Ledger packet's declared source snapshot is not preserved.");
+  if (info.questPacket?.sourceRevision !== info.surpsSourceRevision || info.questPacket?.sourceSnapshotConsistency !== "verified-byte-identical-graph-microbundle-and-experience-books" || info.questPacket?.canonicalStoryBuilderIdentity !== null || info.questPacket?.ownerAcceptance !== "not requested or recorded" || info.questPacket?.noRefereeSecrets !== true || !info.questPacket?.authorship?.includes("not Hermit-generated")) errors.push("Missing Ledger quest packet maturity/authorship/authority provenance is incomplete.");
+  const lineageFiles = ["experiences/missing-ledger/story-graph.json", ".surps/microbundles/core-spying.microbundle.json", ".surps/microbundles/content/core-spying.content.json", "experiences/missing-ledger/experience-books.json"];
+  if (!lineageFiles.every(path => info.verifiedPacketLineageFiles?.includes(path))) errors.push("Missing Ledger packet source-lineage verification is incomplete.");
   if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") errors.push("CORE Spying MicroBundle identity/maturity changed; update the product brief and tests.");
   if (!Array.isArray(microBundleContent.capabilities) || !Array.isArray(microBundleContent.rules)) errors.push("CORE Spying MicroBundle content collections are missing.");
   if (info.selectedMicroBundle?.id !== microBundle.id || info.selectedMicroBundle?.version !== microBundle.version || info.selectedMicroBundle?.status !== microBundle.status || info.selectedMicroBundle?.capabilityCount !== microBundleContent.capabilities.length || info.selectedMicroBundle?.ruleCount !== microBundleContent.rules.length) errors.push("Build metadata MicroBundle reference does not match the source descriptor/content.");
@@ -70,6 +78,7 @@ try {
   if (!licenseText.includes("MIT License") || !licenseText.includes("Copyright (c) 2026 The Singularity Workshop")) errors.push("SURPS source license notice is missing or does not match the pinned source.");
   if (!asset || asset.path !== "assets/surps/store-interior.svg" || asset.sourceRepository !== "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem" || asset.sourcePath !== "docs/assets/game-store-art/store-interior.svg" || asset.sourceRevision !== info.surpsSourceRevision || asset.rightsStatus !== "repository-wide MIT license" || asset.rightsHolder !== "The Singularity Workshop" || asset.attribution !== "The Singularity Workshop" || asset.license !== "MIT" || asset.licenseFile !== "SURPS-LICENSE.txt") errors.push("Shop visual asset provenance/rights metadata is incomplete.");
   if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned SURPS-owned catalogue projection.");
+  if (info.experienceBooks?.experienceId !== graph.experienceId || !info.experienceBooks?.selectedBookIds?.includes("surps.core.spying")) errors.push("Build metadata does not retain the Missing Ledger experience-book selection.");
 } catch (error) {
   errors.push("Could not validate Pages product/data contract: " + error.message);
 }
