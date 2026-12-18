@@ -22,7 +22,7 @@ for (const file of htmlFiles) {
 }
 try {
   const html = await readFile(resolve(root, "index.html"), "utf8");
-  for (const phrase of ["Singularity Games Shop", "local-draft", "Hermit", "StoryBuilder", "no live host invocation", "2D prototype"]) {
+  for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype"]) {
     if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
   for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg"]) {
