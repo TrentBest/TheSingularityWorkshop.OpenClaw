@@ -31,6 +31,8 @@ try {
   }
   const info = JSON.parse(await readFile(resolve(root, "build-info.json"), "utf8"));
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
+  if (!info.sourceRevision || info.sourceRevision === "local") errors.push("Exact source revision is required in CI build metadata.");
+  if (process.env.SOURCE_SHA && info.sourceRevision !== process.env.SOURCE_SHA) errors.push("Build provenance does not match the exact source archive SHA.");
   if (info.experienceStatus !== "prototype-non-canonical") errors.push("Prototype/non-canonical status must remain explicit until StoryBuilder assigns canon.");
   if (info.runtimeStatus !== "no-live-host-invocation") errors.push("Live host invocation must not be claimed.");
   if (info.storyBuilderCanonicalDestination !== null) errors.push("Do not invent a StoryBuilder destination identity.");
