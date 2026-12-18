@@ -1,5 +1,20 @@
 # OpenClaw Archive / Capability Observatory — StoryBuilder experience brief
 
+## Owner-directed destination change (2026-12-17)
+
+The original Agent Runtime Dock is retained as an inspectable technical exhibit, but it is no longer the primary visitor destination. The owner has redirected this Pages experience toward the **Singularity Games Shop / SURPS Shop**, using the existing SURPS shop experience and content catalogue as the product reference. Hermit is invited to help create, curate, prepare, and use SURPS material through bounded creator workflows.
+
+The content journey is deliberately bottom-up:
+1. **Quest:** one small, complete objective with player-facing hook, choices, stakes, selected SURPS book/MicroBundle revisions, and explicit adjudication boundaries.
+2. **Adventure:** compose accepted quests into a coherent scenario with shared cast, places, clues, branches, and consequences.
+3. **Campaign:** compose adventures into persistent chronology and continuity with open threads and accepted events.
+
+This direction is tracked in [OpenClaw #2](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/2), [SURPS #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21), and [Hermit #8](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/8).
+
+Ownership is unchanged: SURPS owns roleplaying ontology, rules, book views, MicroBundles, and adjudication semantics; StoryBuilder owns canonical quest/adventure/campaign narrative identity, chronology, scenes/beats, participant choices, and accepted continuity; Hermit drafts and proposes as one persistent bounded companion/creator's guide; trusted hosts and domain evaluators own authorization, persistence, adjudication, and committed consequences. Generated text is not canonical, is not evidence, and cannot directly mutate campaign state.
+
+The existing SURPS shop contract describes the current illustrated 2D catalogue/tabletop proof and the future walkable shop gates. OpenClaw must consume its canonical catalogue and selection contracts rather than copy SURPS content into a second ledger. Until StoryBuilder assigns the required canonical records and exports the scene/beat handoff, use only clearly marked drafts/proposals. Pages work is authorized on `development`; deployment still requires its actual build, artifact, manual publish gate, and public-route verification. No NuGet/release publication or `master` change is authorized.
+
 **Status:** implemented non-canonical Pages prototype; not canonical StoryBuilder scene content  
 **Experience owner:** TheSingularityWorkshop.OpenClaw  
 **Narrative and continuity owner:** StoryBuilder  
