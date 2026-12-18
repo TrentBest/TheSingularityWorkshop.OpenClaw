@@ -38,7 +38,7 @@ The repository's Git server uses SHA-256 object format, which caused the standar
 
 The exact-event-SHA validation run [#49980325036](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) exported artifact [17082089724](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) named `openclaw-lock-49980325036.zip`. The reviewed `package-lock.json` is lockfile version 3 with 478 package entries and SHA-256 `2bb554141cc7bbf4c970e2966a1cf696461c1114659acf7aca781f7668fafa54`. Its root package metadata matches the checked-in `package.json` manifest: `typebox@1.4.3`, `openclaw@2026.3.24-beta.2`, `typescript@^5.9.0`, `@types/node@^24.0.0`, and Node `>=24.16.0`. The resolved versions in this artifact are TypeScript `5.9.3` and `@types/node` `24.19.5`.
 
-This is a reviewed CI-generated artifact, not a committed lockfile. The reviewed lockfile is now committed at `openclaw-plugin/package-lock.json`. CI now uses `npm ci`; clean-checkout reproducibility remains unverified until the first exact-revision run completes successfully.
+This is a reviewed CI-generated artifact, not a committed lockfile. The reviewed lockfile is now committed at `openclaw-plugin/package-lock.json`. CI now uses `npm ci`. Exact-event-SHA run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681) passed against workflow commit [4430d24](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/4430d24bcf8484638a5481bc295b4c0780cf1cf587d665d96acc23f6e075aaad), including exact source archive retrieval, lockfile-pinned dependency installation, TypeScript check, and the complete adapter test suite.
 
 ## Not yet implemented or demonstrated
 
@@ -58,7 +58,7 @@ This is a reviewed CI-generated artifact, not a committed lockfile. The reviewed
 - [ ] OpenClaw plugin SDK and Gateway versions are pinned and compatible.
 - [x] CI type-check completes successfully against the pinned OpenClaw SDK baseline.
 - [x] Focused adapter response, endpoint-policy, and request-serialization tests pass in CI, including complete JSON media-type and parameter syntax validation, RFC 6750 bearer-token syntax validation with actual header-control-character regression cases, and rejection of circular/`BigInt` inputs before network I/O (latest complete exact-SHA suite: [#49980325036](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036)).
-- [ ] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies (the reviewed lockfile is committed; CI now uses `npm ci`, with its first exact-revision clean-install run in progress).
+- [x] Automated adapter tests pass from a clean checkout with lockfile-pinned dependencies: committed `openclaw-plugin/package-lock.json` consumed by `npm ci` in exact-event-SHA run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681) against [4430d24](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/4430d24bcf8484638a5481bc295b4c0780cf1cf587d665d96acc23f6e075aaad).
 - [x] Exact-event-SHA archive workflow completes successfully.
 - [x] Mocked transport tests cover bounded requests, declared response limits, structured host denials, timeout normalization, and sanitized transport errors.
 - [x] Streamed-response cancellation and invalid-UTF-8 outcome tests pass in exact-event-SHA CI run [#49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009).
