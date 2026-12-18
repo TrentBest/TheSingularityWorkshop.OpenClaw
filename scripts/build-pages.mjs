@@ -38,7 +38,7 @@ const catalogueProjection = {
   generatedFrom: catalogue.generatedFrom,
   books: shopBooks
 };
-await writeFile(resolve(dataOutput, "game-store-catalog.json"), JSON.stringify(catalogueProjection, null, 2) + "\\n", "utf8");
+await writeFile(resolve(dataOutput, "game-store-catalog.json"), JSON.stringify(catalogueProjection, null, 2) + "\n", "utf8");
 await copyFile(resolve(surps, sourcePaths.scenarioGraph), resolve(dataOutput, "missing-ledger.story-graph.json"));
 await copyFile(resolve(surps, sourcePaths.microBundle), resolve(dataOutput, "core-spying.microbundle.json"));
 await copyFile(resolve(surps, sourcePaths.microBundleContent), resolve(dataOutput, "core-spying.content.json"));
