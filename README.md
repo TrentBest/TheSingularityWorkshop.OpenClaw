@@ -4,7 +4,7 @@
 
 OpenClaw can provide an agent runtime, tools, and interaction channels. The Workshop contributes domain-specific capabilities whose inputs, permissions, execution, and results can be made explicit and verifiable. This repository is the boundary between those worlds.
 
-> **Current status:** a native OpenClaw plugin source adapter now registers `workshop_invoke` and forwards bounded requests to an operator-configured host. The authenticated Workshop host and live end-to-end invocation are not yet implemented or demonstrated.
+> **Current status:** a native OpenClaw plugin source adapter now registers `workshop_invoke` and forwards bounded requests to an operator-configured host. The authenticated Workshop host and live end-to-end invocation are not yet implemented or demonstrated. A CI-generated dependency lockfile has been reviewed, but is not committed; CI still uses `npm install`.
 
 ## What
 
@@ -36,18 +36,22 @@ The intended request path is:
 5. The adapter returns a structured outcome, including failure information and evidence references where available.
 6. The calling agent may use that outcome in a broader task, without being able to rewrite the underlying domain result or bypass host policy.
 
-See [Architecture](docs/ARCHITECTURE.md) and [Profiles integration boundary](docs/PROFILES_INTEGRATION.md) for ownership boundaries and trust constraints.
+See [Architecture](docs/ARCHITECTURE.md), [Profiles integration boundary](docs/PROFILES_INTEGRATION.md), and [Host discovery](docs/HOST_DISCOVERY.md) for ownership boundaries, trust constraints, and the evidence-based assessment of the current host candidate.
 
 ## See it in a minute
 
 The plugin adapter exists in source, but there is not yet a runnable end-to-end demonstration. The first acceptance proof will show an OpenClaw agent invoking one allowlisted Workshop capability, receiving a structured result, and using that result in a useful downstream task. The proof must include reproducible setup, the actual request and response, authorization behavior, and a negative test for a denied operation.
 
+The proposed [Archive / Capability Observatory experience](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) describes the intended StoryBuilder-coordinated Pages journey. It is a non-canonical design brief only: no scene runtime, Pages workflow, deployment, or live host interaction is claimed.
+
 ## Choose your next step
 
 - Read [Architecture](docs/ARCHITECTURE.md) for the system boundary and initial proof.
 - Read [Profiles integration](docs/PROFILES_INTEGRATION.md) for the identity/disclosure boundary.
+- Read [Host discovery](docs/HOST_DISCOVERY.md) for the current ServerApp assessment and host-contract gaps.
 - Read [Implementation status](docs/IMPLEMENTATION_STATUS.md) for what exists versus what remains unverified.
-- Read [Documentation index](docs/README.md) for the documentation map.
+- Read [StoryBuilder experience brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) for the proposed immersive Pages direction and pending canonical handoff.
+- Read [Documentation index](docs/README.md) for the full documentation map.
 
 ## Development
 
