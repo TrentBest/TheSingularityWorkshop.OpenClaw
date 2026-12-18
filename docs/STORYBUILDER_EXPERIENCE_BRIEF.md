@@ -1,10 +1,10 @@
 # OpenClaw Archive / Capability Observatory — StoryBuilder experience brief
 
-**Status:** proposed consumer brief; not canonical StoryBuilder scene content  
+**Status:** implemented non-canonical Pages prototype; not canonical StoryBuilder scene content  
 **Experience owner:** TheSingularityWorkshop.OpenClaw  
 **Narrative and continuity owner:** StoryBuilder  
 **Navigation target:** first-person observatory, subject to actual runtime capability  
-**Pages status:** not implemented; no Pages workflow, scene runtime, or deployment is claimed
+**Pages status:** static prototype and exact-artifact validation workflow implemented; deployment remains manually gated; no completed 3D scene runtime or live host invocation is claimed
 
 ## Purpose
 
@@ -39,7 +39,7 @@ No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-ass
 
 ### Coordination status
 
-The handoff remains pending. On 2026-12-18, the StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) was inspected and still does not list OpenClaw as a registered experience. StoryBuilder's shared coordination directive [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now explicitly asks each repository to state its role, authoritative domain data, existing integration work, and evidence; this brief records OpenClaw's bounded contribution above. The OpenClaw-specific [issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open with ten owner-authored comments and no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern. Until that authored handoff arrives, this repository must keep the observatory proposal non-canonical and must not fabricate destination or scene identities.
+The handoff remains pending. The OpenClaw Pages prototype is explicitly non-canonical and leaves `destinationId` null in its generated build metadata. On 2026-12-18, the StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) was inspected and still does not list OpenClaw as a registered experience. StoryBuilder's shared coordination directive [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now explicitly asks each repository to state its role, authoritative domain data, existing integration work, and evidence; this brief records OpenClaw's bounded contribution above. The OpenClaw-specific [issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open with ten owner-authored comments and no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern. Until that authored handoff arrives, this repository must keep the observatory proposal non-canonical and must not fabricate destination or scene identities.
 
 ## Visitor journey
 
@@ -57,7 +57,7 @@ The opening should follow StoryBuilder's canonical five-beat sequence: **Arrival
 
 The destination target is a genuinely navigable spatial 3D observatory, not a conventional landing page dressed as science fiction. First-person movement (WASD / arrows), look, and left-click interaction are the default where spatial locomotion adds learning value. If the selected runtime cannot yet deliver that, label the experience as a prototype and record the missing runtime work; do not silently substitute a flat page.
 
-The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link to the canonical StoryBuilder experience at `https://trentbest.github.io/StoryBuilder/` (subject to StoryBuilder's current canonical-route contract). Preserve the shared treatment and reduced-motion behavior. The assembled Pages artifact must verify exactly one accessible marker on every HTML document, including the canonical link and visible mark/label. This repository currently has no Pages artifact or workflow, so this is an acceptance requirement—not a claim of implementation.
+The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link to the canonical StoryBuilder experience at `https://trentbest.github.io/StoryBuilder/` (subject to StoryBuilder's current canonical-route contract). Preserve the shared treatment and reduced-motion behavior. The assembled Pages artifact must verify exactly one accessible marker on every HTML document, including the canonical link and visible mark/label. The current Pages artifact validator checks exactly one visible marker and canonical link per HTML document. The current prototype includes the required mark/label/StoryBuilder link and reduced-motion behavior; deployment, public-route observation, and device acceptance remain separate gates.
 
 Essential meaning must remain available without sound; audio must not autoplay. Provide Skip, Replay, captions/text equivalents, reduced-motion behavior, keyboard and focus access, and narrow-screen/touch behavior as acceptance requirements, not optional decoration.
 
@@ -130,4 +130,4 @@ A successful build must never be presented as deployment or runtime proof. A sim
 - [ ] Pages artifact, deployment, public route, and device/runtime acceptance are reported separately.
 - [ ] Publication/deployment occurs only after explicit owner authorization.
 
-**No Pages deployment, publication, or release is authorized by this brief.**
+**The owner has directed active Pages improvement for public-facing repositories. This brief does not authorize automatic deployment: the repository workflow exposes a manual `publish=true` gate on `development`, and the StoryBuilder canonical handoff remains pending. NuGet publication and releases remain separately gated.**
