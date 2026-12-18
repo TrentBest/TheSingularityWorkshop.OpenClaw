@@ -55,13 +55,13 @@ OpenClaw documents native plugins as manifest plus runtime module, with tool own
 
 ## See it in a minute
 
-The latest complete exact-event-SHA validation is [run #49980325036](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49980325036) against source commit [19e2f7d](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/19e2f7ddb501c27db9510d5a51174753e352a33f86e439012c900bb35e8b9a2b). The run successfully downloaded the exact event source archive, installed dependencies, type-checked the adapter, and passed the response/transport Node test suite. The suite includes actual tab, CR/LF, and NUL bearer-token rejection cases, plus circular-reference and `BigInt` input serialization rejection before network I/O. This is compile-time and mocked adapter evidence, not live Gateway verification. No Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
+The latest complete exact-event-SHA validation is [run #50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681) against workflow/lockfile commit [4430d24](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/4430d24bcf8484638a5481bc295b4c0780cf1cf587d665d96acc23f6e075aaad). It downloaded the exact event source archive, installed the committed dependency graph with `npm ci`, type-checked the adapter, and passed the complete response/transport Node test suite. The tested source includes actual tab, CR/LF, and NUL bearer-token rejection cases, plus circular-reference and `BigInt` input serialization rejection before network I/O. This is compile-time and mocked adapter evidence, not live Gateway verification. No Workshop host endpoint, credential, OpenClaw Gateway, or end-to-end test environment has been connected in this repository.
 
 ## Choose your next step
 
 - Implement or identify the authenticated Workshop host endpoint and freeze its request/response contract.
 - The expanded response and transport tests run in CI with `npm test`; keep adding focused coverage as host-contract seams are agreed.
-- The lockfile is committed at `openclaw-plugin/package-lock.json`; CI now uses `npm ci --ignore-scripts --no-audit --no-fund`. Confirm the clean-install proof in exact-event-SHA run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681).
+- The lockfile is committed at `openclaw-plugin/package-lock.json`; CI uses `npm ci --ignore-scripts --no-audit --no-fund`, verified by exact-event-SHA run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681).
 - Run OpenClaw's runtime inspection against a pinned Gateway and prove the tool is registered.
 - Complete a host-backed success and denied-request demonstration before calling the integration operational.
 
