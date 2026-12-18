@@ -23,6 +23,11 @@ for (const file of htmlFiles) {
 }
 try {
   const html = await readFile(resolve(root, "index.html"), "utf8");
+  const workflow = await readFile(resolve(process.cwd(), ".github/workflows/pages.yml"), "utf8");
+  if (workflow.includes("workflow_dispatch")) errors.push("Pages publish gate must not depend on workflow_dispatch while master is the default branch.");
+  if (!workflow.includes("contains(github.event.head_commit.message, '[publish-pages]')")) errors.push("Pages deployment must require the explicit [publish-pages] development commit marker.");
+  if (!workflow.includes("refs/heads/development")) errors.push("Pages build/deploy must remain restricted to development.");
+  if (!workflow.includes("TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf")) errors.push("Pages deployment must use the reviewed immutable CiAi reusable workflow.");
   for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype"]) {
     if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
