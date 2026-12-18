@@ -38,8 +38,10 @@ try {
   new Script(appJs, { filename: "app.js" });
   for (const field of ["quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
     if (!html.includes('id="' + field + '"')) errors.push("Quest worksheet is missing field: " + field);
+    const fieldTag = html.match(new RegExp('<(?:input|textarea)[^>]*id="' + field + '"[^>]*>'));
+    if (!fieldTag || !fieldTag[0].includes("required")) errors.push("Quest worksheet field must be required for complete draft coverage: " + field);
   }
-  for (const contractField of ["participantDraftLabels", "locationDraftLabels", "prerequisites", "completionConditions", "failureConditions", "withdrawalConditions", "choiceIntentProposals", "unresolvedAdjudicationPoints", "proposedConsequences", "playerFacing", "refereeDraftNotes", "capabilityIds", "ruleIds", "canonicalStoryBuilderIdentity:null", "acceptedByOwner:false"]) {
+  for (const contractField of ["participantDraftLabels", "locationDraftLabels", "prerequisites", "completionConditions", "failureConditions", "withdrawalConditions", "choiceDraftDescriptions", "choiceIntentProposals", "unresolvedAdjudicationPoints", "proposedConsequences", "playerProjection", "refereeDraftNotes", "refereeDraftNotesHandling", "playerFacing", "capabilityIds", "ruleIds", "canonicalStoryBuilderIdentity:null", "acceptedByOwner:false", "advanced.open=true"]) {
     if (!appJs.includes(contractField)) errors.push("Local proposal export is missing contract field: " + contractField);
   }
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
