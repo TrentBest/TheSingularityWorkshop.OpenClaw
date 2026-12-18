@@ -28,7 +28,7 @@
         <p class="eyebrow"><span class="lamp-dot"></span> COME IN · THE TABLE IS WAITING</p>
         <h1 id="welcome-title">The Adventure<br><em>Is Waiting.</em></h1>
         <p class="lede">Discover worlds in SURPS sourcebooks. Choose the rules and content that belong in your story. Prepare a quest, then grow it into an adventure and a campaign—with Hermit as your bounded companion and creator's guide.</p>
-        <div class="welcome-actions"><a class="button button-primary" href="#shop">Browse the shelves <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#quest">Prepare a quest draft</a></div>
+        <div class="welcome-actions"><a class="button button-primary" href="#shop">Browse the shelves <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#quest">Prepare a quest draft</a></div><p class="source-shop-link"><a id="surps-shop-source" href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/game-store.html">Inspect the SURPS shop implementation ↗</a></p>
         <p class="prototype-note"><strong>Current presentation:</strong> illustrated 2D prototype. The walkable 3D shop, live Hermit session, and live SURPS host are not claimed.</p>
       </div>
     </section>
@@ -43,7 +43,7 @@
 
     <section class="shop-floor" id="shop" aria-labelledby="shop-title">
       <div class="section-heading"><div><p class="eyebrow">01 / THE SOURCEBOOK SHELVES</p><h2 id="shop-title">Choose the worlds and rules.</h2></div><p>This shelf is a read-only projection of SURPS's canonical development catalogue, pinned to an exact source revision at build time. Selecting a volume adds a reference to a local quest proposal only.</p></div>
-      <div class="catalogue-toolbar"><div class="filter-row" id="catalog-filters" role="group" aria-label="Filter sourcebooks"><button class="filter active" data-filter="all" type="button">All shelves</button></div><label class="search-label" for="catalog-search">Find a volume <input id="catalog-search" type="search" placeholder="Search title or scope"></label></div>
+      <p class="catalogue-source-note">This is a read-only projection of SURPS-owned catalogue data pinned at build time. The full SURPS shop remains the source experience; this companion page adds a local quest-proposal handoff. <a id="surps-shop-source-inline" href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/game-store.html">Open the SURPS shop source ↗</a></p><div class="catalogue-toolbar"><div class="filter-row" id="catalog-filters" role="group" aria-label="Filter sourcebooks"><button class="filter active" data-filter="all" type="button">All shelves</button></div><label class="search-label" for="catalog-search">Find a volume <input id="catalog-search" type="search" placeholder="Search title or scope"></label></div>
       <p class="catalog-status" id="catalog-status" aria-live="polite">Loading the pinned SURPS catalogue…</p>
       <div class="shelf-grid" id="books" aria-live="polite"></div>
       <div class="shop-bottom">
