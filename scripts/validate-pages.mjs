@@ -41,7 +41,7 @@ try {
     const fieldTag = html.match(new RegExp('<(?:input|textarea)[^>]*id="' + field + '"[^>]*>'));
     if (!fieldTag || !fieldTag[0].includes("required")) errors.push("Quest worksheet field must be required for complete draft coverage: " + field);
   }
-  for (const contractField of ["participantDraftLabels", "locationDraftLabels", "prerequisites", "completionConditions", "failureConditions", "withdrawalConditions", "choiceDraftDescriptions", "choiceIntentProposals", "unresolvedAdjudicationPoints", "proposedConsequences", "playerProjection", "refereeDraftNotes", "refereeDraftNotesHandling", "playerFacing", "capabilityIds", "ruleIds", "canonicalStoryBuilderIdentity:null", "acceptedByOwner:false", "advanced.open=true"]) {
+  for (const contractField of ["participantDraftLabels", "locationDraftLabels", "prerequisites", "completionConditions", "failureConditions", "withdrawalConditions", "choiceDraftDescriptions", "choiceIntentProposals", "unresolvedAdjudicationPoints", "proposedConsequences", "playerProjection", "refereeDraftNotes", "refereeDraftNotesHandling", "playerFacing", "capabilityIds", "ruleIds", "canonicalStoryBuilderIdentity:null", "acceptedByOwner:false", "advanced.open=true", "selectedBooks.length===0", "plain-json-local-export-not-a-secure-referee-store"]) {
     if (!appJs.includes(contractField)) errors.push("Local proposal export is missing contract field: " + contractField);
   }
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
