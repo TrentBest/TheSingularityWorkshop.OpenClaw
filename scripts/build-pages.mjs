@@ -22,7 +22,7 @@ const catalogue = JSON.parse(await readFile(resolve(surps, sourcePaths.catalogue
 const graph = JSON.parse(await readFile(resolve(surps, sourcePaths.scenarioGraph), "utf8"));
 const experienceBooks = JSON.parse(await readFile(resolve(surps, sourcePaths.experienceBooks), "utf8"));
 const questPacket = await readFile(resolve(surps, sourcePaths.questPacket), "utf8");
-const packetSnapshotMatch = questPacket.match(/Source snapshot used for this packet: SURPS development at ([0-9a-f]{40})\\./);
+const packetSnapshotMatch = questPacket.match(/Source snapshot used for this packet: SURPS development at ([0-9a-f]{40})\./);
 const microBundle = JSON.parse(await readFile(resolve(surps, sourcePaths.microBundle), "utf8"));
 const microBundleContent = JSON.parse(await readFile(resolve(surps, sourcePaths.microBundleContent), "utf8"));
 if (catalogue.schemaVersion !== 1 || !Array.isArray(catalogue.books)) throw new Error("Unsupported SURPS shop catalogue contract.");
