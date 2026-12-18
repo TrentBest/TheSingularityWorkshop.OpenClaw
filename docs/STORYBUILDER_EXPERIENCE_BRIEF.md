@@ -62,11 +62,11 @@ The primary visitor journey is a shop and creator workshop, not a generic space 
 
 | Sequence | Station / beat | Visitor learns | Evidence classification today |
 |---:|---|---|---|
-| 1 | Threshold: Agent Runtime Dock | OpenClaw supplies the external agent runtime; it is not Workshop domain authority. | Implemented adapter architecture; five-beat text opening in prototype; spatial cinematic scene planned |
-| 2 | Adapter Instrument | `workshop_invoke` accepts a capability identifier and object input; endpoint and bearer token are operator-configured, not model arguments. | Implemented in source; exact-SHA CI verified for adapter tests |
-| 3 | Trust Boundary / Host Gate | The host must authenticate the caller, resolve an allowlisted capability, validate input, and authorize independently. | Architecture/design contract; generic host route not implemented |
-| 4 | Capability Foundry | A host-registered Workshop capability executes under domain ownership and bounded policy. | Planned; no live capability registry or invocation demonstrated |
-| 5 | Evidence Archive / Visitor Handoff | Structured outcomes and evidence must come from the host; build, tests, deployment, and runtime proof are separate. | Adapter returns host response; real host evidence propagation not demonstrated |
+| 1 | Shop Threshold | Enter the illustrated Singularity Games Shop and understand the current 2D prototype / future walkable shop target. | Implemented in Pages prototype; 3D spatial runtime planned |
+| 2 | Sourcebook Shelves | Browse source-backed SURPS-owned catalogue entries and inspect exact book source provenance. | Read-only projection from a pinned SURPS revision; no independent catalogue authority |
+| 3 | Quest Bench / Adventure Forge | Select books/MicroBundles and export a local proposal with exact source references. | Local JSON proposal implemented; no StoryBuilder identity or owner acceptance |
+| 4 | Hermit Creator → Adventure → Campaign | Hermit drafts/revises; accepted quests compose into adventures and campaigns through StoryBuilder canon. | Workflow described; live Hermit handoff and canonical composition not implemented |
+| 5 | Agent Runtime Dock / Evidence Exhibit | Inspect `workshop_invoke`, adapter CI, and the pending trusted-host contract. | Adapter implemented and CI-verified; no live host invocation or authorization evidence |
 
 The Pages prototype implements a five-beat shop opening aligned to StoryBuilder's **Arrival → Purpose → Composition → Proof → Handoff** sequence: welcome to the shop; discover the books; prepare a quest; inspect exact source and maturity evidence; then invite Hermit and grow the story. This is a local prototype script, not a StoryBuilder-authored canonical scene/beat manifest. The build projects only source-backed SURPS-owned books from pinned SURPS revision `cf638ac815cf2254ebc62268ef2acbb0827fbc9f`; it also carries the CORE Spying MicroBundle `0.1.0` (`playtest`) and the Missing Ledger graph as an explicitly non-canonical authoring example. Selecting CORE Spying adds its exact MicroBundle reference to the local quest proposal; it does not activate or adjudicate rules. The Adventure Forge exports only a local proposal with null canonical identity, exact SURPS source references, and explicit human-acceptance requirements. Provide **Skip / Explore now** immediately, plus Replay. Every material claim must be classified as Implemented, Verified, Illustrative, Planned, or Fictional framing, with exact source/evidence references where applicable.
 
@@ -82,11 +82,13 @@ The shop and Adventure Forge should foreshadow the real destination: Hermit and 
 
 ## Diegetic instruments
 
-- **Runtime Dock:** identify OpenClaw and the supported native plugin surface.
-- **Adapter Instrument:** show the actual versioned request envelope, operator-controlled destination, and transport bounds.
-- **Trust Gate:** show distinct caller authentication, capability lookup, authorization, and execution stages. Until host-backed tests exist, this is explicitly a conceptual flow—not an interactive authorization decision.
-- **Evidence Archive:** expose the exact source revision, CI run, test scope, and remaining gaps from repository-owned structured status.
-- **Workshop Return / Related Domains:** link to the actual host candidate and StoryBuilder; links are navigation, not claims of integration.
+- **Shop Floor:** welcome visitors into the illustrated shop and link to the SURPS-owned shop implementation.
+- **Sourcebook Shelves:** project only source-backed SURPS-owned catalogue entries from an exact pinned revision; selections are local proposal references, not purchases or entitlements.
+- **Quest Bench / Adventure Forge:** capture a local draft with premise, hook, objective, stakes, choices, selected books/MicroBundles, and source provenance; export is not canonical acceptance.
+- **Hermit Creator:** explain the persistent companion's bounded draft/preview/revise/submit role; do not imply a live session until connected.
+- **Adventure / Campaign Continuity:** show progression from accepted quests to adventures to campaigns without minting StoryBuilder identities.
+- **Agent Runtime Dock:** retain the real plugin/request/transport proof and pending trust boundary as a secondary technical exhibit.
+- **Workshop Return / Related Domains:** link to SURPS, Hermit, StoryBuilder, and ServerApp; links are navigation, not claims of integration.
 
 The future first-person control grammar should use WASD / arrows, mouse look where supported, left-click interaction, visible pointer-capture state, and Escape to release capture. Keyboard-accessible status, navigation, and skip controls must remain usable without pointer lock. If the actual runtime cannot meet this contract, label the delivered experience as a prototype rather than silently substituting a conventional page.
 
