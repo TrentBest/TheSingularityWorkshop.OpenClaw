@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -9,7 +9,7 @@ await cp(source, output, { recursive: true });
 const metadata = {
   schema: "openclaw.pages-build.v1",
   repository: "TrentBest/TheSingularityWorkshop.OpenClaw",
-  sourceRevision: process.env.GITHUB_SHA ?? "local",
+  sourceRevision: process.env.SOURCE_SHA ?? process.env.GITHUB_SHA ?? "local",
   runId: process.env.GITHUB_RUN_ID ?? null,
   runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
   builtAt: new Date().toISOString(),
