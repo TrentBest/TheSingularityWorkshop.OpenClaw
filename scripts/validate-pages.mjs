@@ -68,7 +68,7 @@ try {
   const licenseText = await readFile(resolve(root, "SURPS-LICENSE.txt"), "utf8");
   const asset = info.visualAssets?.[0];
   if (!licenseText.includes("MIT License") || !licenseText.includes("Copyright (c) 2026 The Singularity Workshop")) errors.push("SURPS source license notice is missing or does not match the pinned source.");
-  if (!asset || asset.path !== "assets/surps/store-interior.svg" || asset.sourceRevision !== info.surpsSourceRevision || asset.rightsHolder !== "The Singularity Workshop" || asset.license !== "MIT" || asset.licenseFile !== "SURPS-LICENSE.txt") errors.push("Shop visual asset provenance/rights metadata is incomplete.");
+  if (!asset || asset.path !== "assets/surps/store-interior.svg" || asset.sourceRepository !== "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem" || asset.sourcePath !== "docs/assets/game-store-art/store-interior.svg" || asset.sourceRevision !== info.surpsSourceRevision || asset.rightsStatus !== "repository-wide MIT license" || asset.rightsHolder !== "The Singularity Workshop" || asset.attribution !== "The Singularity Workshop" || asset.license !== "MIT" || asset.licenseFile !== "SURPS-LICENSE.txt") errors.push("Shop visual asset provenance/rights metadata is incomplete.");
   if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned SURPS-owned catalogue projection.");
 } catch (error) {
   errors.push("Could not validate Pages product/data contract: " + error.message);
