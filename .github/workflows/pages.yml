@@ -1,0 +1,61 @@
+name: OpenClaw Pages experience
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "docs/STORYBUILDER_EXPERIENCE_BRIEF.md"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    branches: [development]
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "docs/STORYBUILDER_EXPERIENCE_BRIEF.md"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the validated prototype to GitHub Pages (development only)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openclaw-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact source revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned immutable revision
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@1e60f620b9541dbe5b30e7a4c0b9b0e7c4b3a4c1 # pinned immutable revision
+        with:
+          node-version: "24.16.0"
+      - name: Assemble Pages artifact and embed exact source provenance
+        run: node scripts/build-pages.mjs
+      - name: Validate visitor artifact and shared Jazz Hands contract
+        run: node scripts/validate-pages.mjs dist
+      - name: Upload validated Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned immutable revision
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && github.ref == 'refs/heads/development'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
