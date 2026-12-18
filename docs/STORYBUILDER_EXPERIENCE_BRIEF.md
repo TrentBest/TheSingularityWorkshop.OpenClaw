@@ -8,17 +8,17 @@
 
 ## Purpose
 
-Introduce OpenClaw as an external agent runtime and this repository as the narrow Workshop adapter boundary. Let visitors inspect how an agent request crosses into a trusted Workshop host, where identity, capability resolution, authorization, execution, and evidence belong.
+Introduce OpenClaw as the agent-runtime foundation for Hermit and the wider Workshop. The long-term experience is an immersive 3D environment in which users can meaningfully interact with one or more embodied agents—not a chat panel placed inside a 3D scene. Visitors should be able to inspect how agent requests cross into a trusted Workshop host, where identity, capability resolution, authorization, execution, and evidence belong. The observatory is the first domain-specific proof surface for that larger experience.
 
 The experience must teach one central rule: **the agent may request; only the trusted host may authorize and report execution.**
 
 ## Role in the shared Workshop universe
 
-**One-sentence role:** OpenClaw is the Workshop's **Agent Runtime Dock**: it gives an external agent a narrow, operator-configured request surface into Workshop capabilities while the trusted host retains authority over caller identity, capability policy, execution, and evidence.
+**One-sentence role:** OpenClaw is the Workshop's **Agent Runtime Dock**: it supplies the external agent runtime and a narrow, operator-configured request surface into Workshop capabilities while the trusted host retains authority over caller identity, capability policy, execution, and evidence. It is also a foundational runtime component for Hermit, the Workshop's first creator-agent experience. The intended destination is a spatial, multi-agent environment built with Workshop-owned technology, where agents have meaningful presence and users can interact with them through more than text.
 
 **Authoritative domain data owned here:** the OpenClaw plugin manifest and adapter implementation; the versioned outbound request envelope; operator-side endpoint configuration rules; transport bounds and failure normalization; adapter tests; and exact-revision validation evidence. This repository does not own Workshop capability definitions, authenticated principal records, authorization decisions, execution records, Profiles data, StoryBuilder canon, or the host's authoritative evidence.
 
-**Visitor passage:** Workshop orientation / StoryBuilder Archive → Agent Runtime Dock → inspect the adapter request and trust boundary → follow the host-owned capability path when it exists → inspect exact adapter and host evidence → return to the Workshop systems map. Until the host contract is implemented, the Trust Gate and Capability Foundry remain labelled conceptual/Planned exhibits, not runnable live stations.
+**Visitor passage:** Workshop orientation / StoryBuilder Archive → Agent Runtime Dock → inspect the adapter request and trust boundary → follow the host-owned capability path when it exists → inspect exact adapter and host evidence → return to the Workshop systems map. ServerApp is now the owner-selected trusted host boundary (decision recorded in [ServerApp #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31)); its service-principal and capability contract is still pending. Until that contract and host implementation exist, the Trust Gate and Capability Foundry remain labelled conceptual/Planned exhibits, not runnable live stations. The immersive multi-agent environment is the north-star experience, not current runtime evidence.
 
 This contribution follows the shared-universe coordination directive in [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21): repositories retain implementation and domain authority while sharing one coherent visitor world. The existing technical integration work remains [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1) and [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31); these are the existing coordination items, not a reason to create a duplicate workstream.
 
@@ -60,6 +60,10 @@ The destination target is a genuinely navigable spatial 3D observatory, not a co
 The published HTML must visibly carry the shared Jazz Hands signature: the open-hands mark (👐), the accessible words **JAZZ HANDS**, and a working link to the canonical StoryBuilder experience at `https://trentbest.github.io/StoryBuilder/` (subject to StoryBuilder's current canonical-route contract). Preserve the shared treatment and reduced-motion behavior. The assembled Pages artifact must verify exactly one accessible marker on every HTML document, including the canonical link and visible mark/label. This repository currently has no Pages artifact or workflow, so this is an acceptance requirement—not a claim of implementation.
 
 Essential meaning must remain available without sound; audio must not autoplay. Provide Skip, Replay, captions/text equivalents, reduced-motion behavior, keyboard and focus access, and narrow-screen/touch behavior as acceptance requirements, not optional decoration.
+
+## Larger product direction: Hermit and embodied agents
+
+The observatory should foreshadow the real destination: Hermit and other agents inhabiting a Workshop 3D environment in which users can approach, observe, converse with, direct, and collaborate with agents. Agent presence, capabilities, state transitions, and execution evidence should be represented as meaningful domain interactions—not as decorative avatars or a web chat window with a 3D background. Use Workshop-owned technology wherever it is the right abstraction: ServerApp for authenticated capability hosting; FSM_Execution for governed lifecycles; GUI for semantic interaction; Renderer / Visualize for presentation; Physics for spatial behavior; and StoryBuilder for authored continuity. This is a cross-repository target architecture and requires each owning repository's contract and implementation; this brief does not claim those integrations are complete.
 
 ## Diegetic instruments
 
