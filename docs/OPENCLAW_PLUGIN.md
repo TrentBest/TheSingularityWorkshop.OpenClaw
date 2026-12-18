@@ -68,7 +68,7 @@ The latest complete exact-event-SHA validation is [run #49980325036](https://git
 
 ## Reproducible dependency installation
 
-The plugin's reviewed npm lockfile is committed alongside `package.json` as `openclaw-plugin/package-lock.json` (lockfile v3, 478 package entries). The validation workflow uses `npm ci --ignore-scripts --no-audit --no-fund` from the plugin directory. The first exact-event-SHA run exercising this clean-install path is [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681); consult its result before treating clean-checkout dependency reproducibility as verified.
+The plugin's reviewed npm lockfile is committed alongside `package.json` as `openclaw-plugin/package-lock.json` (lockfile v3, 478 package entries). The validation workflow uses `npm ci --ignore-scripts --no-audit --no-fund` from the plugin directory. Exact-event-SHA run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681) passed `npm ci`, TypeScript validation, and the complete response/transport test suite against commit [4430d24](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/4430d24bcf8484638a5481bc295b4c0780cf1cf587d665d96acc23f6e075aaad). Lockfile-based clean installation is verified for that exact revision.
 
 ## Transport test coverage
 
