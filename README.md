@@ -44,7 +44,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Profiles integration boundary](docs/P
 
 The plugin adapter exists in source, but there is not yet a runnable end-to-end demonstration. The first acceptance proof will show an OpenClaw agent invoking one allowlisted Workshop capability, receiving a structured result, and using that result in a useful downstream task. The proof must include reproducible setup, the actual request and response, authorization behavior, and a negative test for a denied operation.
 
-The proposed [Archive / Capability Observatory experience](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) describes the intended StoryBuilder-coordinated Pages journey. It is a non-canonical design brief only: no scene runtime, Pages workflow, deployment, or live host interaction is claimed.
+The [Agent Runtime Dock observatory](site/index.html) is now an accessible, source-grounded Pages prototype with a five-beat opening, interactive request-path instruments, a proof wall, exact-build provenance, and a StoryBuilder return link. It is explicitly non-canonical and does not claim a live host invocation or completed 3D runtime. The Pages workflow builds and validates an artifact on `development`; publication is a separate manual `workflow_dispatch` action that calls CiAi's immutable reusable deployer only when `publish=true`.
 
 ## Choose your next step
 
@@ -57,4 +57,4 @@ The proposed [Archive / Capability Observatory experience](docs/STORYBUILDER_EXP
 
 ## Development
 
-All ongoing work belongs on `development`. `master` is reserved as the immutable snapshot of the latest owner-authorized publication. NuGet publication and Pages deployment require explicit owner authorization.
+All ongoing work belongs on `development`. `master` is reserved as the immutable snapshot of the latest owner-authorized publication. NuGet publication requires explicit owner authorization. Pages artifact builds are automated; deployment remains an explicit manual dispatch from `development`.
