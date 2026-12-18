@@ -19,7 +19,7 @@ The existing SURPS shop contract describes the current illustrated 2D catalogue/
 **Experience owner:** TheSingularityWorkshop.OpenClaw  
 **Narrative and continuity owner:** StoryBuilder  
 **Navigation target:** Singularity Games Shop / Adventure Forge; current illustrated 2D prototype, with walkable first-person shop as the Workshop-owned 3D target  
-**Pages status:** static prototype and exact-artifact validation workflow implemented; deployment remains manually gated; no completed 3D scene runtime or live host invocation is claimed
+**Pages status:** static prototype and exact-artifact validation workflow implemented; deployment is gated by an owner-authorized `[publish-pages]` commit on `development`; no completed 3D scene runtime or live host invocation is claimed
 
 ## Purpose
 
@@ -50,11 +50,24 @@ This brief consumes, but does not replace, StoryBuilder's shared contracts:
 
 StoryBuilder owns canonical destination identity, authored scene/beat identities, revision lineage, shared chronology, and visitor handoff semantics. This repository owns the technical claims, local composition, controls, and runtime evidence.
 
+### StoryBuilder persistence path inspected
+
+The visitor-facing composition ladder starts with a quest and grows toward an adventure and campaign. The persisted StoryBuilder record hierarchy is campaign-rooted, as confirmed by owner direction in [StoryBuilder #56 comment](https://github.com/TrentBest/StoryBuilder/issues/56#issuecomment-7827732681) and inspected at source revision `00694437c886e828bce45c26c25e482f424ba3ec`:
+
+1. `StoryBuilderSession.AddCampaign(CampaignRecord)` creates the campaign container with its stable identity and participant-character, scene, event, and canon-status references.
+2. `CreateAdventure` requires `CampaignId`.
+3. `CreateQuest` requires `CampaignId`; `AdventureId` is optional.
+4. `CreateQuestObjective` requires `CampaignId` and `QuestId`; scene/event references are optional.
+
+`SceneRecord` plus `storybuilder.authored-scene-beat.v1` is the revisioned scene/beat path. Export through `AuthoredSceneBeatManifestExporter` and preserve exact JSON bytes and digest. A `ParticipantAction` is only a proposal; GM adjudication must link an accepted action to an existing accepted `StoryEvent` and the campaign event references. `CanonStatus` is canon state, not participant progress or objective completion. Campaign membership is expressed through child `CampaignId` values rather than explicit child-ID collections on `CampaignRecord`.
+
+The current OpenClaw export records this path as reference metadata only: it assigns no campaign, adventure, quest, objective, scene, beat, participant, or location IDs and does not call StoryBuilder. No verified StoryBuilder↔SURPS session adapter or cross-domain transaction exists; objectives do not define SURPS rule mechanics or completion adjudication. This source-grounded contract is not a canonical destination/scene manifest and does not authorize OpenClaw to mint canon.
+
 No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-asset revision IDs are invented here. StoryBuilder must author/export the canonical `storybuilder.authored-scene-beat.v1` manifest before an implementation claims to consume authored canon. The consumer must retain the exact manifest bytes and digest. The manifest is authored data, not proof that the scene ran or that referenced media has reproduction rights. For StoryBuilder-authored visual assets, retain the exact asset/revision identity and StoryBuilder's author-declared rights status, holder, attribution, license, and source provenance; surface review-required or restricted states honestly. The current shop interior is a SURPS-owned source asset pinned to `71c0de38d0ee84a8c5c5f2afdd681d75aaa45a88`; the artifact carries its exact path, repository-wide MIT license text, copyright holder, attribution, and license-file link. This source-repository license metadata is not a substitute for StoryBuilder's own rights declarations on future StoryBuilder-authored media. These fields are provenance, not a legal determination or automatic permission to reproduce, distribute, or derive media.
 
 ### Coordination status
 
-The handoff remains pending. The OpenClaw Pages prototype is explicitly non-canonical and leaves `destinationId` null in its generated build metadata. On 2026-12-18, the StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) was inspected and still does not list OpenClaw as a registered experience. StoryBuilder's shared coordination directive [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now explicitly asks each repository to state its role, authoritative domain data, existing integration work, and evidence; this brief records OpenClaw's bounded contribution above. The OpenClaw-specific [issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open with twelve owner-authored comments, including the Pages prototype/build/deployment-gate update, and no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern. Until that authored handoff arrives, this repository must keep the shop destination and quest proposal non-canonical and must not fabricate destination, quest, scene, or beat identities.
+The destination/scene handoff remains pending, but StoryBuilder owner direction now supplies the campaign-rooted record path above. The OpenClaw Pages prototype is explicitly non-canonical and leaves `destinationId` null in its generated build metadata. On 2026-12-18, the StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) was inspected and still does not list OpenClaw as a registered experience. StoryBuilder's shared coordination directive [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) asks each repository to state its role, authoritative domain data, existing integration work, and evidence; this brief records OpenClaw's bounded contribution above. The OpenClaw-specific [issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open. Owner-authored direction now documents the canonical campaign/adventure/quest/objective persistence path and acceptance boundaries, but no StoryBuilder-authored destination assignment, scene/beat manifest, or reusable trust-boundary pattern has been issued. Until that authored handoff arrives, this repository must keep the shop destination and quest proposal non-canonical and must not fabricate destination, quest, scene, or beat identities.
 
 ## Visitor journey
 
