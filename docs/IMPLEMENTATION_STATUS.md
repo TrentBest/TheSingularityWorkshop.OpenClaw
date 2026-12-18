@@ -8,7 +8,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - .NET 10 SDK baseline in `global.json`.
 - Initial domain and trust-boundary architecture in [Architecture](ARCHITECTURE.md).
 - A native OpenClaw plugin manifest, package definition, TypeScript tool adapter, and strict type-check configuration in [openclaw-plugin](../openclaw-plugin/).
-- A GitHub Actions workflow that downloads the codeload archive for the exact triggering push commit or pull-request head SHA, installs adapter dependencies, and runs the TypeScript check plus focused Node tests on relevant events.
+- A GitHub Actions workflow that downloads the codeload archive for the exact triggering push commit or pull-request head SHA, installs adapter dependencies from the committed `openclaw-plugin/package-lock.json` using `npm ci`, and runs the TypeScript check plus focused Node tests on relevant events.
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - A source-grounded [Profiles integration boundary](PROFILES_INTEGRATION.md) describing how a trusted host may use Profiles without confusing identity mapping, disclosure, authentication, and authorization.
 - Documentation navigation in [Documentation index](README.md).
@@ -46,7 +46,7 @@ The reviewed CI-generated lockfile contents are committed at `openclaw-plugin/pa
 - Host-side identity, capability registry, authorization, and execution integration.
 - Profiles binding-store integration, authenticated principal resolution, and purpose-limited observer-context handoff.
 - Focused automated tests cover JSON media types and object parsing, operator endpoint and RFC 6750 bearer-token policy (including actual whitespace and header-control characters), transport request shape and bearer-header placement, request-size rejection before network I/O, declared and streamed response-size rejection, cancellation of rejected response bodies, invalid UTF-8, structured non-success host outcomes, and sanitized timeout/transport failures. Streamed-response cancellation and invalid-UTF-8 tests passed in exact-event-SHA run [#49971225009](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49971225009). The additional cancellation assertions for non-JSON and declared-oversized bodies passed exact-event-SHA run [#49972342167](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/49972342167), against commit [71aa86e](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/commit/71aa86e368c526ad91465a541e2e525803443cef63e0d50643d02d2b64880753). These tests exercise the adapter boundary with mocked fetch responses; they do not prove host-side authorization or live capability execution.
-- A committed npm lockfile at `openclaw-plugin/package-lock.json`; CI consumes it with `npm ci`, verified by exact-revision run [#50199650681](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50199650681).
+
 - OpenClaw Gateway runtime inspection and actual tool invocation.
 - Success and denied-request end-to-end proofs.
 - Evidence propagation from a real Workshop execution.
