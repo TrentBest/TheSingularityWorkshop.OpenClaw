@@ -26,7 +26,7 @@ try {
   for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype"]) {
     if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
-  for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg"]) {
+  for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg", "SURPS-LICENSE.txt"]) {
     try { await readFile(resolve(root, asset)); } catch { errors.push("Missing Pages asset: " + asset); }
   }
   const info = JSON.parse(await readFile(resolve(root, "build-info.json"), "utf8"));
@@ -60,6 +60,10 @@ try {
   if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") errors.push("CORE Spying MicroBundle identity/maturity changed; update the product brief and tests.");
   if (!Array.isArray(microBundleContent.capabilities) || !Array.isArray(microBundleContent.rules)) errors.push("CORE Spying MicroBundle content collections are missing.");
   if (info.selectedMicroBundle?.id !== microBundle.id || info.selectedMicroBundle?.version !== microBundle.version || info.selectedMicroBundle?.status !== microBundle.status || info.selectedMicroBundle?.capabilityCount !== microBundleContent.capabilities.length || info.selectedMicroBundle?.ruleCount !== microBundleContent.rules.length) errors.push("Build metadata MicroBundle reference does not match the source descriptor/content.");
+  const licenseText = await readFile(resolve(root, "SURPS-LICENSE.txt"), "utf8");
+  const asset = info.visualAssets?.[0];
+  if (!licenseText.includes("MIT License") || !licenseText.includes("Copyright (c) 2026 The Singularity Workshop")) errors.push("SURPS source license notice is missing or does not match the pinned source.");
+  if (!asset || asset.path !== "assets/surps/store-interior.svg" || asset.sourceRevision !== info.surpsSourceRevision || asset.rightsHolder !== "The Singularity Workshop" || asset.license !== "MIT" || asset.licenseFile !== "SURPS-LICENSE.txt") errors.push("Shop visual asset provenance/rights metadata is incomplete.");
   if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned SURPS-owned catalogue projection.");
 } catch (error) {
   errors.push("Could not validate Pages product/data contract: " + error.message);
