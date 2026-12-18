@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      SURPS_SOURCE_SHA: b9868062959bd76a442a8d06899bf84e691d5eb1
     steps:
       - name: Download exact source archive
         run: |
@@ -44,7 +45,15 @@ jobs:
             "https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/${SOURCE_SHA}" \
             --output /tmp/openclaw-pages-source.tar.gz
           tar -xzf /tmp/openclaw-pages-source.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
-      - name: Assemble Pages artifact and embed exact source provenance
+      - name: Download pinned SURPS shop source archive
+        run: |
+          set -euo pipefail
+          mkdir -p dependencies/surps
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tar.gz/${SURPS_SOURCE_SHA}" \
+            --output /tmp/openclaw-surps-source.tar.gz
+          tar -xzf /tmp/openclaw-surps-source.tar.gz --strip-components=1 -C dependencies/surps
+      - name: Assemble shop artifact with pinned SURPS catalogue and content
         run: node scripts/build-pages.mjs
       - name: Validate visitor artifact and shared Jazz Hands contract
         run: node scripts/validate-pages.mjs dist
