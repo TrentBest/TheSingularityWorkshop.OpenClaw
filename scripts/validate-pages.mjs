@@ -20,28 +20,38 @@ for (const file of htmlFiles) {
   if (!html.includes('href="https://trentbest.github.io/StoryBuilder/"')) errors.push(file + ": missing canonical StoryBuilder return link.");
   if (!html.includes("JAZZ HANDS")) errors.push(file + ": missing accessible Jazz Hands label.");
 }
-const indexPath = resolve(root, "index.html");
 try {
-  const html = await readFile(indexPath, "utf8");
-  for (const phrase of ["Agent Runtime Dock", "no live host invocation", "Planned", "Skip / Explore now"]) {
-    if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required visitor truth/control phrase: " + phrase);
+  const html = await readFile(resolve(root, "index.html"), "utf8");
+  for (const phrase of ["Singularity Games Shop", "local-draft", "Hermit", "StoryBuilder", "no live host invocation", "2D prototype"]) {
+    if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
-  for (const asset of ["styles.css", "app.js", "build-info.json"]) {
+  for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg"]) {
     try { await readFile(resolve(root, asset)); } catch { errors.push("Missing Pages asset: " + asset); }
   }
   const info = JSON.parse(await readFile(resolve(root, "build-info.json"), "utf8"));
+  const catalogue = JSON.parse(await readFile(resolve(root, "data/game-store-catalog.json"), "utf8"));
+  const graph = JSON.parse(await readFile(resolve(root, "data/missing-ledger.story-graph.json"), "utf8"));
+  const microBundle = JSON.parse(await readFile(resolve(root, "data/core-spying.microbundle.json"), "utf8"));
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
-  if (!info.sourceRevision || info.sourceRevision === "local") errors.push("Exact source revision is required in CI build metadata.");
-  if (process.env.SOURCE_SHA && info.sourceRevision !== process.env.SOURCE_SHA) errors.push("Build provenance does not match the exact source archive SHA.");
-  if (info.experienceStatus !== "prototype-non-canonical") errors.push("Prototype/non-canonical status must remain explicit until StoryBuilder assigns canon.");
-  if (info.runtimeStatus !== "no-live-host-invocation") errors.push("Live host invocation must not be claimed.");
-  if (info.storyBuilderCanonicalDestination !== null) errors.push("Do not invent a StoryBuilder destination identity.");
+  if (!info.sourceRevision || info.sourceRevision === "local") errors.push("Exact OpenClaw source revision is required.");
+  if (!info.surpsSourceRevision || info.surpsSourceRevision === "local") errors.push("Pinned SURPS source revision is required.");
+  if (process.env.SOURCE_SHA && info.sourceRevision !== process.env.SOURCE_SHA) errors.push("Build provenance does not match the exact OpenClaw source archive SHA.");
+  if (process.env.SURPS_SOURCE_SHA && info.surpsSourceRevision !== process.env.SURPS_SOURCE_SHA) errors.push("Build provenance does not match the pinned SURPS source SHA.");
+  if (info.experienceStatus !== "illustrated-2d-prototype-non-canonical") errors.push("Experience must remain labelled as an illustrated 2D non-canonical prototype.");
+  if (info.hermitLiveSession !== false || info.surpsLiveSession !== false) errors.push("Do not claim live Hermit or SURPS sessions.");
+  if (info.openClawRuntimeStatus !== "no-live-host-invocation") errors.push("Do not claim a live OpenClaw host invocation.");
+  if (info.storyBuilderCanonicalDestination !== null || info.storyBuilderCanonicalQuestIdentity !== null) errors.push("Do not invent StoryBuilder destination or quest identities.");
+  if (catalogue.schemaVersion !== 1 || !Array.isArray(catalogue.books)) errors.push("Unsupported canonical SURPS catalogue projection.");
+  if (new Set(catalogue.books.map(book => book.id)).size !== catalogue.books.length) errors.push("SURPS catalogue identities are not unique.");
+  if (graph.schemaVersion !== 1 || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) errors.push("Missing Ledger graph authority boundaries are missing.");
+  if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") errors.push("CORE Spying MicroBundle identity/maturity changed; update the product brief and tests.");
+  if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned catalogue.");
 } catch (error) {
-  errors.push("Could not validate Pages entry point/build metadata: " + error.message);
+  errors.push("Could not validate Pages product/data contract: " + error.message);
 }
 if (errors.length) {
   for (const error of errors) console.error("FAIL: " + error);
   process.exitCode = 1;
 } else {
-  console.log("PASS: " + htmlFiles.length + " HTML document(s); Jazz Hands marker/link, accessibility label, evidence truth, and build metadata validated.");
+  console.log("PASS: " + htmlFiles.length + " HTML document(s); Jazz Hands marker/link, pinned SURPS catalogue/MicroBundle/graph, exact source provenance, and non-canonical draft/runtime boundaries validated.");
 }
