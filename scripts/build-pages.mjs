@@ -60,7 +60,7 @@ const metadata = {
   surpsCatalogueBookCount: shopBooks.length,
   surpsCatalogueSourceEntryCount: catalogue.books.length,
   surpsScenarioGraph: { experienceId: graph.experienceId, graphId: graph.graphId, version: graph.version, nodeCount: graph.nodes.length },
-  selectedMicroBundle: { id: microBundle.id, version: microBundle.version, status: microBundle.status }
+  selectedMicroBundle: { id: microBundle.id, version: microBundle.version, status: microBundle.status, capabilityCount: microBundleContent.capabilities.length, ruleCount: microBundleContent.rules.length }
 };
 if (!metadata.surpsSourceRevision || metadata.surpsSourceRevision === "local") throw new Error("A pinned SURPS source revision is required.");
 await writeFile(resolve(output, "build-info.json"), JSON.stringify(metadata, null, 2) + "\n", "utf8");
