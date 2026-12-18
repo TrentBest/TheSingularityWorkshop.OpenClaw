@@ -43,7 +43,7 @@ try {
   const microBundleContent = JSON.parse(await readFile(resolve(root, "data/core-spying.content.json"), "utf8"));
   const appJs = await readFile(resolve(root, "app.js"), "utf8");
   new Script(appJs, { filename: "app.js" });
-  for (const field of ["quest-packet-source", "quest-packet-download", "experience-books-source", "storybuilder-records-source", "storybuilder-session-source", "storybuilder-scene-source", "storybuilder-manifest-source", "storybuilder-adjudication-source", "quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
+  for (const field of ["quest-packet-source", "quest-packet-download", "experience-books-source", "storybuilder-records-source", "storybuilder-session-source", "storybuilder-scene-source", "storybuilder-manifest-source", "storybuilder-adjudication-source", "storybuilder-manifest-schema-source", "storybuilder-contract-source", "quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
     if (!html.includes('id="' + field + '"')) errors.push("Quest worksheet is missing field: " + field);
     const fieldTag = html.match(new RegExp('<(?:input|textarea)[^>]*id="' + field + '"[^>]*>'));
     if (!fieldTag || !fieldTag[0].includes("required")) errors.push("Quest worksheet field must be required for complete draft coverage: " + field);
