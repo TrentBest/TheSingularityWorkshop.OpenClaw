@@ -1,4 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 import { resolve, join } from "node:path";
 
 const root = resolve(process.argv[2] ?? "dist");
@@ -32,6 +33,8 @@ try {
   const catalogue = JSON.parse(await readFile(resolve(root, "data/game-store-catalog.json"), "utf8"));
   const graph = JSON.parse(await readFile(resolve(root, "data/missing-ledger.story-graph.json"), "utf8"));
   const microBundle = JSON.parse(await readFile(resolve(root, "data/core-spying.microbundle.json"), "utf8"));
+  const microBundleContent = JSON.parse(await readFile(resolve(root, "data/core-spying.content.json"), "utf8"));
+  new Script(await readFile(resolve(root, "app.js"), "utf8"), { filename: "app.js" });
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
   if (!info.sourceRevision || info.sourceRevision === "local") errors.push("Exact OpenClaw source revision is required.");
   if (!info.surpsSourceRevision || info.surpsSourceRevision === "local") errors.push("Pinned SURPS source revision is required.");
@@ -41,11 +44,14 @@ try {
   if (info.hermitLiveSession !== false || info.surpsLiveSession !== false) errors.push("Do not claim live Hermit or SURPS sessions.");
   if (info.openClawRuntimeStatus !== "no-live-host-invocation") errors.push("Do not claim a live OpenClaw host invocation.");
   if (info.storyBuilderCanonicalDestination !== null || info.storyBuilderCanonicalQuestIdentity !== null) errors.push("Do not invent StoryBuilder destination or quest identities.");
-  if (catalogue.schemaVersion !== 1 || !Array.isArray(catalogue.books)) errors.push("Unsupported canonical SURPS catalogue projection.");
+  if (catalogue.schemaVersion !== 1 || catalogue.sourceRepository !== "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem" || catalogue.sourceRevision !== info.surpsSourceRevision || !Array.isArray(catalogue.books)) errors.push("Unsupported or unpinned SURPS catalogue projection.");
+  if (catalogue.books.some(book => book.ownerRepository !== "surps" || !book.sourcePath || !book.bookUrl)) errors.push("The OpenClaw shop projection may only list source-backed SURPS-owned books.");
   if (new Set(catalogue.books.map(book => book.id)).size !== catalogue.books.length) errors.push("SURPS catalogue identities are not unique.");
   if (graph.schemaVersion !== 1 || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) errors.push("Missing Ledger graph authority boundaries are missing.");
   if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") errors.push("CORE Spying MicroBundle identity/maturity changed; update the product brief and tests.");
-  if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned catalogue.");
+  if (!Array.isArray(microBundleContent.capabilities) || !Array.isArray(microBundleContent.rules)) errors.push("CORE Spying MicroBundle content collections are missing.");
+  if (info.selectedMicroBundle?.id !== microBundle.id || info.selectedMicroBundle?.version !== microBundle.version || info.selectedMicroBundle?.status !== microBundle.status) errors.push("Build metadata MicroBundle reference does not match the source descriptor.");
+  if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned SURPS-owned catalogue projection.");
 } catch (error) {
   errors.push("Could not validate Pages product/data contract: " + error.message);
 }
