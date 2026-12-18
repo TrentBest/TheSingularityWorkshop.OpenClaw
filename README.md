@@ -52,7 +52,7 @@ The [Singularity Games Shop / Adventure Forge](site/index.html) is now the prima
 - Read [Profiles integration](docs/PROFILES_INTEGRATION.md) for the identity/disclosure boundary.
 - Read [Host discovery](docs/HOST_DISCOVERY.md) for the current ServerApp assessment and host-contract gaps.
 - Read [Implementation status](docs/IMPLEMENTATION_STATUS.md) for what exists versus what remains unverified.
-- Read [StoryBuilder experience brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) for the proposed immersive Pages direction and pending canonical handoff.
+- Read [StoryBuilder experience brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) for the SURPS Shop / Adventure Forge visitor journey, Workshop-owned 3D target, and pending canonical StoryBuilder handoff.
 - Read [Documentation index](docs/README.md) for the full documentation map.
 
 ## Development
