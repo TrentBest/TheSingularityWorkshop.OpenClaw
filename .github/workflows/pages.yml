@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      SURPS_SOURCE_SHA: 71c0de38d0ee84a8c5c5f2afdd681d75aaa45a88
+      SURPS_SOURCE_SHA: f902c74e630df949140d876a4e10792e06829002
       SURPS_PACKET_SOURCE_SHA: b528d051cdc6b3b59ab04dcd6d175b085087f401
       STORYBUILDER_SOURCE_SHA: 00694437c886e828bce45c26c25e482f424ba3ec
     steps:
