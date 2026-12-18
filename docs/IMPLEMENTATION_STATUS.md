@@ -14,7 +14,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Documentation navigation in [Documentation index](README.md).
 - A source-grounded, explicitly non-canonical [SURPS Singularity Games Shop Pages prototype](../site/index.html) with a five-beat opening, pinned SURPS sourcebook catalogue, CORE Spying MicroBundle and Missing Ledger graph projections, local quest-proposal bench, quest → adventure → campaign progression, provenance display, accessible controls, and StoryBuilder return link. The Agent Runtime Dock remains an inspectable technical exhibit within the shop.
 - A Pages artifact builder and validator in `scripts/`, including per-HTML Jazz Hands marker/link validation and explicit checks that the destination remains non-canonical and does not claim live host invocation.
-- A Pages workflow that builds and validates on `development` pushes and pull requests, uploads the exact artifact, and exposes a separate manual-only deployment job through CiAi's reusable deployer pinned to immutable SHA `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. The deployment job requires `workflow_dispatch` with `publish=true` on `development`.
+- A Pages workflow that downloads the exact OpenClaw source archive and a pinned SURPS development archive, assembles a read-only catalogue/graph/MicroBundle projection with dual-source provenance, validates JavaScript syntax and non-canonical authority boundaries, uploads the exact artifact, and exposes a separate manual-only deployment job through CiAi's reusable deployer pinned to immutable SHA `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. Deployment requires `workflow_dispatch` with `publish=true` on `development`.
 
 ## Implemented in source, not yet runtime-verified
 
