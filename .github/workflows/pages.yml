@@ -15,14 +15,6 @@ on:
       - "scripts/**"
       - "docs/STORYBUILDER_EXPERIENCE_BRIEF.md"
       - ".github/workflows/pages.yml"
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: "Publish the validated prototype to GitHub Pages (development only)"
-        required: true
-        type: boolean
-        default: false
-
 permissions:
   contents: read
 
@@ -63,7 +55,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && github.ref == 'refs/heads/development'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development' && contains(github.event.head_commit.message, '[publish-pages]')
     needs: build
     permissions:
       pages: write
