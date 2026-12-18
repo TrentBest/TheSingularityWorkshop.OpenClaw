@@ -7,6 +7,7 @@ const output = resolve(root, "dist");
 const surps = resolve(root, "dependencies/surps");
 const sourcePaths = {
   catalogue: "docs/assets/game-store-catalog.json",
+  license: "LICENSE",
   storeArt: "docs/assets/game-store-art/store-interior.svg",
   scenarioGraph: "experiences/missing-ledger/story-graph.json",
   microBundle: ".surps/microbundles/core-spying.microbundle.json",
@@ -43,6 +44,7 @@ await copyFile(resolve(surps, sourcePaths.scenarioGraph), resolve(dataOutput, "m
 await copyFile(resolve(surps, sourcePaths.microBundle), resolve(dataOutput, "core-spying.microbundle.json"));
 await copyFile(resolve(surps, sourcePaths.microBundleContent), resolve(dataOutput, "core-spying.content.json"));
 await copyFile(resolve(surps, sourcePaths.storeArt), resolve(artOutput, "store-interior.svg"));
+await copyFile(resolve(surps, sourcePaths.license), resolve(output, "SURPS-LICENSE.txt"));
 const metadata = {
   schema: "openclaw.pages-build.v1",
   repository: "TrentBest/TheSingularityWorkshop.OpenClaw",
@@ -60,7 +62,8 @@ const metadata = {
   surpsCatalogueBookCount: shopBooks.length,
   surpsCatalogueSourceEntryCount: catalogue.books.length,
   surpsScenarioGraph: { experienceId: graph.experienceId, graphId: graph.graphId, version: graph.version, nodeCount: graph.nodes.length },
-  selectedMicroBundle: { id: microBundle.id, version: microBundle.version, status: microBundle.status, capabilityCount: microBundleContent.capabilities.length, ruleCount: microBundleContent.rules.length }
+  selectedMicroBundle: { id: microBundle.id, version: microBundle.version, status: microBundle.status, capabilityCount: microBundleContent.capabilities.length, ruleCount: microBundleContent.rules.length },
+  visualAssets: [{ path: "assets/surps/store-interior.svg", sourceRepository: "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem", sourcePath: sourcePaths.storeArt, sourceRevision: process.env.SURPS_SOURCE_SHA, rightsStatus: "repository-wide MIT license", rightsHolder: "The Singularity Workshop", attribution: "The Singularity Workshop", license: "MIT", licenseFile: "SURPS-LICENSE.txt" }]
 };
 if (!metadata.surpsSourceRevision || metadata.surpsSourceRevision === "local") throw new Error("A pinned SURPS source revision is required.");
 await writeFile(resolve(output, "build-info.json"), JSON.stringify(metadata, null, 2) + "\n", "utf8");
