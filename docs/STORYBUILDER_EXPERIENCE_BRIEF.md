@@ -12,6 +12,16 @@ Introduce OpenClaw as an external agent runtime and this repository as the narro
 
 The experience must teach one central rule: **the agent may request; only the trusted host may authorize and report execution.**
 
+## Role in the shared Workshop universe
+
+**One-sentence role:** OpenClaw is the Workshop's **Agent Runtime Dock**: it gives an external agent a narrow, operator-configured request surface into Workshop capabilities while the trusted host retains authority over caller identity, capability policy, execution, and evidence.
+
+**Authoritative domain data owned here:** the OpenClaw plugin manifest and adapter implementation; the versioned outbound request envelope; operator-side endpoint configuration rules; transport bounds and failure normalization; adapter tests; and exact-revision validation evidence. This repository does not own Workshop capability definitions, authenticated principal records, authorization decisions, execution records, Profiles data, StoryBuilder canon, or the host's authoritative evidence.
+
+**Visitor passage:** Workshop orientation / StoryBuilder Archive → Agent Runtime Dock → inspect the adapter request and trust boundary → follow the host-owned capability path when it exists → inspect exact adapter and host evidence → return to the Workshop systems map. Until the host contract is implemented, the Trust Gate and Capability Foundry remain labelled conceptual/Planned exhibits, not runnable live stations.
+
+This contribution follows the shared-universe coordination directive in [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21): repositories retain implementation and domain authority while sharing one coherent visitor world. The existing technical integration work remains [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1) and [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31); these are the existing coordination items, not a reason to create a duplicate workstream.
+
 ## Canonical StoryBuilder handoff
 
 This brief consumes, but does not replace, StoryBuilder's shared contracts:
@@ -29,7 +39,7 @@ No scene UUIDs, beat UUIDs, destination ID, accepted canon status, or visual-ass
 
 ### Coordination status
 
-The handoff remains pending. On 2026-12-17, the StoryBuilder `development` roster at [revision 7e6a2bf](https://github.com/TrentBest/StoryBuilder/commit/7e6a2bff9b768f95236f92f82dc2e16066f7a597) was inspected and does not yet list OpenClaw as a registered experience. [StoryBuilder issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open; its ten comments are owner-authored requests and status updates, with no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern supplied yet. Until that authored handoff arrives, this repository must keep the observatory proposal non-canonical and must not fabricate destination or scene identities.
+The handoff remains pending. On 2026-12-18, the StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) was inspected and still does not list OpenClaw as a registered experience. StoryBuilder's shared coordination directive [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now explicitly asks each repository to state its role, authoritative domain data, existing integration work, and evidence; this brief records OpenClaw's bounded contribution above. The OpenClaw-specific [issue #56](https://github.com/TrentBest/StoryBuilder/issues/56) remains open with ten owner-authored comments and no StoryBuilder-authored destination assignment, canonical manifest, or reusable trust-boundary pattern. Until that authored handoff arrives, this repository must keep the observatory proposal non-canonical and must not fabricate destination or scene identities.
 
 ## Visitor journey
 
