@@ -12,7 +12,7 @@ This page distinguishes repository artifacts from capabilities that have been de
 - Documentation of the adapter's request boundary and operator configuration in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md).
 - A source-grounded [Profiles integration boundary](PROFILES_INTEGRATION.md) describing how a trusted host may use Profiles without confusing identity mapping, disclosure, authentication, and authorization.
 - Documentation navigation in [Documentation index](README.md).
-- A proposed, explicitly non-canonical [StoryBuilder Archive / Capability Observatory experience brief](STORYBUILDER_EXPERIENCE_BRIEF.md) aligned to StoryBuilder's current scene/beat and cinematic Pages contracts.
+- A proposed, explicitly non-canonical [StoryBuilder Archive / Capability Observatory experience brief](STORYBUILDER_EXPERIENCE_BRIEF.md) aligned to StoryBuilder's current scene/beat and cinematic Pages contracts, with OpenClaw's shared-universe role recorded as the Agent Runtime Dock and its authoritative-data boundary made explicit under [StoryBuilder's ecosystem coordination directive #21](https://github.com/TrentBest/StoryBuilder/issues/21).
 
 ## Implemented in source, not yet runtime-verified
 
@@ -51,7 +51,7 @@ This is a reviewed CI-generated artifact, not a committed lockfile. The reposito
 - Success and denied-request end-to-end proofs.
 - Evidence propagation from a real Workshop execution.
 - Reproducible clean-checkout demonstration.
-- StoryBuilder-coordinated immersive Pages experience.
+- StoryBuilder-coordinated immersive Pages experience. The shared StoryBuilder `development` roster at [revision f85e118](https://github.com/TrentBest/StoryBuilder/commit/f85e1185d0c0b594e55382cdab00e59bdfbec313) does not yet register OpenClaw; destination identity, canonical scene/beat manifest, chronology placement, and reusable trust-boundary pattern remain pending. OpenClaw's consumer coordination is tracked in [StoryBuilder #56](https://github.com/TrentBest/StoryBuilder/issues/56), with the repository's role/evidence handoff now reported to the shared [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) index.
 
 ## Acceptance evidence required
 
