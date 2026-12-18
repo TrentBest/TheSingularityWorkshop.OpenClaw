@@ -22,13 +22,23 @@ if (catalogue.schemaVersion !== 1 || !Array.isArray(catalogue.books)) throw new 
 if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") throw new Error("Unexpected CORE Spying MicroBundle identity or maturity.");
 if (!Array.isArray(microBundleContent.capabilities) || !Array.isArray(microBundleContent.rules)) throw new Error("CORE Spying content must expose its declared capabilities and rules collections.");
 if (graph.schemaVersion !== 1 || !Array.isArray(graph.nodes) || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) throw new Error("Unsupported Missing Ledger scenario graph or authority boundary.");
-const ids = catalogue.books.map(book => book.id);
+const shopBooks = catalogue.books.filter(book => book.ownerRepository === "surps" && book.sourcePath && book.bookUrl);
+const ids = shopBooks.map(book => book.id);
+if (ids.length === 0) throw new Error("No source-backed SURPS-owned books were found in the canonical shop catalogue.");
 if (ids.some(id => typeof id !== "string" || !id) || new Set(ids).size !== ids.length) throw new Error("SURPS catalogue contains missing or duplicate book identities.");
 const dataOutput = resolve(output, "data");
 const artOutput = resolve(output, "assets/surps");
 await mkdir(dataOutput, { recursive: true });
 await mkdir(artOutput, { recursive: true });
-await copyFile(resolve(surps, sourcePaths.catalogue), resolve(dataOutput, "game-store-catalog.json"));
+const catalogueProjection = {
+  schemaVersion: 1,
+  sourceRepository: "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem",
+  sourceRevision: process.env.SURPS_SOURCE_SHA,
+  sourcePath: sourcePaths.catalogue,
+  generatedFrom: catalogue.generatedFrom,
+  books: shopBooks
+};
+await writeFile(resolve(dataOutput, "game-store-catalog.json"), JSON.stringify(catalogueProjection, null, 2) + "\\n", "utf8");
 await copyFile(resolve(surps, sourcePaths.scenarioGraph), resolve(dataOutput, "missing-ledger.story-graph.json"));
 await copyFile(resolve(surps, sourcePaths.microBundle), resolve(dataOutput, "core-spying.microbundle.json"));
 await copyFile(resolve(surps, sourcePaths.microBundleContent), resolve(dataOutput, "core-spying.content.json"));
@@ -47,7 +57,8 @@ const metadata = {
   openClawRuntimeStatus: "no-live-host-invocation",
   storyBuilderCanonicalDestination: null,
   storyBuilderCanonicalQuestIdentity: null,
-  surpsCatalogueBookCount: catalogue.books.length,
+  surpsCatalogueBookCount: shopBooks.length,
+  surpsCatalogueSourceEntryCount: catalogue.books.length,
   surpsScenarioGraph: { experienceId: graph.experienceId, graphId: graph.graphId, version: graph.version, nodeCount: graph.nodes.length },
   selectedMicroBundle: { id: microBundle.id, version: microBundle.version, status: microBundle.status }
 };
