@@ -35,10 +35,15 @@ jobs:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out exact source revision
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned immutable revision
-        with:
-          persist-credentials: false
+      - name: Download exact source archive
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/TrentBest/TheSingularityWorkshop.OpenClaw/tar.gz/${SOURCE_SHA}" \
+            --output /tmp/openclaw-pages-source.tar.gz
+          tar -xzf /tmp/openclaw-pages-source.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
       - name: Assemble Pages artifact and embed exact source provenance
         run: node scripts/build-pages.mjs
       - name: Validate visitor artifact and shared Jazz Hands contract
