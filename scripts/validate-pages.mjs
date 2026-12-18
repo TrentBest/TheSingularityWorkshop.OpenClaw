@@ -50,7 +50,7 @@ try {
   if (graph.schemaVersion !== 1 || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) errors.push("Missing Ledger graph authority boundaries are missing.");
   if (microBundle.id !== "surps.microbundle.core.spying" || microBundle.status !== "playtest") errors.push("CORE Spying MicroBundle identity/maturity changed; update the product brief and tests.");
   if (!Array.isArray(microBundleContent.capabilities) || !Array.isArray(microBundleContent.rules)) errors.push("CORE Spying MicroBundle content collections are missing.");
-  if (info.selectedMicroBundle?.id !== microBundle.id || info.selectedMicroBundle?.version !== microBundle.version || info.selectedMicroBundle?.status !== microBundle.status) errors.push("Build metadata MicroBundle reference does not match the source descriptor.");
+  if (info.selectedMicroBundle?.id !== microBundle.id || info.selectedMicroBundle?.version !== microBundle.version || info.selectedMicroBundle?.status !== microBundle.status || info.selectedMicroBundle?.capabilityCount !== microBundleContent.capabilities.length || info.selectedMicroBundle?.ruleCount !== microBundleContent.rules.length) errors.push("Build metadata MicroBundle reference does not match the source descriptor/content.");
   if (info.surpsCatalogueBookCount !== catalogue.books.length) errors.push("Build metadata book count does not match the pinned SURPS-owned catalogue projection.");
 } catch (error) {
   errors.push("Could not validate Pages product/data contract: " + error.message);
