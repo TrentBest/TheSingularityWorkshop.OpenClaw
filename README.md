@@ -25,7 +25,7 @@ An agent should not need to reimplement a domain to use it. It should be able to
 
 The goal is not to replace OpenClaw or build a competing agent runtime. It is to make Workshop capabilities useful to OpenClaw while keeping domain authority and permissions outside the agent's control.
 
-The larger product direction is Hermit and other agents meaningfully inhabiting a Workshop-owned 3D environment. Users should be able to interact with one or more agents as participants in a shared space—not merely open a chat panel over a 3D backdrop. OpenClaw supplies agent-runtime behavior; the trusted host and Workshop systems retain capability authority, lifecycle, spatial interaction, and evidence. This is the target direction, not a claim that the multi-agent environment or live host integration is already implemented.
+The larger product direction is Hermit and other agents meaningfully inhabiting a Workshop-owned 3D environment. Users should be able to interact with one or more agents as participants in a shared space—not merely open a chat panel over a 3D backdrop. Hermit and OpenClaw are distinct agent/runtime workstreams, each with its own LLM/domain definition and repository-owned behavior. The trusted host and Workshop systems retain shared capability authority, lifecycle, spatial interaction, and evidence. This is the target direction, not a claim that the multi-agent environment or live host integration is already implemented.
 
 ## How
 
