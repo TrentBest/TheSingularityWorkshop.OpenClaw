@@ -34,7 +34,14 @@ try {
   const graph = JSON.parse(await readFile(resolve(root, "data/missing-ledger.story-graph.json"), "utf8"));
   const microBundle = JSON.parse(await readFile(resolve(root, "data/core-spying.microbundle.json"), "utf8"));
   const microBundleContent = JSON.parse(await readFile(resolve(root, "data/core-spying.content.json"), "utf8"));
-  new Script(await readFile(resolve(root, "app.js"), "utf8"), { filename: "app.js" });
+  const appJs = await readFile(resolve(root, "app.js"), "utf8");
+  new Script(appJs, { filename: "app.js" });
+  for (const field of ["quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
+    if (!html.includes('id="' + field + '"')) errors.push("Quest worksheet is missing field: " + field);
+  }
+  for (const contractField of ["participantDraftLabels", "locationDraftLabels", "prerequisites", "completionConditions", "failureConditions", "withdrawalConditions", "choiceIntentProposals", "unresolvedAdjudicationPoints", "proposedConsequences", "playerFacing", "refereeDraftNotes", "capabilityIds", "ruleIds", "canonicalStoryBuilderIdentity:null", "acceptedByOwner:false"]) {
+    if (!appJs.includes(contractField)) errors.push("Local proposal export is missing contract field: " + contractField);
+  }
   if (info.schema !== "openclaw.pages-build.v1") errors.push("Unexpected build metadata schema.");
   if (!info.sourceRevision || info.sourceRevision === "local") errors.push("Exact OpenClaw source revision is required.");
   if (!info.surpsSourceRevision || info.surpsSourceRevision === "local") errors.push("Pinned SURPS source revision is required.");
