@@ -85,7 +85,7 @@ OpenClaw agent continues its task
 
 The first runtime adapter is a native OpenClaw plugin registering `workshop_invoke` through the OpenClaw plugin SDK. Its request transport is documented in [OpenClaw plugin adapter](OPENCLAW_PLUGIN.md). The plugin forwards a bounded request to a fixed operator-configured endpoint; it does not decide capability authorization or resolve profile identity.
 
-Host discovery identified [ServerApp](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp) as the strongest existing host-side candidate. Its current source provides separate human and CiAi-producer OIDC schemes, a Profiles-backed external-identity binding adapter, and a loopback HTTP host for liveness plus the CiAi artifact-notice receiver. It does **not** currently expose a generic Workshop capability registry/invocation endpoint or an OpenClaw contract. The human OIDC/profile-resolution and read-versus-decision policy exist as host services, but there is no mapped human capability endpoint and no live issuer/token exchange evidence. See [Host discovery](HOST_DISCOVERY.md). The OpenClaw host endpoint and canonical response contract therefore remain to be agreed with the host owner and implemented.
+Owner direction now selects [ServerApp](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp) to own the trusted capability-host boundary for OpenClaw/Hermit; the decision and requested contract work are recorded in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31). Its current source provides separate human and CiAi-producer OIDC schemes, a Profiles-backed external-identity binding adapter, and a loopback HTTP host for liveness plus the CiAi artifact-notice receiver. It does **not** yet expose a generic Workshop capability registry/invocation endpoint or an OpenClaw service-principal contract. The human OIDC/profile-resolution and read-versus-decision policy exist as host services, but there is no mapped human capability endpoint and no live issuer/token exchange evidence. See [Host discovery](HOST_DISCOVERY.md). The owner decision is architectural direction, not implementation or runtime proof; ServerApp and OpenClaw must agree the versioned contract before either side implements a speculative endpoint.
 
 ### First acceptance proof
 
@@ -97,7 +97,7 @@ The first vertical slice should:
 5. preserve evidence sufficient to identify what actually ran;
 6. include a reproducible local setup and automated tests.
 
-A suitable first capability should be deterministic, low-risk, and independent of content publishing. Once the boundary is proven, Hermit can consume it as one of its production capabilities without moving Hermit's editorial workflow into this repository.
+A suitable first capability should be deterministic, low-risk, and independent of content publishing. Once the boundary is proven, Hermit can consume it as one of its production capabilities without moving Hermit's editorial workflow into this repository. The larger product direction is an immersive, spatial multi-agent Workshop: OpenClaw supplies agent runtime behavior; ServerApp remains the trusted capability gate; Workshop-owned systems supply agent embodiment, interaction, rendering, physics, lifecycle, and evidence. The 3D environment must be a real interaction surface for one or more agents, not merely a decorative shell around chat. This is the target architecture, not a claim that the spatial runtime or live multi-agent host integration exists today.
 
 ### Profile-context acceptance proof
 
