@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      SURPS_SOURCE_SHA: b9868062959bd76a442a8d06899bf84e691d5eb1
+      SURPS_SOURCE_SHA: cf638ac815cf2254ebc62268ef2acbb0827fbc9f
     steps:
       - name: Download exact source archive
         run: |
