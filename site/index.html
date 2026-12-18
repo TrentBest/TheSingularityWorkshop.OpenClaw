@@ -105,10 +105,10 @@
       <div class="record-contract">
         <div><p class="eyebrow">CANONICAL STORAGE PATH · STORYBUILDER-OWNED</p><h3>Campaign-rooted records. No identity is minted here.</h3><p>The visitor can begin by shaping a quest, but StoryBuilder's persisted record path starts with the campaign container:</p></div>
         <ol class="record-path">
-          <li><b>CampaignRecord</b><span>Stable campaign identity; participant-character, scene, event, and canon-status references.</span></li>
-          <li><b>AdventureRecord</b><span>Requires <code>CampaignId</code>.</span></li>
-          <li><b>QuestRecord</b><span>Requires <code>CampaignId</code>; <code>AdventureId</code> is optional.</span></li>
-          <li><b>QuestObjectiveRecord</b><span>Requires <code>CampaignId</code> and <code>QuestId</code>; scene/event references are optional.</span></li>
+          <li><b>CampaignRecord</b><span><code>StoryBuilderSession.AddCampaign</code> · stable campaign identity; participant-character, scene, event, and canon-status references.</span></li>
+          <li><b>AdventureRecord</b><span><code>CreateAdventure</code> · requires <code>CampaignId</code>.</span></li>
+          <li><b>QuestRecord</b><span><code>CreateQuest</code> · requires <code>CampaignId</code>; <code>AdventureId</code> is optional.</span></li>
+          <li><b>QuestObjectiveRecord</b><span><code>CreateQuestObjective</code> · requires <code>CampaignId</code> and <code>QuestId</code>; scene/event references are optional.</span></li>
         </ol>
         <div class="record-contract-notes">
           <p><b>Scenes and beats:</b> revisioned <code>SceneRecord</code> plus <code>storybuilder.authored-scene-beat.v1</code>; export with <code>AuthoredSceneBeatManifestExporter</code> and pin exact JSON bytes plus digest.</p>
