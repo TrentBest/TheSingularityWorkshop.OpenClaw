@@ -25,7 +25,7 @@ An agent should not need to reimplement a domain to use it. It should be able to
 
 The goal is not to replace OpenClaw or build a competing agent runtime. It is to make Workshop capabilities useful to OpenClaw while keeping domain authority and permissions outside the agent's control.
 
-The larger product direction is Hermit and other agents meaningfully inhabiting a Workshop-owned 3D environment. Users should be able to interact with one or more agents as participants in a shared space—not merely open a chat panel over a 3D backdrop. Hermit and OpenClaw are distinct agent/runtime workstreams, each with its own LLM/domain definition and repository-owned behavior. The trusted host and Workshop systems retain shared capability authority, lifecycle, spatial interaction, and evidence. This is the target direction, not a claim that the multi-agent environment or live host integration is already implemented.
+The larger product direction is Hermit and other agents meaningfully inhabiting Workshop-owned 3D environments across repository Pages destinations. The owner-directed hierarchy is OpenClaw for higher-level agentic planning and cross-destination orchestration, with Hermit as the persistent visitor-facing companion responsible for lower-level presence, attention, local interaction, and embodied intent. The visitor can meet Hermit in the SURPS Shop and continue with the same companion into other destinations when their hosts and StoryBuilder manifests support it. The trusted host and Workshop systems retain capability authority, lifecycle, spatial interaction, and evidence. This is the target direction, not a claim that a live multi-destination runtime already exists.
 
 ## How
 
@@ -49,6 +49,7 @@ The [Singularity Games Shop / Adventure Forge](site/index.html) is now the prima
 ## Choose your next step
 
 - Read [Architecture](docs/ARCHITECTURE.md) for the system boundary and initial proof.
+- Read [Cross-destination Hermit](docs/CROSS_DESTINATION_HERMIT.md) for the proposed OpenClaw/Hermit hierarchy, Workshop AI package roles, and the first two-destination acceptance proof.
 - Read [Profiles integration](docs/PROFILES_INTEGRATION.md) for the identity/disclosure boundary.
 - Read [Host discovery](docs/HOST_DISCOVERY.md) for the current ServerApp assessment and host-contract gaps.
 - Read [Implementation status](docs/IMPLEMENTATION_STATUS.md) for what exists versus what remains unverified.
