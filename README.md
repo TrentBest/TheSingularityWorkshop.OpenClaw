@@ -57,4 +57,4 @@ The [Singularity Games Shop / Adventure Forge](site/index.html) is now the prima
 
 ## Development
 
-All ongoing work belongs on `development`. `master` is reserved as the immutable snapshot of the latest owner-authorized publication. NuGet publication requires explicit owner authorization. Pages artifact builds are automated; deployment remains an explicit manual dispatch from `development`.
+All ongoing work belongs on `development`. `master` is reserved as the immutable snapshot of the latest owner-authorized publication. NuGet publication requires explicit owner authorization. Pages artifact builds are automated for visitor-source and visitor-documentation changes; deployment is a separate owner-authorized gate triggered only by a relevant `development` push whose head commit message contains `[publish-pages]`. The immutable CiAi deployer is pinned in `.github/workflows/pages.yml`; a successful artifact build alone is not a deployment.
