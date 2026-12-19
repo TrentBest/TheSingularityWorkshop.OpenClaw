@@ -27,7 +27,9 @@ This separation supports:
 | OpenClaw-specific integration adapters | This repository |
 | Entity profiles, claims, disclosure, and observer-specific representations | Profiles |
 | Authentication, principal establishment, and authorization enforcement | Trusted host / security infrastructure |
-| Content-production planning and editorial workflow | Hermit |
+| Higher-level agentic planning and cross-destination orchestration | OpenClaw |
+| Persistent visitor-facing companion, embodiment intent, local interaction and turn-taking | Hermit |
+| Content-production and creator workflow implementation | Hermit, invoked within the OpenClaw strategic plan and governed by owning domains |
 | Audience, creator identity, and publication delivery | CreatorNetwork |
 | Narrative structure, scenes, and beats | StoryBuilder |
 | Rendering and visual representation | Renderer and Visualize |
