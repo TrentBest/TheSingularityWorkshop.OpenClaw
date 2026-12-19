@@ -76,7 +76,7 @@ The reviewed CI-generated lockfile contents are committed at `openclaw-plugin/pa
 
 ## Publication and deployment
 
-NuGet publication, GitHub release creation, ClawHub publication, and promotion of `master` still require separate explicit owner approval. Pages implementation and publication are authorized on `development), with deployment deliberately separated from build validation.
+NuGet publication, GitHub release creation, ClawHub publication, and promotion of `master` still require separate explicit owner approval. Pages implementation and publication are authorized on `development`, with deployment deliberately separated from build validation.
 
 The latest completed exact-source Pages build is [#50210518790](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50210518790), for OpenClaw source `8591c2a03824ab2d50ff38eabb0d5ed938fc51894c6ab0886f0026baef7bf7c0`. It downloaded the exact OpenClaw and pinned SURPS archives, assembled the read-only shop projection, validated the Missing Ledger packet and graph lineage, CORE Spying MicroBundle, full quest worksheet, StoryBuilder record-path references, local-only/non-canonical boundaries, Jazz Hands, asset rights metadata, and uploaded the `github-pages` artifact (31,119 bytes). The build job passed; the deploy job was skipped because that commit did not contain the publication marker. This is artifact evidence, not deployment evidence.
 
