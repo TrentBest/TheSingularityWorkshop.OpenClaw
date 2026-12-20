@@ -121,3 +121,6 @@ OpenClaw's first cross-destination consumer target is now the SURPS Shop → Sin
 The planner boundary is explicit: OpenClaw owns strategic multi-destination planning; Hermit owns local companion behavior. Hermit's deterministic repository-guide ranking may provide evidence-backed candidates, but it is not a competing LLM planner or authorization source. The browser gets no GitHub credentials or general capability token.
 
 Next acceptance is a verified native Bunnies Pages destination, StoryBuilder-authored arrival/departure/return beats, the host-owned consent/continuity seam, and an evidence-backed two-destination round trip with denied/stale/expired cases. No simulated success is acceptable.
+
+
+The visitor-facing shop now includes a source-pinned **One Companion / More Than One World** board. It identifies SingularityBunnies as the next candidate, exposes the Hermit travel and Experiences passport contracts plus their exact inspected revisions, links StoryBuilder #57, and reports the Bunnies Pages failure without claiming a live handoff. `scripts/validate-pages.mjs` requires the board, exact contract/source links, and explicit non-runtime wording. This status update is the authorized marker-bearing `development` push; its exact-source Pages build and separate CiAi deployment job must both pass before publication is reported.
