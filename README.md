@@ -51,6 +51,8 @@ The [Singularity Games Shop / Adventure Forge](site/index.html) is now the prima
 
 **Traveling companion checkpoint:** the next destination candidate is [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies), but the same-Hermit journey is not connected yet. Hermit now has the data-only `hermit.companion-travel.v1` relationship contract; Experiences owns the separate browser-local, presentation-only Visitor Passport v1. StoryBuilder's Bunnies arrival/return manifest and ServerApp's consent-bound host handoff remain pending. Bunnies' latest build-and-test passed, but its Pages pipeline failed during native Renderer WebGPU browser verification before upload/deployment ([run #50601844262](https://github.com/TrentBest/SingularityBunnies/actions/runs/50601844262)). See [the source-pinned cross-destination checkpoint](docs/CROSS_DESTINATION_HERMIT.md), [Hermit #22](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/22), and [StoryBuilder #57](https://github.com/TrentBest/StoryBuilder/issues/57).
 
+OpenClaw's source-pinned companion board was deployed by exact-head Pages run [#50603527837](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/actions/runs/50603527837) at source `25820da4e718499a3114528afded96f63003d4e6e9a20feb98e3c63d3f3eb588`; build and deploy both passed and artifact `17357410000` was uploaded (32,238 bytes; SHA-256 `5b5f9f06f9941803226dbcdb011f183e1e6f6314a2267a159d321fea4242381a`). The deployment action reported the Pages environment URL, but independent retrieval of the public route remains unavailable to the verifier.
+
 ## Choose your next step
 
 - Read [Architecture](docs/ARCHITECTURE.md) for the system boundary and initial proof.
