@@ -67,6 +67,8 @@ try {
   if (info.storyBuilderCanonicalDestination !== null || info.storyBuilderCanonicalQuestIdentity !== null) errors.push("Do not invent StoryBuilder destination or quest identities.");
   if (catalogue.schemaVersion !== 1 || catalogue.sourceRepository !== "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem" || catalogue.sourceRevision !== info.surpsSourceRevision || !Array.isArray(catalogue.books)) errors.push("Unsupported or unpinned SURPS catalogue projection.");
   if (catalogue.books.some(book => book.ownerRepository !== "surps" || !book.sourcePath || !book.bookUrl)) errors.push("The OpenClaw shop projection may only list source-backed SURPS-owned books.");
+  if (catalogue.books.some(book => !Number.isInteger(book.lod) || book.lod < 0 || typeof book.status !== "string" || !book.status.trim())) errors.push("Every displayed SURPS sourcebook must preserve its non-negative LOD and publication status.");
+  if (!appJs.includes("Number.isInteger(book.lod)") || !appJs.includes("LOD ")) errors.push("The shop shelf must visibly display SURPS LOD beside publication status.");
   if (new Set(catalogue.books.map(book => book.id)).size !== catalogue.books.length) errors.push("SURPS catalogue identities are not unique.");
   if (graph.schemaVersion !== 1 || !graph.semantics?.transitionAuthority || !graph.semantics?.presentationBoundary) errors.push("Missing Ledger graph authority boundaries are missing.");
   if (experienceBooks.experience?.id !== graph.experienceId || !experienceBooks.books?.some(book => book.id === "surps.core.spying" && book.versionRange === "^0.1.0" && book.required === true)) errors.push("Missing Ledger experience-book selection does not match its graph and CORE Spying source.");
