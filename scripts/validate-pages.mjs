@@ -28,7 +28,7 @@ try {
   if (!workflow.includes("contains(github.event.head_commit.message, '[publish-pages]')")) errors.push("Pages deployment must require the explicit [publish-pages] development commit marker.");
   if (!workflow.includes("refs/heads/development")) errors.push("Pages build/deploy must remain restricted to development.");
   if (!workflow.includes("TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf")) errors.push("Pages deployment must use the reviewed immutable CiAi reusable workflow.");
-  for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype", "source-grounded draft / preview only", "not Hermit-generated", "owner acceptance not requested or recorded", "StoryBuilder identity unassigned", "Canonical storage path", "CampaignRecord", "AdventureRecord", "QuestRecord", "QuestObjectiveRecord", "CanonStatus", "is canon state, not player progress"]) {
+  for (const phrase of ["Singularity Games Shop", "local draft", "Hermit", "StoryBuilder", "no live Hermit invocation", "2D prototype", "source-grounded draft / preview only", "not Hermit-generated", "owner acceptance not requested or recorded", "StoryBuilder identity unassigned", "Canonical storage path", "CampaignRecord", "AdventureRecord", "QuestRecord", "QuestObjectiveRecord", "CanonStatus", "is canon state, not player progress", "SURPS-owned playtest", "human referee adjudicates", "local tabletop aid", "CORE Spying remains a LOD 0 playtest module"]) {
     if (!html.toLowerCase().includes(phrase.toLowerCase())) errors.push("index.html is missing required product-truth phrase: " + phrase);
   }
   for (const asset of ["styles.css", "app.js", "build-info.json", "data/game-store-catalog.json", "data/missing-ledger.story-graph.json", "data/missing-ledger-experience-books.json", "data/missing-ledger-quest-draft.md", "data/core-spying.microbundle.json", "data/core-spying.content.json", "assets/surps/store-interior.svg", "SURPS-LICENSE.txt"]) {
@@ -43,9 +43,10 @@ try {
   const microBundleContent = JSON.parse(await readFile(resolve(root, "data/core-spying.content.json"), "utf8"));
   const appJs = await readFile(resolve(root, "app.js"), "utf8");
   new Script(appJs, { filename: "app.js" });
-  for (const linkId of ["quest-packet-source", "quest-packet-download", "experience-books-source", "storybuilder-records-source", "storybuilder-session-source", "storybuilder-scene-source", "storybuilder-manifest-source", "storybuilder-adjudication-source", "storybuilder-manifest-schema-source", "storybuilder-contract-source"]) {
+  for (const linkId of ["quest-packet-source", "quest-packet-download", "experience-books-source", "storybuilder-records-source", "storybuilder-session-source", "storybuilder-scene-source", "storybuilder-manifest-source", "storybuilder-adjudication-source", "storybuilder-manifest-schema-source", "storybuilder-contract-source", "play-missing-ledger"]) {
     if (!html.includes('id="' + linkId + '"')) errors.push("Missing pinned source link: " + linkId);
   }
+  if (!html.includes('id="play-missing-ledger"') || !html.includes('href="https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/docs/experiences/missing-ledger/"')) errors.push("Missing the SURPS-owned Missing Ledger playtest handoff.");
   for (const field of ["quest-participants", "quest-locations", "quest-prerequisites", "quest-completion", "quest-failure", "quest-withdrawal", "quest-intent-proposals", "quest-adjudication", "quest-consequences", "quest-player-projection", "quest-referee-notes"]) {
     if (!html.includes('id="' + field + '"')) errors.push("Quest worksheet is missing field: " + field);
     const fieldTag = html.match(new RegExp('<(?:input|textarea)[^>]*id="' + field + '"[^>]*>'));
