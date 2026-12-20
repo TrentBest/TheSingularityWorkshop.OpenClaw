@@ -103,3 +103,45 @@ Do not claim these as implemented until source, tests, and runtime evidence exis
 7. Demonstrate SURPS Shop → second destination → return, including negative tests and exact source/runtime evidence.
 
 All implementation remains on `development`. `master` remains immutable; NuGet, GitHub Release, and ClawHub publication remain owner-controlled.
+
+
+## Source-pinned continuity contracts and second-destination checkpoint (2026-12-20)
+
+This section records the current owner contracts discovered after the initial architecture proposal. It narrows the two-destination plan; it does not claim a connected runtime.
+
+### Keep four kinds of state separate
+
+1. **Experiences visitor passport v1** — Experiences owns the browser-local helper at `docs/site/shared/workshop-passport.js` and its contract at `docs/VISITOR_PASSPORT_AND_STRUCTURAL_DRIFT.md`. The current inspected Experiences source is `45844b5d07a403df623af806df652b56df261dd6`; the contract and helper blob revisions are `1ecc82ca73f3fa0ea47af4ec1fe390b968f84fe7` and `30a6083bfa87ad8a635588e71fc2a9ed591151a4`. Its `singularity.workshop.visitor-passport.v1` localStorage record may contain the semantic visit stamp `singularity-bunnies`. It is visitor-controlled, same-origin browser memory, and a presentation hint only. It is not a person identity, companion relationship, authenticated session, cross-device store, or permission.
+2. **Hermit companion relationship v1** — Hermit owns `hermit.companion-travel.v1` in `src/hermit-companion-travel.js`, implemented in commit `2e0cab80ea9034b5d4a01310615ee9b0e2ce8e51` (current inspected development head `c75cbe5a6b44ac72f45dd86d9d331f9e92d82af5`). The immutable profile carries stable identity `hermit`, relationship `unmet|met`, `firstMetAt` Experience/encounter reference, `follow|paused` preference, and a monotonic revision. It contains no visitor identity, session token, avatar/rig handle, executable behavior, secret, or capability grant. The pure transition/resolver contract decides presence eligibility; it does not instantiate Hermit or persist state. Durable owner-scoped persistence and compare-and-swap remain host responsibilities; the existing continuity store is process-local demo memory.
+3. **StoryBuilder narrative canon** — StoryBuilder owns canonical Experience/destination identity, first-contact/arrival/departure/return beat IDs, authored intent, and accepted continuity. The generic `storybuilder.authored-scene-beat.v1` schema exists, but the inspected StoryBuilder `development` tree at `8aa05515ebf33211ee7f0ded1ea325cfd38d5538` contains no Bunnies-specific authored scene/beat manifest. StoryBuilder #48 and #57 remain the coordination points. OpenClaw must wait for the owner-authored manifest bytes, stable IDs, revision, and digest; the source-book record path is not a substitute.
+4. **Host identity and authority** — ServerApp remains the owner-selected trusted host candidate in [ServerApp #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31). Its generic cross-destination handoff, authenticated OpenClaw service principal, consent enforcement, durable continuity CAS, capability authorization, execution, and evidence contract are not yet demonstrated. A passport stamp or Hermit relationship profile cannot stand in for any of them.
+
+The passport may help a destination choose an optional presentation-only trace. The Hermit profile says whether the visitor has met Hermit and wants him to follow. StoryBuilder says what the canonical encounter/arrival means. The host decides who is present, what is allowed, and what is persisted. None can grant authority to another.
+
+### Resolve the planner boundary
+
+OpenClaw owns the higher-level agentic plan across destinations and longer-running tasks: choose the next destination, coordinate handoff, select among host-advertised capabilities, and decide when to ask the visitor. Hermit owns the local companion: presence, attention, turn-taking, embodied interaction, visitor-facing interest elicitation, and bounded proposals. Hermit's existing `hermit.repository-guide.v1` validator and deterministic recommendation/ranking helper (first implementation commit `30a3be2d44b7e70d028b250c30b0d70e57fda64b`) can supply ranked, source-pinned candidates and explanations; it is not a second LLM planner or authorization source. OpenClaw makes the strategic route decision from verified host-supplied evidence. The browser never crawls GitHub or receives repository credentials.
+
+### Second destination selected: SingularityBunnies (candidate, not yet accepted)
+
+The current second-destination candidate is [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies), aligned with StoryBuilder #57 and Hermit #22. The inspected Bunnies development source is `48478e8d2548b011fd92d8c2729847f5228311a4`. The visitor journey is intended to continue from the SURPS Shop into the Living Field Station, where Hermit observes only actual Bunnies-supplied simulation facts and may offer a guided Workshop tour.
+
+This candidate is **not yet ready to count as the second-destination proof**:
+
+- Bunnies' own [visitor journey brief](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/VISITOR_JOURNEY_AND_CROSS_EXPERIENCE_HANDOFF.md) says its current browser exhibit is still a temporary standalone Three.js page; that is not an accepted production presentation path for this Workshop.
+- Bunnies build-and-test run [#50601844257](https://github.com/TrentBest/SingularityBunnies/actions/runs/50601844257) passed at the inspected source, but Pages pipeline run [#50601844262](https://github.com/TrentBest/SingularityBunnies/actions/runs/50601844262) failed at native Renderer frame verification in browser WebGPU. Artifact upload and deployment were skipped. No deployment from this source revision is claimed.
+- StoryBuilder #57 requests the authored Living Field Station encounter, including the SURPS Shop emergence, visitor choice, observed-rabbit provenance, and return continuity. Stable Bunnies beat IDs, accepted manifest bytes/digest, and the authored return beat are still pending.
+- No verified Bunnies host-mediated Hermit session, cross-site companion persistence, or return handoff exists yet.
+
+The destination is selected for coordination, not silently declared complete. Its acceptance gates are: Workshop-owned Renderer/Visualize browser proof; StoryBuilder-authored and owner-accepted arrival/departure/return manifest; Experiences/host continuity seam; ServerApp consent-bound handoff and capability policy; and a reproducible SURPS Shop → Bunnies → SURPS Shop run with negative authorization tests.
+
+### Current consumer pins
+
+| Owner | Contract/source | Inspected revision | OpenClaw use |
+|---|---|---|---|
+| Hermit | `hermit.companion-travel.v1` | `2e0cab80ea9034b5d4a01310615ee9b0e2ce8e51` | Consume the data contract only; no local persistence or avatar spawn |
+| Experiences | Visitor Passport v1 | `45844b5d07a403df623af806df652b56df261dd6` | Treat `singularity-bunnies` as optional browser-local discovery hint only |
+| StoryBuilder | `storybuilder.authored-scene-beat.v1` generic schema | `8aa05515ebf33211ee7f0ded1ea325cfd38d5538` | Await Bunnies-specific authored manifest and digest |
+| Bunnies | Living Field Station candidate | `48478e8d2548b011fd92d8c2729847f5228311a4` | Candidate source only; latest Pages pipeline did not deploy |
+| ServerApp | Host handoff/capability contract | Tracked in #31 | No live host integration yet |
+
