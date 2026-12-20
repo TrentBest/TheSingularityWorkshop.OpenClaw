@@ -124,16 +124,16 @@ OpenClaw owns the higher-level agentic plan across destinations and longer-runni
 
 ### Second destination selected: SingularityBunnies (candidate, not yet accepted)
 
-The current second-destination candidate is [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies), aligned with StoryBuilder #57 and Hermit #22. The inspected Bunnies development source is `48478e8d2548b011fd92d8c2729847f5228311a4`. The visitor journey is intended to continue from the SURPS Shop into the Living Field Station, where Hermit observes only actual Bunnies-supplied simulation facts and may offer a guided Workshop tour.
+The current second-destination candidate is [SingularityBunnies](https://github.com/TrentBest/SingularityBunnies), aligned with StoryBuilder #57 and Hermit #22. The inspected Bunnies development source is now `b49ee6715c089f6a67776365f9927868e0b06460`. The visitor journey is intended to continue from the SURPS Shop into the Living Field Station, where Hermit observes only actual Bunnies-supplied simulation facts and may offer a guided Workshop tour.
 
 This candidate is **not yet ready to count as the second-destination proof**:
 
-- Bunnies' own [visitor journey brief](https://github.com/TrentBest/SingularityBunnies/blob/development/docs/VISITOR_JOURNEY_AND_CROSS_EXPERIENCE_HANDOFF.md) says its current browser exhibit is still a temporary standalone Three.js page; that is not an accepted production presentation path for this Workshop.
-- Bunnies build-and-test run [#50601844257](https://github.com/TrentBest/SingularityBunnies/actions/runs/50601844257) passed at the inspected source, but Pages pipeline run [#50601844262](https://github.com/TrentBest/SingularityBunnies/actions/runs/50601844262) failed at native Renderer frame verification in browser WebGPU. Artifact upload and deployment were skipped. No deployment from this source revision is claimed.
+- The native Renderer → Visualize browser proof and Pages deployment now pass on exact Bunnies `development` head [`b49ee6715c089f6a67776365f9927868e0b06460`](https://github.com/TrentBest/SingularityBunnies/commit/b49ee6715c089f6a67776365f9927868e0b06460): build-and-test [#50604021384](https://github.com/TrentBest/SingularityBunnies/actions/runs/50604021384), native proof [#50604021363](https://github.com/TrentBest/SingularityBunnies/actions/runs/50604021363), and Pages deployment [#50604021385](https://github.com/TrentBest/SingularityBunnies/actions/runs/50604021385). The deployment job passed browser rendering, native Renderer-frame WebGPU execution, artifact upload, deployment, and published-site verification.
+- This clears the native browser proof gate, not the whole destination gate. The root visitor exhibit still uses the legacy Three.js path; the new proof surface is a flat XY diagnostic rabbit workload, not an articulated 3D habitat or host-owned FPS movement/collision/input lifecycle. No Three.js removal or production root-scene migration is claimed.
 - StoryBuilder #57 requests the authored Living Field Station encounter, including the SURPS Shop emergence, visitor choice, observed-rabbit provenance, and return continuity. Stable Bunnies beat IDs, accepted manifest bytes/digest, and the authored return beat are still pending.
 - No verified Bunnies host-mediated Hermit session, cross-site companion persistence, or return handoff exists yet.
 
-The destination is selected for coordination, not silently declared complete. Its acceptance gates are: Workshop-owned Renderer/Visualize browser proof; StoryBuilder-authored and owner-accepted arrival/departure/return manifest; Experiences/host continuity seam; ServerApp consent-bound handoff and capability policy; and a reproducible SURPS Shop → Bunnies → SURPS Shop run with negative authorization tests.
+The destination is selected for coordination, not silently declared complete. The Workshop-owned Renderer/Visualize browser WebGPU proof and Pages deployment are now green at the pinned Bunnies revision. Remaining acceptance gates are: migrate the root exhibit from Three.js to the Workshop-native interactive presentation path; deliver the StoryBuilder-authored and owner-accepted arrival/departure/return manifest; connect the Experiences/host continuity seam; implement ServerApp's consent-bound handoff and capability policy; and demonstrate a reproducible SURPS Shop → Bunnies → SURPS Shop run with negative authorization tests.
 
 ### Current consumer pins
 
@@ -142,6 +142,6 @@ The destination is selected for coordination, not silently declared complete. It
 | Hermit | `hermit.companion-travel.v1` | `2e0cab80ea9034b5d4a01310615ee9b0e2ce8e51` | Consume the data contract only; no local persistence or avatar spawn |
 | Experiences | Visitor Passport v1 | `45844b5d07a403df623af806df652b56df261dd6` | Treat `singularity-bunnies` as optional browser-local discovery hint only |
 | StoryBuilder | `storybuilder.authored-scene-beat.v1` generic schema | `8aa05515ebf33211ee7f0ded1ea325cfd38d5538` | Await Bunnies-specific authored manifest and digest |
-| Bunnies | Living Field Station candidate | `48478e8d2548b011fd92d8c2729847f5228311a4` | Candidate source only; latest Pages pipeline did not deploy |
+| Bunnies | Living Field Station candidate | `b49ee6715c089f6a67776365f9927868e0b06460` | Native Renderer → Visualize browser proof and Pages deploy pass; root legacy exhibit and host/narrative handoff remain open |
 | ServerApp | Host handoff/capability contract | Tracked in #31 | No live host integration yet |
 
