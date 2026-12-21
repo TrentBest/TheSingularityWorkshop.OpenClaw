@@ -61,6 +61,12 @@ The first production capability should be a deterministic, read-only SURPS shop-
 
 The OpenClaw adapter remains transport-only. Until the host contract, principal, endpoint, and host-backed positive/negative proof exist, the plugin is not an operational capability gateway.
 
+## Versioned host contract proposal
+
+ServerApp has now committed a reviewable proposal at [OPENCLAW_CAPABILITY_HOST_CONTRACT.md](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/docs/OPENCLAW_CAPABILITY_HOST_CONTRACT.md) on its `development` branch. It preserves the existing adapter request shape and its string-valued `contractVersion: "1"`, and defines the proposed host-owned immutable destination tuple, structured outcomes, evidence/replay gates, and separate Gateway service-principal configuration gate.
+
+This is still a proposal, not a frozen wire contract or implemented endpoint. ServerApp CI run [#1526](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/actions/runs/50727289299) passed after the proposal commit. ServerApp and OpenClaw still need owner agreement on the exact response envelope and service-principal policy, and the real positive/denied Gateway-to-host proof remains outstanding.
+
 ## Coordination tracking
 
 The cross-repository host implementation and contract are tracked in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31), linked to [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1). The owner decision is recorded in the ServerApp issue discussion. The two repositories must agree the versioned response/evidence envelope and service-principal configuration before either side claims an operational integration.
