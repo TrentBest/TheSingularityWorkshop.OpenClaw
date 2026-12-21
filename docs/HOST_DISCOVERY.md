@@ -72,3 +72,24 @@ This is still a proposal, not a frozen wire contract or implemented endpoint. Se
 The cross-repository host implementation and contract are tracked in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31), linked to [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1). The owner decision is recorded in the ServerApp issue discussion. The two repositories must agree the versioned response/evidence envelope and service-principal configuration before either side claims an operational integration.
 
 A fresh branch-list inspection on 2026-12-17 still found seven ServerApp refs: `development`, `master`, and five noncanonical feature/fix/work refs. The ServerApp `development` branch remains the inspection source; its default branch is `master`. This is a Sith-policy finding only. OpenClaw has not modified ServerApp branches, and no branch cleanup is authorized by this integration work.
+
+## Verified follow-up — 2026-12-21
+
+ServerApp has now implemented and passed its **test-only immutable destination registry/resolver** on `development`:
+
+- Implementation: [OpenClawDestinationRegistry.cs](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/blob/development/src/ServerApp.Host/OpenClawDestinationRegistry.cs).
+- Deterministic checks: [ServerApp.OpenClaw.ContractChecks](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/tree/development/tests/ServerApp.OpenClaw.ContractChecks).
+- Exact-head CI: [ServerApp run #1531](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/actions/runs/50729620780) passed, including the destination-registry contract checks.
+
+The tested slice validates immutable registration metadata, exact-ID resolution, safe relative paths, source commit shape, owner-approved maturity, and SHA-256 verification of supplied artifact bytes. Unknown IDs, malformed registrations, traversal paths, duplicate IDs, digest mismatches, and unapproved production registrations are rejected.
+
+**This advances the host foundation but does not change the integration verdict.** There is still no production HTTP capability route, dedicated Gateway OIDC principal, production SURPS destination registration, or host-authored live invocation evidence. The SURPS owner decision on the canonical discovery projection remains open; the existing shop brief, generated book catalogue, book-selection schema, and Economy integration document are not interchangeable. The request envelope currently proposed by ServerApp retains the adapter's string-valued `contractVersion: "1"`, but the response/evidence envelope and principal policy are not yet frozen.
+
+Next gates remain:
+1. SURPS confirms the canonical read-only discovery projection, stable experience ID, schema/version, maturity and provenance.
+2. ServerApp and OpenClaw freeze the exact response envelope, denial behavior, and dedicated Gateway principal configuration.
+3. ServerApp implements the authenticated bounded route and host-authored evidence.
+4. A pinned, running OpenClaw Gateway proves one real allowed invocation and one real denied/unknown invocation.
+5. OpenClaw's visitor walkthrough displays those actual host outcomes and trace.
+
+The branch inventory remains seven refs at the last ServerApp inspection: `development`, `master`, and five noncanonical branches. No branch was merged, deleted, or force-updated. NuGet and `master` remain untouched.
