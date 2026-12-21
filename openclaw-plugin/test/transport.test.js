@@ -138,6 +138,23 @@ test("preserves structured host denial on non-success HTTP status", async () => 
   });
 });
 
+test("preserves a host authorization denial returned with HTTP success", async () => {
+  const denial = {
+    status: "rejected",
+    error: {
+      code: "CAPABILITY_NOT_AUTHORIZED",
+      message: "The authenticated Gateway principal is not allowed to invoke this capability."
+    },
+    evidence: { decisionId: "host-decision-fixture-001" }
+  };
+  const outcome = await invokeConfiguredHost({
+    ...base,
+    fetchImpl: async () => jsonResponse(denial, 200)
+  });
+
+  assert.deepEqual(outcome, denial);
+});
+
 test("rejects declared oversized responses and cancels their bodies", async () => {
   let cancelled = false;
   const body = new ReadableStream({
