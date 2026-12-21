@@ -53,12 +53,16 @@ A deterministic, low-risk capability should be selected from an existing Worksho
 
 ## Ownership and current decision
 
-ServerApp is the best evidenced candidate to coordinate with, not an automatically selected final owner. Its current domain is host-side operations, persistence, and governance; the generic capability API is a product/architecture decision that should be agreed with its owner before implementation.
+The owner has selected **ServerApp** to own the trusted capability-host boundary for OpenClaw and Hermit. This is now an owner decision, not merely a candidate assessment. ServerApp owns caller authentication, capability registration, authorization, bounded execution lifecycle, and authoritative evidence. OpenClaw remains the agent-runtime adapter: it transports bounded requests and returns host-authored outcomes; it does not establish model-selected identity or grant permission.
 
-The OpenClaw adapter remains transport-only. Until the host contract and endpoint exist, the plugin is not an operational capability gateway.
+The selection does not mean the endpoint already exists. ServerApp's current host composition still lacks the generic capability discovery/invocation route and the distinct OpenClaw Gateway service-principal flow. Existing Human and CiAi producer OIDC schemes must remain isolated. The OpenClaw principal requires its own explicitly configured issuer, audience, subject, and narrow scope; no defaults or guessed credentials are acceptable. The host must fail startup or reject invocation when required identity configuration is absent.
+
+The first production capability should be a deterministic, read-only SURPS shop-experience discovery operation, once SURPS confirms its canonical machine-readable projection. Until that source artifact is accepted, a deterministic fixture may be used only in contract tests and must never be presented as production discovery. Do not substitute the generated catalogue, book-selection schema, render snapshot, or a guessed manifest for the missing owner-approved projection.
+
+The OpenClaw adapter remains transport-only. Until the host contract, principal, endpoint, and host-backed positive/negative proof exist, the plugin is not an operational capability gateway.
 
 ## Coordination tracking
 
-The cross-repository host decision is now tracked in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31), linked to [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1). The request is deliberately framed as a decision and contract exercise: ServerApp must confirm ownership before either side implements a new endpoint or service-principal scheme.
+The cross-repository host implementation and contract are tracked in [ServerApp issue #31](https://github.com/TrentBest/TheSingularityWorkshop.ServerApp/issues/31), linked to [OpenClaw issue #1](https://github.com/TrentBest/TheSingularityWorkshop.OpenClaw/issues/1). The owner decision is recorded in the ServerApp issue discussion. The two repositories must agree the versioned response/evidence envelope and service-principal configuration before either side claims an operational integration.
 
 A fresh branch-list inspection on 2026-12-17 still found seven ServerApp refs: `development`, `master`, and five noncanonical feature/fix/work refs. The ServerApp `development` branch remains the inspection source; its default branch is `master`. This is a Sith-policy finding only. OpenClaw has not modified ServerApp branches, and no branch cleanup is authorized by this integration work.
